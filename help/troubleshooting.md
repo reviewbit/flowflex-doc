@@ -6,16 +6,16 @@ description: "Find the likely cause and the fix for common problems with flows, 
 
 Each section below answers a common question. Most flow problems come down to three things: which version is published, how the flow is triggered, and the settings on the step where it goes wrong. Check those first.
 
-When Rangoli Store's order-update flow stopped sending messages, Alex Lee opened the flow and found that the latest changes were saved as a draft but never published. Publishing the draft fixed it.
+When Rangoli Store's order-update flow stopped sending messages, Alex Lee opened the flow and found that the latest changes were saved with **Save as draft** but never published. Clicking **Publish** fixed it.
 
 ## Why doesn't my flow start?
 
 Usually the latest changes aren't published yet, or the trigger doesn't match the event your system sends.
 
-1. Open the flow and check which version is published. A saved draft isn't live until you publish it.
+1. Open the flow and check which version is published. Changes saved with **Save as draft** aren't live until you click **Publish**.
 2. Open **Trigger** and confirm it uses the event you intended.
 3. For a custom event, confirm your integration sends that event with the expected data.
-4. Check that an active worker runs the flow on the right WhatsApp number. Find workers in **Workflows** → **Workers**. For a custom event, the worker must start from **Custom integration**.
+4. Check that an active worker runs the flow on the right WhatsApp number. Find workers under **Workers** in the sidebar. For a custom event, the worker must start from **Custom integration**.
 
 See [Trigger setup](../flows/triggers-and-variables.md), [Publishing](../flows/versions-and-portability.md) and [Workers](../flows/workers.md).
 
@@ -35,8 +35,9 @@ A preview shows the message layout. It doesn't prove WhatsApp delivered it. See 
 
 When a message can't be sent from **Conversations**, FlowFlex keeps it in the chat marked as failed, with a red icon. Hover over the information icon next to it to see the reason. Common reasons:
 
-- **Negative wallet balance:** agent replies can't be sent while your wallet balance is below zero. [Add message credits](../account/billing-and-wallet.md#add-message-credits), then send the reply again.
-- **Channel needs reconnecting:** the WhatsApp channel has to be reconnected. Go to **Channels** and reconnect it. See [Connect a WhatsApp channel](../whatsapp/connect-channel.md#common-problems).
+- **No wallet balance:** the reason reads "Not sent: no wallet balance is available. Add message credits in Billing to send messages." Agent replies can't be sent while your available balance, after pending charges, is zero or less. [Add message credits](../account/billing-and-wallet.md#add-message-credits), then send the reply again.
+- **Sending paused for billing:** the reason reads "Not sent: WhatsApp usage for this channel can't be synced for billing, so sending is paused." FlowFlex can't check this channel's charges with Meta. Reconnect the channel in **Channels**, or contact FlowFlex support. See [Billing issues](../account/billing-and-wallet.md#billing-issues).
+- **Channel needs reconnecting:** the reason reads "Not sent: channel authorization failed." Go to **Channels** and reconnect the channel. See [Connect a WhatsApp channel](../whatsapp/connect-channel.md#common-problems).
 - **Number disconnected in Meta:** the reason reads "This WhatsApp number was disconnected from FlowFlex in Meta. Reconnect the channel to send messages." Meta removed FlowFlex's access to the number. Go to **Channels** and click **Connect** on the channel's row. See [If a channel is disconnected in Meta](../whatsapp/connect-channel.md#if-a-channel-is-disconnected-in-meta).
 
 ## Why can't I find my template?
@@ -63,16 +64,17 @@ Check the waiting node's **Unit** and **Value**. Button and List messages need a
 
 Connect **No response** to a reminder, an agent handoff, or **End**. See [Response waiting](../flows/response-wait.md).
 
-## Why can't I save my flow?
+## Why can't I publish my flow?
 
-Check that the flow has one **Trigger** and one **End**, no unused nodes, and a connection from every output shown. That includes button choices, list rows, conditions, **No response**, and every API outcome.
+**Save as draft** keeps your work even when the flow isn't finished, so you can always save. **Publish** checks the whole flow first. If it stops, check that the flow has one **Trigger** and one **End**, no unused nodes, and a connection from every output shown. That includes button choices, list rows, conditions, **No response**, and every API outcome.
 
-Open any node that shows an error and fill in its required settings. See [Build and connect a flow](../flows/building-a-flow.md).
+Open any node that shows an error and fill in its required settings, then click **Publish** again. See [Build and connect a flow](../flows/building-a-flow.md).
 
 ## Why does my API request fail?
 
-- **Non-2xx response:** check the service's error response, the required credentials, and the request details.
-- **Request failed:** check the endpoint address and the timeout settings.
+- **Non-2xx response:** check the service's error response, the credentials saved in the step's API connection, and the request details.
+- **Request failed:** check the API connection's base URL and the timeout settings. A connection's base URL must use `https://` with a domain name, such as `https://api.rangoli.example`, on the standard port.
+- **No connection:** new API steps send through an API connection. Pick one in the step, or add one under **Integrations** → **API connections**. See [API connections](../integrations/api-connections.md).
 - **JSON error while editing:** put quotes around variable placeholders, and check commas and brackets.
 
 Use the API drawer's request test with safe sample data. A test can change records in the connected service. See [API setup](../flows/nodes/api.md).
@@ -100,6 +102,8 @@ See [Repeat until](../flows/nodes/repeat-until.md).
 Open the broadcast and check **Error Messages**. Each error shows Meta's code and what to do. See [Results and errors](../broadcasts/results-and-errors.md).
 
 Opted-out, invalid and duplicate contacts are skipped before sending. Contacts after the end date are never sent. See [Pre-send checklist and FAQ](../broadcasts/checklist-faq.md).
+
+If the broadcast shows **Broadcast paused: Waiting for recharge**, your wallet ran out partway through. Click **Recharge wallet** and add credits; the broadcast resumes by itself. See [Waiting for recharge](../broadcasts/results-and-errors.md#waiting-for-recharge).
 
 ## Why does my channel show Disconnected or Limited?
 

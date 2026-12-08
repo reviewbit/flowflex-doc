@@ -4,17 +4,18 @@ description: "Group contacts by what they do and who they are, and let FlowFlex 
 
 # Segments
 
-A segment is a set of conditions, such as "tagged repeat-buyer and read the Diwali broadcast". FlowFlex finds every contact who matches, and keeps the membership current as tags, lists, contact details and broadcast results change. To pick contacts by hand instead, use a [list](lists.md).
+A segment is a set of conditions, such as "tagged repeat-buyer and read the Diwali broadcast". FlowFlex finds every contact who matches, and keeps the membership current as tags, groups, contact details, list items and broadcast results change. To pick contacts by hand instead, use a [group](lists.md).
 
 The day after its Diwali broadcast, Rangoli Store creates a segment of repeat buyers who clicked **Shop now**. It sends them a "last day of the sale" reminder, and leaves everyone else alone. More customers click over the next few hours, and the segment picks them up on its own.
 
 Some segments businesses build:
 
-* **Follow up a broadcast:** contacts who **Clicked**, or who **Read**, a particular broadcast.
+* **Follow up a broadcast:** contacts who **Clicked**, or who **Read** a broadcast but **Not replied**.
 * **Reward loyal customers:** tag is `repeat-buyer` or `vip`.
 * **Welcome newcomers:** contacts created in the last week, or tagged `new`.
 * **Run a local offer:** a city custom field equals `Kochi`.
-* **Fix your list:** contacts whose message **Failed** with **Message undeliverable**.
+* **Fix your audience:** contacts whose message **Failed** with **Message undeliverable**.
+* **Reach parents of one class:** a `Students` list field with **Any item** where `Grade` is `Grade 5`. See [Conditions on list fields](segments.md#conditions-on-list-fields).
 
 Go to **Audience** → **Segments** to create and manage segments.
 
@@ -40,7 +41,7 @@ Conditions sit inside groups, shown as cards named **Group 1**, **Group 2** and 
 
 To remove a condition, click its bin icon (**Remove condition**). With two or more groups, each group has a bin icon too (**Remove group**). Click **Clear all** at the top to start over.
 
-Contact filters in **Profiles** and condition steps in flows use the same builder.
+Contact filters in **Contacts** and condition steps in flows use the same builder.
 
 ### Combine conditions with and and or
 
@@ -60,22 +61,23 @@ The builder shows **and** or **or** between conditions and between groups, so yo
 | **Created At**          | Date               | The date the contact was added                                                                              |
 | **Name**                | Text               |                                                                                                             |
 | **Tags**                | Tags               | Pick one or more tags. Type a new name and click **Create : name** to create a tag.                         |
-| **List**                | Lists              | Pick one or more lists                                                                                      |
+| **Group**               | Groups             | Pick one or more groups                                                                                     |
 | **Broadcast**           | Broadcast activity | What happened to a broadcast sent to the contact. See [Broadcast activity](segments.md#broadcast-activity). |
 | **Phone**               | Text               |                                                                                                             |
 | **Email subscribed**    | Yes/No             | Email marketing consent                                                                                     |
 | **Sms subscribed**      | Yes/No             | SMS marketing consent                                                                                       |
 | **WhatsApp subscribed** | Yes/No             | WhatsApp marketing consent                                                                                  |
 | **Email**               | Text               |                                                                                                             |
-| **Country**             | Text               |                                                                                                             |
+| **Country**             | Country            | Pick from the list of countries                                                                             |
 | **Assigned to**         | User               | The contact's owner                                                                                         |
-| Custom fields           | Usually text       | Fields from imports or integrations. The source shows under the name, such as **Custom**.                   |
+| Custom fields           | Text or number     | Your custom fields and fields from integrations. The source shows under the name, such as **Custom**. Set a field's type in [Fields](fields.md). |
+| List fields             | Items              | Under **Lists**. See [Conditions on list fields](segments.md#conditions-on-list-fields).                     |
 
-Once you pick a field, the condition list shows only the operators for its type.
+Once you pick a field, the condition list shows only the operators for its type. Type in **Select property** to search the fields.
 
 ### Operators
 
-**Text** fields (Name, Phone, Email, Country and text custom fields) offer **Equals to**, **Not Equal to**, **Contains**, **Does Not Contain**, **Starts With**, **Does Not Start With**, **Ends With** and **Does Not End With**. Each comes in a **Case Sensitive** and a **Case Insensitive** version. Case Insensitive treats `Kochi`, `kochi` and `KOCHI` as the same, so use it unless capitals matter.
+**Text** fields (Name, Phone, Email and text custom fields) offer **Equals to**, **Not Equal to**, **Contains**, **Does Not Contain**, **Starts With**, **Does Not Start With**, **Ends With** and **Does Not End With**. Each comes in a **Case Sensitive** and a **Case Insensitive** version. Case Insensitive treats `Kochi`, `kochi` and `KOCHI` as the same, so use it unless capitals matter.
 
 **Number** custom fields offer **Less than**, **Less than or Equal**, **Equals**, **Not Equals**, **Greater than** and **Greater than or equal**.
 
@@ -83,24 +85,29 @@ Once you pick a field, the condition list shows only the operators for its type.
 
 **Yes/No** fields (the three consent fields) offer **Is True** and **Is False**. No value is needed.
 
-**Tags** and **List** offer **Contains** (has at least one of the selected), **Does not contains** (has none of them), **Is null** (has no tags, or is in no list) and **Is not null**.
+**Tags** and **Group** offer **Contains** (has at least one of the selected), **Does not contains** (has none of them), **Is null** and **Is empty** (has no tags, or is in no group) and **Is not null**.
 
-**Assigned to** offers **Equals**, **Not Equals**, **In** and **Not In**. The value list includes **Not assigned** for contacts without an owner.
+**Assigned to** and **Country** offer **Equals**, **Not Equals**, **In** and **Not In**. Use **In** or **Not In** to pick several values. For **Assigned to**, the value list includes **Not assigned** for contacts without an owner.
 
 ### Broadcast activity
 
-Choose **Broadcast**, pick what happened, then pick the broadcast.
+Choose **Broadcast**, pick what happened, then pick the broadcast in **Select broadcast**.
 
 | Operator      | Matches contacts whose message…                                                            |
 | ------------- | ------------------------------------------------------------------------------------------ |
 | **Sent**      | was sent. Includes delivered and read messages.                                            |
 | **Delivered** | was delivered. Includes read messages.                                                     |
 | **Read**      | was read                                                                                   |
-| **Failed**    | failed. You can also pick the failure reasons; each shows how many messages failed for it. |
-| **Replied**   | got a reply from the contact                                                               |
-| **Clicked**   | had a tracked link clicked by the contact                                                  |
+| **Failed**    | failed. In **Optional failure reason(s)**, you can pick reasons; each shows how many messages failed for it. |
+| **Replied**   | got a reply from the contact. In **Optional reply button**, you can pick one of the template's reply buttons. |
+| **Clicked**   | had a tracked link clicked by the contact. In **Optional link**, you can pick one of the template's links. |
+| **Not sent**, **Not delivered**, **Not read** | wasn't sent, delivered or read                              |
+| **Not replied** | got no reply, or no tap on the reply button you pick                                     |
+| **Not clicked** | had no tracked link clicked, or not the link you pick                                    |
 
-Each operator matches contacts who reached that status. There isn't a "did not read" option.
+Leave the optional box empty to match any reply, any link or any failure. For a carousel template, the buttons and links are listed per card, such as **Card 1**. Every button and link in the template is listed, even ones nobody has used yet.
+
+Combine a status with a "not" condition in a group set to **All**. For example, **Read** and **Not replied** for the same broadcast finds people who read the message but didn't answer, and **Delivered** and **Not read** finds people who haven't opened it yet.
 
 ## Example: repeat buyers in two cities who read the sale
 
@@ -119,6 +126,27 @@ Rangoli Store wants to follow up with repeat buyers in Kochi or Kozhikode who re
 The segment now reads: (tagged repeat-buyer and read the Diwali broadcast) and (city is Kochi or city is Kozhikode).
 
 John Smith, a repeat buyer in Kochi who read the message, joins the segment. Jane Doe read it too but lives in Chennai, so isn't included. Sam Wilson lives in Kozhikode and read it, but is tagged `new` rather than `repeat-buyer`, so Sam isn't in it either.
+
+## Conditions on list fields
+
+A [list field](fields.md#list-fields) keeps many items on a contact, such as a parent's children. In **Select property**, list fields are under **Lists**. After you pick one, choose how its items apply in the box next to it:
+
+* **Any item:** the contact has at least one item that matches the filters. With no filters, any item counts.
+* **No item:** the contact has no item that matches the filters. Contacts with no items at all match too.
+* **One item:** FlowFlex picks one item with a sentence, such as "The **First** item sort by **Due date, oldest first** must match", and the contact is in the segment only if that item matches the filters. Add at least one filter.
+
+Click **Filter** to add filters on the list's item fields, such as `Grade` **is** `Grade 5`. You can combine up to 10 filters in up to 3 filter groups. See [Choose items from a list](list-items.md) for the sentence, every operator and filter groups.
+
+Greenfield School keeps a `Students` list on each parent. To message the parents of Grade 5:
+
+1. Click **Create segment** and enter the title `Grade 5 parents`.
+2. In **Group 1**, click **Select property** and pick **Students** under **Lists**. Leave **Any item** next to it.
+3. Click **Filter** and add `Grade` **is** `Grade 5`, then **+ Filter** and `Status` **is** `Active`. Leave **Match** on **All**, so both must be true of the same child.
+4. Click **Create**.
+
+A parent with one child in Grade 5 and another in Grade 8 is in the segment once. To find parents with no active child in Grade 5, choose **No item** instead.
+
+The segment's **Conditions** tab shows each list condition with its item rule. A list used by a segment can't be deleted, and an item field used by a segment can't be removed. List conditions are only available in segments, not in the **Contacts** filter.
 
 ## While a segment computes
 
@@ -140,11 +168,13 @@ The segment computes again with the new conditions.
 
 ## Subscribe, unsubscribe or delete
 
-From a segment's ⋯ menu:
+From the ⋯ menu in the Segments table:
 
 * **Subscribe current audience** turns WhatsApp, SMS and email consent on for everyone in the segment right now.
 * **Unsubscribe current audience** turns all three off.
 * **Delete segment** removes the segment. Its contacts stay in your audience.
+
+On a segment's own page, the ⋯ menu has **Export segment**, which starts a CSV export of its members (download it from the [Exports tab](import-export.md#export-contacts)), and **Delete segment**.
 
 To do the same for several segments, select them and use **More actions**. Subscribing and unsubscribing only change the contacts in the segment at that moment; people who join later aren't affected.
 
@@ -152,6 +182,8 @@ To do the same for several segments, select them and use **More actions**. Subsc
 
 ## See also
 
-* [Send a broadcast](../broadcasts/send-broadcast.md): choose **Audience Type** → **Segment**.
+* [Send a broadcast](../broadcasts/send-broadcast.md): send to a segment.
+* [Choose items from a list](list-items.md): the rules behind list conditions.
+* [Fields](fields.md): create custom fields and list fields to segment by.
 * [Audience actions](../flows/nodes/audience-actions.md): tag customers automatically in a flow.
 * [Contact-tag conditions](../flows/nodes/contact-tag-conditions.md): route flow contacts by their tags.

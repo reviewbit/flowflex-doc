@@ -1,22 +1,27 @@
 ---
-description: "Use API to fetch information from another service, such as an order's status, or to send information to it."
+description: "Use API to fetch information from another service through an API connection, such as an order's status, or to send information to it."
 ---
 
 # API: look up information or call another service
 
 ## When to use it
 
-Use API when the answer a customer needs lives in another system. In Rangoli Store's order-tracking flow, a customer taps **Track order**, the API node asks the store's order system for the latest order on that phone number, and the next message replies with its status. Ask the service's provider for the URL, the method, and any key the request needs.
+Use API when the answer a customer needs lives in another system. In Rangoli Store's order-tracking flow, a customer taps **Track order**, the API node asks the store's order system for the latest order on that phone number, and the next message replies with its status.
+
+An API step calls a service through an **API connection**: a saved base URL and credentials, such as `https://api.rangoli.example` with its API key. The connection keeps keys out of the flow, so they aren't copied into exports. Ask the service's provider for the address and the key, then add the connection once and use it in any step. See [API connections](../../integrations/api-connections.md).
 
 ## Set it up
 
 1. Add **API** from **Data Blocks** and open it. Give it a **Node label**, such as `Look up order`, so you can find its fields later.
-2. Set **Method** to the one the service expects, such as `GET`, and enter the **URL**, such as `https://api.rangoli.example/orders`.
-3. On the **Headers** tab, add any headers the service requires, such as `Authorization`, exactly as the provider describes them.
-4. On the **Query params** tab, add the parameters the service expects. For example, add `phone` and insert **Trigger** → **from** with [Insert Variable](../using-variables.md). The service decides the names and format, so copy them from its instructions.
-5. If the service expects data in the request, open **Body** and choose its format: **none**, **x-www-form-urlencoded** for form fields, or **raw** for JSON, XML or plain text. `GET`, `HEAD` and `OPTIONS` requests send no body.
-6. Under **Response examples**, add an example of what the service returns for each status you use, starting with `200`. Later steps pick fields from these examples.
-7. Click **Save**.
+2. In **API connection**, choose the connection. If there isn't one yet, click **Add API connection** (or **Add new connection** at the end of the list) and fill in the same fields as on the Integrations page. **Open API connections** opens that page in a new tab. The rest of the request appears once a connection is chosen.
+3. Set **Method** to the one the service expects, such as `GET`, and enter the **Path**, such as `/orders`. It starts with `/`; the step shows the full address under it. Put query values under **Query params**, not in the path.
+4. On the **Headers** tab, add any extra headers the service requires. The connection already adds its credentials.
+5. On the **Query params** tab, add the parameters the service expects. For example, add `phone` and insert **Trigger** → **from** with [Insert Variable](../using-variables.md). The service decides the names and format, so copy them from its instructions.
+6. If the service expects data in the request, open **Body** and choose its format: **none**, **x-www-form-urlencoded** for form fields, or **raw** for JSON, XML or plain text. `GET`, `HEAD` and `OPTIONS` requests send no body.
+7. Optionally, open **Sample response (for variable suggestions)** and paste an example of what the service returns. Later steps pick fields from it. New steps start with status **200**; click **Add status** for another status, such as `404`.
+8. Click **Save**.
+
+If you have no access to add connections, the step says so: ask someone with integration access to add one.
 
 In a JSON body, keep inserted variables inside quotes and keep the JSON valid:
 
@@ -27,21 +32,21 @@ In a JSON body, keep inserted variables inside quotes and keep the JSON valid:
 }
 ```
 
-The quoted variable still sends the original value, so a number stays a number.
+The quoted variable still sends the original value, so a number stays a number. A whole object or list inserted into a JSON body is quoted for you and sent as it is.
 
 ### Test the request
 
-Save the flow first, then click **Test request**. Check the method, URL, headers and body, fill in sample values for any variables, and click **Send real request**. If the response looks right, click **Use as example** to save it as a response example.
+Save the flow first, then click **Test request**. Check the method, address, headers and body, fill in sample values for any variables, and click **Send real request**. If the response looks right, click **Use as example** to save it as the sample response.
 
 The test sends a real request, so use test data when the request creates a booking, payment or record.
 
-### Import a cURL command
+### Older API steps
 
-If the provider gives you a cURL command, open the **URL** field's menu and choose **Import cURL**. Paste the command and click **Import**. This fills in the method, URL, headers, parameters and body without sending anything. Replace the sample customer values with variables before you save.
+API steps created before connections show **Older version: typed URL**. They keep their typed **URL** and headers, and any keys in those headers are cleared when the flow is exported. Click **Use a connection instead** to move the step to a connection. On these steps you can still use **Import cURL** from the **URL** field's menu to fill in the request from a cURL command.
 
 ### Use the response in later steps
 
-In the next message, open Insert Variable and choose the API node, then the response status, then the field. For Rangoli Store: **Look up order** → **200** → **order** → **status**. The customer receives the real value from the service, not the example. See [Use an API response](../using-variables.md#use-an-api-response).
+In the next message, open Insert Variable and choose the API node, then the response status, then the field. For Rangoli Store: **Look up order** → **200** → **order** → **status**. The customer receives the real value from the service, not the sample. See [Use an API response](../using-variables.md#use-an-api-response).
 
 ## Connect it
 
@@ -70,6 +75,7 @@ The next step waits until the API node finishes, including retries. Only turn on
 
 ## See also
 
+- [API connections](../../integrations/api-connections.md)
 - [Select and insert variables](../using-variables.md)
 - [Condition branch](condition-branch.md)
 - [My API request fails](../../help/troubleshooting.md#why-does-my-api-request-fail)

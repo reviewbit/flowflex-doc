@@ -12,10 +12,11 @@ In Rangoli Store's order-tracking flow, the button message waits 10 minutes. Whe
 
 1. Open a message node that offers **Wait for specific time**.
 2. Write the question and set **Destination number**.
-3. Turn on **Wait for specific time**.
+3. Check that **Wait for specific time** is ticked. It's on for new message steps, with a 24-hour wait.
 4. Choose the **Unit** and **Value**, for example 10 minutes.
-5. Click **Save changes**.
-6. Connect the reply output to the step that uses the answer, and **No response** to a reminder, a handoff or End.
+5. Optionally, tick **Send reminders if there's no reply**. See [Send reminders](#send-reminders).
+6. Click **Save changes**.
+7. Connect the reply output to the step that uses the answer, and **No response** to a handoff or End.
 
 For Button and List messages, connect each choice to its own path. For templates with quick replies, connect the quick-reply choices. Other waiting messages continue on **Next step** when an accepted reply arrives.
 
@@ -28,6 +29,20 @@ For Button and List messages, connect each choice to its own path. For templates
 5. Save, and connect **Next step** to **Save audience**.
 6. In Save audience, use [Insert Variable](using-variables.md#use-a-customers-reply) to select this question's reply for the email field.
 7. Connect **No response** to **Assign agent** or End.
+
+## Send reminders
+
+Instead of connecting **No response** to a copy of the question, nudge the customer inside the same step. Every waiting message step offers it: Text message, Media message, Template message, Button message, List message and Location request.
+
+1. In the waiting step, tick **Send reminders if there's no reply**. **Reminder 1** appears.
+2. In **If no reply after**, set how long to wait after the question, such as 2 hours.
+3. Under **Send**, choose **Message** and write the reminder, or **Template**.
+4. Click **Add reminder** for another one, up to three. Each waits **If still no reply after** its own time, counted from the previous message.
+5. Under **After the last reminder, wait**, set how long to wait after the last reminder before the step follows **No response**.
+
+A reply to the question or to any reminder counts as the answer. Rangoli Store's button message asks "Shall we confirm your order?", reminds after 2 hours, and assigns the chat to the team if there's still no tap 4 hours after that. The canvas card shows a line such as "1 reminder · last at 2 hours".
+
+A reminder more than 24 hours after the question is outside WhatsApp's reply window, so it must be a **Template**, which you write in the reminder. For a Button or List message, the template gets the step's options as quick replies. If the flow has [several languages](flow-languages.md), each reminder has a box for each language.
 
 ## Check format
 
@@ -48,7 +63,7 @@ Opening a Link button's page or reacting to a message isn't an answer. Connect e
 
 ## Choose a sensible waiting time
 
-Give customers enough time to answer, and decide what happens if they leave the conversation. After a long wait, a later free-form message can fall outside WhatsApp's reply window. Use a template there. See [The 24-hour reply window](whatsapp-message-setup.md#the-24-hour-reply-window).
+Give customers enough time to answer, and decide what happens if they leave the conversation. If **Next step** and **No response** both go to End, the run stays open for the whole wait, and the customer's next message is taken as the reply instead of starting a new run. Untick **Wait for specific time** to end the run right after the message; the publish dialog points these steps out under **Waits for a reply that nothing uses**. After a long wait, a later free-form message can fall outside WhatsApp's reply window. Use a template there. See [The 24-hour reply window](whatsapp-message-setup.md#the-24-hour-reply-window).
 
 For a pause that doesn't depend on an answer, use [Set time delay](nodes/set-time-delay.md).
 

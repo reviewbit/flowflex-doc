@@ -22,7 +22,7 @@ When Rangoli Store set up FlowFlex, Alex Lee added the shop's logo, website and 
 | **Currency**           | Read-only. **Contact support to change currency.**                                                             |
 | **Admin notify email** | Optional. A valid email, such as `alex@rangoli.example`.                                                       |
 
-Click **Save** when you're done. You see **Organisation details updated**.
+Click **Save** when you're done. You see **Organisation details updated**. Each section saves on its own. If you try to leave the page with unsaved changes, FlowFlex asks **Leave without saving?** Click **Stay on page** to go back and save, or **Leave page** to drop the changes.
 
 **Account Info** shows the **Organisation ID** (click the copy icon to copy it; you see **Organisation ID copied**), **Created on** and **Plan**. **Manage in Billing →** opens [Billing](billing-and-wallet.md).
 

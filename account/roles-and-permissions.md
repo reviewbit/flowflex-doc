@@ -53,9 +53,9 @@ Permissions are grouped as they appear on the role screen.
 
 | Group        | Permission                  | Allows                                                                    |
 | ------------ | --------------------------- | ------------------------------------------------------------------------- |
-| Audience     | **Audience view**           | Open **Audience** and see contacts, lists and segments                    |
+| Audience     | **Audience view**           | Open **Audience** and see contacts, groups, segments and fields           |
 |              | **Audience create**         | Add contacts                                                              |
-|              | **Audience edit**           | Edit contacts, lists, segments and tags                                   |
+|              | **Audience edit**           | Edit contacts, groups, segments and tags, and create, edit and delete fields in the **Fields** tab |
 |              | **Audience delete**         | Delete contacts                                                           |
 |              | **Audience import**         | Import contacts from a file                                               |
 |              | **Audience export**         | Export contacts                                                           |
@@ -70,6 +70,7 @@ Permissions are grouped as they appear on the role screen.
 | Branch       | **Branch view**             | View branches                                                             |
 |              | **Branch create**           | Create branches                                                           |
 |              | **Branch edit**             | Edit branches                                                             |
+|              | **Branch delete**           | Delete branches                                                           |
 | Channel      | **Channel view**            | Open **Channels**                                                         |
 |              | **Channel create**          | Connect a new channel                                                     |
 |              | **Channel edit**            | Change channel settings                                                   |
@@ -85,16 +86,17 @@ Permissions are grouped as they appear on the role screen.
 |              | **Broadcast delete**        | Delete broadcasts                                                         |
 |              | **Broadcast publish**       | Publish a broadcast so it sends                                           |
 |              | **Broadcast export**        | Export broadcast reports                                                  |
-| Workflow     | **Workflow view**           | Open **Workflows** and its **Flows** tab                                  |
+| Workflow     | **Workflow view**           | Open **Flows**, and **AI agent** if your organisation has it              |
 |              | **Workflow create**         | Create flows                                                              |
 |              | **Workflow edit**           | Edit flows                                                                |
 |              | **Workflow delete**         | Delete flows                                                              |
 |              | **Workflow publish**        | Publish flows so they run                                                 |
-| Campaign     | **Campaign view**           | Open **Workflows** → **Workers**                                          |
+| Campaign     | **Campaign view**           | Open **Workers**                                                          |
 |              | **Campaign create**         | Create workers                                                            |
 |              | **Campaign edit**           | Edit workers                                                              |
 |              | **Campaign delete**         | Delete workers                                                            |
 |              | **Campaign launch**         | Activate workers                                                          |
+|              | **Campaign run**            | Start a worker for a contact from a chat in **Conversations**             |
 | Member       | **View Team Members**       | View team members and their access setup                                  |
 |              | **Invite Team Members**     | Invite new members                                                        |
 |              | **Edit Team Members**       | Change a member's role and access                                         |
@@ -102,12 +104,12 @@ Permissions are grouped as they appear on the role screen.
 | Billing      | **Billing view**            | View billing                                                              |
 |              | **Billing manage**          | Manage billing                                                            |
 |              | **Billing export**          | Export billing                                                            |
-| Integration  | **Integration view**        | Open **Integrations**                                                     |
-|              | **Integration create**      | Add integrations                                                          |
-|              | **Integration edit**        | Change integrations                                                       |
-|              | **Integration delete**      | Remove integrations                                                       |
+| Integration  | **Integration view**        | Open **Integrations**, including **API connections**                      |
+|              | **Integration create**      | Add integrations and API connections                                      |
+|              | **Integration edit**        | Change integrations and API connections                                   |
+|              | **Integration delete**      | Remove integrations and API connections                                   |
 
-Workers used to be called campaigns, so their permissions are still named **Campaign** on the Roles page. If you don't see **Workflows** or its **Flows** tab with **Workflow view**, contact FlowFlex support.
+Workers used to be called campaigns, so their permissions are still named **Campaign** on the Roles page. Flows used to be called workflows, so their permissions are still named **Workflow**.
 
 More on each area: [Audience](../audience/overview.md), [Conversations](../messaging/conversations.md), [Messaging settings](../messaging/settings.md), [Connect a WhatsApp channel](../whatsapp/connect-channel.md), [Create a template](../whatsapp/create-template.md), [Send a broadcast](../broadcasts/send-broadcast.md) and [Workers](../flows/workers.md).
 
@@ -135,7 +137,7 @@ Jordan Brown plans broadcasts and workers for both stores. The **Marketing manag
 * **Campaign:** **Campaign view**, **Campaign create**, **Campaign edit**, **Campaign launch**
 * **Channel:** **Channel view**
 
-Jordan gets **All current branches** or **Current and future branches**. With **Campaign view**, Jordan sees **Workflows** → **Workers**; **Workflow view** adds the **Flows** tab.
+Jordan gets **All current branches** or **Current and future branches**. With **Campaign view**, Jordan sees **Workers** in the sidebar; **Workflow view** adds **Flows**.
 
 > \[!TIP] Start from the smallest set of permissions. Add more when someone hits a page they need.
 

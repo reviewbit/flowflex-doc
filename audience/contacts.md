@@ -1,16 +1,16 @@
 ---
-description: "Find, add, edit and act on the contacts in a branch from the Profiles tab."
+description: "Find, add, edit and act on the contacts in a branch from the Contacts tab."
 ---
 
 # Contacts
 
-Each contact, or profile, holds a customer's phone number, name, email, tags, owner, marketing consent and any custom fields. Go to **Audience** → **Profiles** to see every contact in the selected branch.
+Each contact, or profile, holds a customer's phone number, name, email, tags, owner, marketing consent, custom fields and list items. Go to **Audience** → **Contacts** to see every contact in the selected branch.
 
 A new customer, Maria Garcia, phones Rangoli Store's Kochi branch to ask about a saree. Chris Taylor, a support agent, adds Maria with **Add contact**, tags the profile `new`, and opens a WhatsApp chat straight from Maria's contact page to send the photos.
 
 ## Overview cards
 
-Four cards at the top count contacts in the selected branch:
+Four cards under **Audience overview** count contacts in the selected branch:
 
 * **All Profiles:** every contact in the branch.
 * **Email Profiles:** contacts that have an email address.
@@ -21,7 +21,7 @@ Click the refresh icon (**Refresh contacts**) next to **Columns** to update the 
 
 ## Find contacts
 
-The **Contacts** list shows how many contacts there are, such as **120 contacts**, and each contact's **Name**, **Phone** (with country code), **Subscribed to** (a green icon for each channel with marketing consent on), **Assigned to** (the owner, or **Unassigned**), **Address**, **Country**, the first two **Tags** (click **View all** for the rest) and **Created At** date. **Email** and one column per custom field are also available. Click a name to open the contact's page.
+The **Contacts** list shows how many contacts there are, such as **120 contacts**, and each contact's **Name**, **Phone** (with country code), **Subscribed to** (a green icon for each channel with marketing consent on), **Assigned to** (the owner, or **Unassigned**), **Address**, **Country**, the first two **Tags** (click **View all** for the rest) and **Created At** date. **Email** and one column per custom field, including fields from integrations, are also available. Click a name to open the contact's page.
 
 Use the pager at the bottom to show 10, 20, 50, 100, 200 or 500 contacts per page.
 
@@ -36,7 +36,7 @@ Type in **Search name, email or phone**. The list filters as you type, and a **S
 3. Click **Add condition** to add more rules, or **Add condition group** to add a group.
 4. Click **Apply filter**. The list shows only the contacts that match, and a **Contact filters applied** chip appears above it.
 
-The filter drawer uses the same builder as segments. See [Build conditions](segments.md#build-conditions) for every field and operator. To remove the filter, click **×** on the **Contact filters applied** chip. **Cancel** closes the drawer without applying anything.
+The filter drawer uses the same builder as segments. See [Build conditions](segments.md#build-conditions) for every field and operator. Conditions on list fields are only available in segments. To remove the filter, click **×** on the **Contact filters applied** chip. **Cancel** closes the drawer without applying anything.
 
 > \[!TIP] A filter is temporary. To keep a rule and reuse it in broadcasts, save it as a [segment](segments.md).
 
@@ -46,7 +46,7 @@ The filter drawer uses the same builder as segments. See [Build conditions](segm
 2. Tick the columns you want. Use **Search columns...** to find one.
 3. Click **Save**. Your choice is kept for next time.
 
-**Name** and **Phone** are always shown. **Reset** restores the default columns.
+**Name** and **Phone** are always shown. **Reset** restores the default columns. **Manage fields** opens the [Fields](fields.md) tab, where you add, rename and delete custom fields.
 
 ## Add a contact
 
@@ -63,7 +63,7 @@ To change a contact, click the pencil icon in its row. The **Edit contact** draw
 | Name             | Required when adding. Optional when editing. Some invisible control characters are rejected: **Name contains unsupported characters**.                           |
 | Email            | Optional. Must be a valid email address.                                                                                                                         |
 | Phone            | Required. Pick the country, then type the number. One contact per phone number per branch.                                                                       |
-| Country          | Optional. Start typing to pick from the list.                                                                                                                    |
+| Country          | Optional. Start typing to pick from the list of countries.                                                                                                       |
 | State            | Optional                                                                                                                                                         |
 | Address          | Optional. One address.                                                                                                                                           |
 | Assigned to      | Optional owner. **Not assigned** by default.                                                                                                                     |
@@ -83,17 +83,17 @@ To change a contact, click the pencil icon in its row. The **Edit contact** draw
 
 ## Act on many contacts
 
-1. Tick the checkbox next to one or more contacts. The bar above the list shows how many are selected.
+1. Tick the checkbox next to one or more contacts. The bar above the list shows how many are selected, such as **3 Selected**.
 2. To act on every contact that matches the current search and filter, click **Select All**. Click **Undo** to go back.
-3. Click **More actions** and choose an action:
-   * **Add to list:** adds the contacts to one or more lists. Type a new name to create a list. Subscription status doesn't change.
-   * **Remove from list:** removes the contacts from the lists you pick. Subscription status doesn't change.
+3. To add the contacts to one or more groups, click **Add to group**, pick the groups in **Add profiles to groups**, and click **Confirm**. Type a new name to create a group. Subscription status doesn't change.
+4. For anything else, click **More actions** and choose an action:
+   * **Remove from group:** removes the contacts from the groups you pick. Subscription status doesn't change.
    * **Unsubscribe:** turns WhatsApp, SMS and Email consent off.
    * **Subscribe:** turns WhatsApp, SMS and Email consent on.
    * **Add tag:** adds one or more tags to the contacts and keeps the tags they already have. See [Add tags to many contacts](contacts.md#add-tags-to-many-contacts).
    * **Manage Tags:** shows the tags on the selected contacts. Add a tag to add it to all of them, or remove one to remove it from all of them.
    * **Assign owner:** sets the owner. Leave it at **Not assigned** to clear the owner. This changes only the contact's owner; their conversations keep their current agent.
-   * **Export:** starts a CSV export. Download it from the [Export tab](import-export.md#export-contacts) when it finishes.
+   * **Export:** choose the columns for the file, then click **Export**. Download it from the [Exports tab](import-export.md#export-contacts) when it finishes.
    * **Delete:** deletes the contacts permanently.
 
 To delete one contact, click the bin icon in its row and confirm with **Yes**.
@@ -129,31 +129,32 @@ If only one conversation can move, it moves without asking. If none can, you see
 
 ## Open a contact
 
-Click a contact's name to open its page. Click **Go back** to return.
+Click a contact's name to open its page. Click **Back to contacts** to return.
 
-<figure><img src="../.gitbook/assets/contact-detail.png" alt="John Smith&#x27;s contact page with the customer details, the repeat-buyer and vip tags, a Bengaluru address and the two lists John belongs to"><figcaption><p>A contact's detail page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/contact-detail.png" alt="John Smith&#x27;s contact page with the contact details, the repeat-buyer and vip tags, a Bengaluru address and the two groups John belongs to"><figcaption><p>A contact's detail page</p></figcaption></figure>
 
 The buttons at the top:
 
 * **Chat now:** opens a chat with the contact. Pick the **Channel** and click **Start Chat**; the channel of the last conversation is pre-selected. If the contact has no phone number, you see **This user does not have a phone number.**
 * **Edit profile:** opens the **Edit contact** drawer.
-* ⋯ → **Add to list:** adds the contact to one list.
+* ⋯ → **Add to group:** adds the contact to one group.
 * ⋯ → **Suppress profile:** turns all three consents off. When the contact is suppressed, it shows **Restore profile**, which turns them back on.
 * ⋯ → **Export profile:** starts an export of this one contact.
 * ⋯ → **Delete profile:** deletes the contact. Confirm with **Yes, delete**. This can't be undone.
 
-The left side shows **Customer details** (**Customer since**, **Customer ID** with a copy icon, **Country**, **Mobile number**, **Email address** and **Assigned to**), the contact's **Profile tags**, and every saved address under **Addresses**. The **Overview** shows **WhatsApp**, **Email** and **SMS** as **Subscribed** or **Not Subscribed**.
+The left side shows **Contact details** (**Mobile number**, **Email address**, **Country**, **Assigned to**, **Customer since**, and **Customer ID** with a copy icon), the contact's **Tags**, and every saved address under **Addresses**. To see which channels the contact is subscribed to, use the **Subscribed to** column in **Contacts**.
 
 The tabs below hold more detail:
 
-* **List:** the lists the contact belongs to. Click the bin icon to remove the contact from a list, or the arrow to open the list.
+* **Groups:** the groups the contact belongs to. Click the bin icon to remove the contact from a group, or the arrow to open the group.
 * **Segments:** the segments the contact matches. Click one to open it.
-* **Other:** extra data grouped by source, such as Shopify fields or custom fields from an import.
+* **Custom data:** the contact's items in each [list field](fields.md#items-on-a-contacts-page), one card per list, where you can add, edit and delete items. Below them, other extra data grouped by source, such as Shopify fields or custom fields from an import.
 * **Notes:** internal notes agents added in chats with this contact. Each note shows the agent, the channel and the date. Use the channel filter to show one channel, or **All channels**. The tab is read-only; if there are no notes, you see **No internal notes yet**.
 
 ## See also
 
 * [Import and export contacts](import-export.md): add many contacts from a file.
-* [Lists](lists.md): group contacts by hand.
+* [Groups](lists.md): group contacts by hand.
+* [Fields](fields.md): manage custom fields and list fields.
 * [Segments](segments.md): group contacts by rules.
 * [Tags](tags.md): label contacts.

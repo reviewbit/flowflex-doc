@@ -11,7 +11,7 @@ Each branch has its own:
 * WhatsApp channels, and the templates of each channel's WhatsApp Business Account
 * broadcasts
 * flows and workers
-* audience: contacts, lists, segments, custom fields, imports and exports
+* audience: contacts, groups, segments, fields, imports and exports
 * tags
 * conversations and custom chat folders
 * integrations
@@ -48,7 +48,7 @@ Your plan sets how many branches you can have. These messages tell you when you'
 
 | Message                                                                               | Cause                                                                       | Fix                                                                                             |
 | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| **Branch limit reached. You can purchase additional branches for … each in Billing.** | You use all the branches in your plan and add-ons                           | Add **Additional Branches** on [Plans](plans-and-add-ons.md). FlowFlex opens **Plans** for you. |
+| **Branch limit reached. You can purchase additional branches for … each in Billing.** | You use all the branches in your plan and add-ons                           | Add **Branches** under **Add more to your plan** on [Plans](plans-and-add-ons.md). FlowFlex opens **Plans** for you. |
 | **Branch limit reached. Please upgrade your plan to add more branches.**              | Your plan has no branch add-on                                              | Upgrade on [Plans](plans-and-add-ons.md)                                                        |
 | **Disabled by plan**                                                                  | You have more branches than your plan allows, for example after a downgrade | Hover over the status to see why. Add branches back to your plan to re-enable it.               |
 

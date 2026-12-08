@@ -10,10 +10,10 @@ Before building its order-tracking flow, Rangoli Store starts with a greeting. W
 
 ## Create the flow
 
-1. Go to **Workflows** → **Flows** and click **Create flow**.
+1. Go to **Flows** in the sidebar and click **Create flow**.
 2. Enter a **Flow name**, such as `Order help`. It's required, up to 100 characters.
 3. Optionally add a **Description**, a note for your team.
-4. Click **Create flow**. The builder opens.
+4. Click **Create flow**. The builder opens. See [Find your way around the builder](flow-builder.md) for a tour.
 
 You don't choose a WhatsApp number here. The number is set on the [worker](workers.md) that runs the flow, so one flow can run on several numbers.
 
@@ -21,11 +21,11 @@ A practice lesson in Learn flow builder doesn't create or switch on a real flow.
 
 ### The flow list
 
-The **Flows** tab shows each flow as a card with its trigger, name, status (**Published** or **Draft**), description and when it was last updated. Use **Search by flow name** to find a flow, and **Refresh** to reload the list.
+The **Flows** page shows each flow as a card with its trigger, name, status (**Published** or **Draft**), description and when it was last updated. Use **Search by flow name** to find a flow, and **Refresh** to reload the list.
 
 <figure><img src="../.gitbook/assets/flows-list.png" alt="Workflows page on the Flows tab with six flow cards: published flows triggered by WhatsApp Incoming Chat, Order shipped and Order placed, and two drafts, each with Create worker and Open buttons"><figcaption><p>The Flows tab with the demo flows</p></figcaption></figure>
 
-- **Open:** open the flow in the builder.
+- **Open:** open the flow's read-only view page. Click **Edit** there to change it.
 - **Create worker:** put the flow to work. Only published flows show this button.
 - **⋯** menu: **Edit details** to change the name or description, **Duplicate** to copy the flow, or **Delete**.
 
@@ -42,7 +42,7 @@ Every flow has exactly one Trigger, which starts it, and one End, which finishes
 
 ## Add a message
 
-1. Find **Text message** in **WhatsApp Blocks** and add it to the canvas.
+1. Find **Text message** in the side panel and click it, or drag it onto the canvas. The side panel opens collapsed: hover the icons, or click its arrow to show the names.
 2. Open the node.
 3. In **Destination number**, use **Insert Variable** → **Trigger** → **from**. The reply goes to whoever sent the message.
 4. Type `Hi `, insert **Trigger** → **name**, then type `, how can we help?`
@@ -52,26 +52,28 @@ See [Select and insert variables](using-variables.md) for nested fields, and [Te
 
 ## Connect the steps
 
-1. Draw a connection from Trigger's **Next step** output to the Text message.
-2. Draw a connection from the Text message's **Next step** output to End.
+1. Drag from Trigger's **Next step** output to the Text message.
+2. Drag from the Text message's **Next step** output to End.
+
+You can also click an output to open a small step menu beside it, and pick the next step there.
 
 ```text
 Trigger → Text message → End
 ```
 
-A node placed beside Trigger doesn't run until it's connected. You can also add the next step from a connection's picker. **Tidy layout** arranges the canvas, and **Undo tidy** puts the nodes back where they were.
+A node placed beside Trigger doesn't run until it's connected. **Tidy** in the canvas toolbar arranges the steps, and **Undo tidy** puts them back where they were.
 
 ## Check every path
 
 If you turn on response waiting or add choices, a node shows more outputs. Connect every output, including **No response**, to another step or to End.
 
-In a flow with branches, all finished paths can lead to the same End node. Remove nodes you don't use, and fix any errors the builder shows before you save.
+In a flow with branches, all finished paths can lead to the same End node. Remove nodes you don't use. You can save a draft with problems, but fix them before you publish: the problem pill on the canvas steps through each one.
 
 ## Save and publish
 
-1. Click **Save** to keep a draft version.
-2. Click the arrow beside **Save** and choose **Save and publish** to publish your changes.
-3. Check the version status to confirm the version you want is published.
+1. Click **Save as draft** to keep a draft version.
+2. Click **Publish**. FlowFlex checks the flow, saves it and asks you to confirm.
+3. Click **Publish** in the dialog.
 
 See [Versions and publishing](versions-and-portability.md).
 
@@ -79,7 +81,7 @@ See [Versions and publishing](versions-and-portability.md).
 
 Publishing a flow doesn't start it for incoming messages. To put it to work:
 
-1. On the **Flows** tab, click **Create worker** on the flow's card.
+1. On the **Flows** page, click **Create worker** on the flow's card.
 2. Choose **WhatsApp message**, name the worker, and pick the WhatsApp number.
 3. Set the active dates, then review and activate the worker.
 
@@ -102,6 +104,7 @@ The conversation preview in Learn flow builder is separate and uses sample data.
 ## See also
 
 - [Workflows overview](overview.md)
+- [Find your way around the builder](flow-builder.md)
 - [Workers](workers.md)
 - [Node reference](nodes.md)
 - [Troubleshooting](../help/troubleshooting.md)

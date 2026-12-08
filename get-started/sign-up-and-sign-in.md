@@ -4,13 +4,18 @@ description: "Create your FlowFlex account, set up your organisation, and sign i
 
 # Sign up and sign in
 
-You do all of this in the FlowFlex login app, a separate page from the main app. The first screen says **Welcome to FlowFlex**. Click **Get started** to create an account, or **Sign in to existing account** if you already have one.
+You sign up and sign in at **app.flowflex.ai**, the same address as the app itself. The first screen says **Welcome to FlowFlex**. Click **Get started** to create an account, or **Sign in to existing account** if you already have one.
+
+Short links work too: **app.flowflex.ai/login** opens the sign-in page, and **app.flowflex.ai/signup** opens **Create your account**. If you're already signed in, these pages take you straight into the app, or to **Choose an organisation** if you haven't picked one yet.
+
+> [!NOTE]
+> FlowFlex used to have a separate sign-in site and an older app address. Both now send you to **app.flowflex.ai**, so update any bookmarks. The first time you open the new address, sign in once.
 
 Alex Lee signs up with `alex@rangoli.example`, verifies the account by WhatsApp, and creates the **Rangoli Store** organisation. Later, when Chris Taylor accepts an invite, Chris signs in and goes straight into Rangoli Store.
 
 ## Create your account
 
-New accounts can start with a free trial. A banner at the top of the app shows how many days are left.
+New accounts start with a 14-day free trial, with no credit card needed. A banner at the top of the app shows how many days are left.
 
 1. On **Create your account**, fill in the fields below.
 2. Tick the box to agree to the **Terms of Service** and **Privacy Policy**. **Create account** stays disabled until you do.
@@ -19,7 +24,7 @@ New accounts can start with a free trial. A banner at the top of the app shows h
 | Field            | Required | Notes                                                                      |
 | ---------------- | -------- | -------------------------------------------------------------------------- |
 | **Your name**    | Yes      | Your full name, for example `Alex Lee`.                                    |
-| **Phone number** | Yes      | Pick the country code; it defaults to India (+91). Must be a valid number. |
+| **Phone number** | Yes      | FlowFlex guesses the country code from your time zone, so a shop in Dubai starts with +971. Change it if it's wrong. Gulf countries and India are listed first. Must be a valid number. |
 | **Email**        | Yes      | Your work email, for example `alex@rangoli.example`.                       |
 
 If the email is already registered, you see **An account with this email already exists.** Click **Log in instead**.

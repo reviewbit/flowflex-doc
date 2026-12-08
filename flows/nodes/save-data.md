@@ -4,6 +4,9 @@ description: "Add a row to one of your flow data tables, such as a survey answer
 
 # Save data
 
+> [!WARNING]
+> **Save data** is no longer offered in the builder, and the **Saved data** page is closed. Flows that already have a Save data step keep running it. For new flows, use [Save audience](audience-actions.md#save-audience) to save details to the contact, including items of a list field.
+
 ## When to use it
 
 Use Save data to keep a record you can review later in **Saved data**. After a delivery, Rangoli Store asks "How would you rate your delivery, 1 to 5?" and saves each customer's number and answer to a `delivery_feedback` table. To save details to the contact's own profile instead, use [Save audience](audience-actions.md#save-audience).

@@ -1,10 +1,10 @@
 ---
-description: "Tag a contact, save details to their profile, leave a note for your team, or hand the chat to an agent, all from inside a flow."
+description: "Tag a contact, save or read their profile and list items, leave a note for your team, or hand the chat to an agent, all from inside a flow."
 ---
 
 # Audience actions
 
-The four audience actions sit in **Audience Blocks**. Each one finds the customer by **Contact number**. For a flow started by an incoming WhatsApp message, insert **Trigger** → **from**; for another trigger, choose its customer phone field. See [Select and insert variables](../using-variables.md).
+The audience actions sit in **Audience Blocks**. Each one finds the customer by **Contact number**. For a flow started by an incoming WhatsApp message, insert **Trigger** → **from**; for another trigger, choose its customer phone field. See [Select and insert variables](../using-variables.md).
 
 None of these actions sends a message to the customer. Add a message node after them if the customer should hear something.
 
@@ -22,18 +22,72 @@ Add or remove tags on the contact, so you can find them later or route them diff
 
 ## Save audience
 
-Save information the flow collected to the contact's profile. If the contact isn't in your audience yet, it's created.
+Save information the flow collected to the contact's profile, or to an item of one of the contact's lists. If the contact isn't in your audience yet, it's created.
 
-**When to use it:** Rangoli Store asks new customers for their email address, then saves the reply to the contact's email field.
+**When to use it:** Rangoli Store asks new customers for their email address, then saves the reply to the contact's email field. After each order, the same step saves the order to the contact's `Orders` list.
 
 1. Add **Save audience** after the step that collects the information, and open it.
-2. Set **Contact number**.
-3. Under **Columns**, choose a column from **Existing columns** or **Profile fields**, or type a new name.
-4. Enter its value, such as the customer's captured reply. See [Use a customer's reply](../using-variables.md#use-a-customers-reply).
-5. Click **Add column** for each extra field.
-6. Click **Submit**, then connect **Next step**.
+2. Set **Contact number**, usually **Trigger** → **from**.
+3. Optionally, change **Marketing consent**: **Keep as is**, **Opt in**, **Opt out**, or **From a variable**. One choice sets email, SMS and WhatsApp marketing consent together.
+4. Under **Columns**, pick a column from **Existing columns** or **Profile fields**, or type a new name to create a column. Each column shows where it comes from under its name, such as **Custom** or **Shopify**.
+5. Enter its value, such as the customer's captured reply. See [Use a customer's reply](../using-variables.md#use-a-customers-reply).
+6. Click **Add column** for each extra field.
+7. Click **Submit**, then connect **Next step**.
 
-Choose an existing column when one already holds that information, so the profile doesn't end up with duplicate fields. To record answers in a table for reporting instead, use [Save data](save-data.md).
+Choose an existing column when one already holds that information, so the profile doesn't end up with duplicate fields.
+
+### Save to a list
+
+A list field holds several items per contact, such as a customer's orders or bookings. See [List fields](../../audience/fields.md#list-fields). To save to one:
+
+1. In a **Columns** row, pick the list from **Lists**. The row becomes the list's card. One Save audience step works on one list.
+2. Choose what to do with the item: **Add item**, **Update item** or **Remove item**.
+3. Under **FIELDS**, set a value for each item field you want to save. Click **+ Field** to add another field, or the **×** beside a field to leave it out. A field you leave out, or leave blank, isn't written, so an update keeps its old value.
+4. For **Update item** and **Remove item**, choose which items under **ITEM CONDITIONS** (see below).
+5. For **Update item**, choose **IF NO ITEM MATCHES**: **Add a new item** or **Do nothing**.
+
+| Action | What it does |
+| --- | --- |
+| **Add item** | On a list with an ID field, updates this contact's item with the same ID, or adds it if there's none. The ID field's value is required. On a list without an ID field, adds a new item each run. |
+| **Update item** | Changes the items the item conditions pick. Fields you don't set keep their value. |
+| **Remove item** | Removes the items the item conditions pick. |
+
+Rangoli Store's `Orders` list has **Order ID** as its ID field. A Save audience step after checkout uses **Add item** with **Order ID**, **Status** and **Order date**. When the order ships, another step uses **Update item** where **Order ID** is the trigger's order number, and sets **Status** to `shipped`.
+
+### Choose items with item conditions
+
+Item conditions read as a sentence, such as "Choose the **First** item sort by **Order date, newest first**", followed by the filters.
+
+1. Click the first pill to choose which item: **First**, **Last**, **Specific** (an item number from 1 to 500), or **Every** (Update and Remove only). If a contact has fewer matching items than the number you chose, the last one is used.
+2. Click the sort pill to choose the field to sort by and its direction, such as **Order date, newest first** or **Status, A to Z**. A sort is needed to pick one item; **Every** doesn't need one. Items without a value in the sort field are left out.
+3. Click **Filter** to open **Filter items**. Pick a field, an operator and a value, which can be fixed text or a variable. Click **+ Filter** to add another, and use **Match All | Any** to choose whether all or any of them must be true. Click **+ Filter group** to add groups, joined by all or any.
+
+On a list with an ID field, the conditions start as "Where **Order ID** is …" for you to fill in. The operators and filter details are the same everywhere you choose list items. See [Choose items from a list](../../audience/list-items.md).
+
+With **Update item** and **Every**, the ID field can't be set, because every matching item would get the same ID. With **Update item** and **Add a new item** on a list with an ID field, the new item's ID comes from the values you set, or from the "ID is" filter.
+
+> [!WARNING]
+> On a list without an ID field, two runs at the same moment may both add an item when none matches. For exact updates, give the list an ID field.
+
+## Get audience
+
+Read a contact's saved fields, and one item of their lists, into variables that later steps can use.
+
+**When to use it:** before replying to "Where is my order?", Rangoli Store reads the contact's name and the latest item of their `Orders` list, then sends "Hi Jane Doe, your order ORD-48213 is shipped."
+
+1. Add **Get audience** from **Audience Blocks** and open it.
+2. Set **Contact number**, usually **Trigger** → **from**. Only contacts in this branch are found.
+3. In **Fields**, choose what to read: **Standard fields** such as **Name**, **Email** or **Tags**, **Custom columns**, or **Lists**. You can read up to 50 fields and 5 lists.
+4. For each list, choose which item to read with the same item conditions as Save audience, such as "Choose the **First** item sort by **Order date, newest first**". Filters are optional, and **Every** isn't offered: Get audience reads one item.
+5. Click **Submit**, then connect each output.
+
+| Output | When it's used |
+| --- | --- |
+| **Found** | The contact exists. A field the contact doesn't have, or a list with no matching item, comes back empty. |
+| **Not found** | No contact with this number in this branch. |
+| **Error** | The contact couldn't be read. |
+
+In a later step, open [Insert Variable](../using-variables.md), choose the Get audience step and pick a field. A list's item fields are named after the list and the field, such as **Orders: Status**.
 
 ## Add Note
 
@@ -57,7 +111,7 @@ Hand the conversation to a person on your team. The chat appears in that agent's
 1. Add **Assign agent** and open it.
 2. Set **Contact number**.
 3. In **Assign to**, choose how to pick the agent:
-   - **Choose in each worker:** each [worker](../workers.md) that runs this flow picks who this step assigns to. Enter a **Name for this choice**, such as `Sales team`. Workers see this name when they answer **Who these steps assign to**.
+   - **Choose in each worker:** each [worker](../workers.md) that runs this flow picks who this step assigns to: one agent, or a round robin. For a round robin, the worker can also set **Only assign to** and **Never assign to**. Enter a **Name for this choice**, such as `Sales team`. Workers see this name on the step's card.
    - **Round robin (next agent in the branch):** share chats across the branch's agents in turn.
    - **Least busy (fewest open chats):** assign the agent with the fewest open chats.
 4. Select **Don't reassign if already assigned** to keep a returning customer with the agent who already has their chat, or who owns them in Audience when there's no chat yet.
@@ -77,5 +131,5 @@ The flow doesn't stop at the handover. Connect **Next step** to **End** if nothi
 ## See also
 
 - [Contact-tag conditions](contact-tag-conditions.md)
-- [Save data](save-data.md)
+- [Audience fields](../../audience/fields.md)
 - [Workflows overview](../overview.md)
