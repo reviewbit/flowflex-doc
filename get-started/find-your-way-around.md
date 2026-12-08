@@ -16,25 +16,27 @@ The sidebar has two groups, **MAIN** and **SETTINGS**. Click the FlowFlex logo a
 
 Under **MAIN**:
 
-* **Workflows** (Beta): build automated WhatsApp flows and run them. The page has three tabs: **Flows**, **Workers** and **Saved data**. See [Flows overview](../flows/overview.md) and [Workers](../flows/workers.md). If you don't see **Workflows**, contact FlowFlex support.
+* **AI agent** (Beta): set up an AI agent that answers customers for you. You only see it if FlowFlex has turned the AI agent on for your organisation.
+* **Flows**: build automated WhatsApp flows. See [Flows overview](../flows/overview.md).
+* **Workers**: run your flows on a WhatsApp number. See [Workers](../flows/workers.md).
 * **Broadcasts**: send one message to many contacts. See [Broadcasts overview](../broadcasts/overview.md).
 * **Templates**: create WhatsApp message templates. See [Create a template](../whatsapp/create-template.md).
 * **Channels**: connect and manage WhatsApp numbers. See [Connect a WhatsApp channel](../whatsapp/connect-channel.md).
-* **Audience**: your contacts, lists and segments. See [Audience](../audience/overview.md).
+* **Audience**: your contacts and how you organise them. The page has tabs for **Contacts**, **Groups**, **Segments**, **Tags**, **Fields**, **Imports** and **Exports**. **Groups** used to be called **Lists**, and **Fields** is where you manage your own contact fields. See [Audience](../audience/overview.md) and [Fields](../audience/fields.md).
 * **Messaging** → **Conversations**: chat with your contacts. A pill shows how many messages are unread. See [Conversations](../messaging/conversations.md).
 * **Messaging** → **Settings**: messaging settings. See [Messaging settings](../messaging/settings.md).
 * **Messaging** → your folders: any custom chat folders you created.
 
 Under **SETTINGS**:
 
-* **Integrations**: connect your own systems. See [Integrations](../integrations/overview.md).
+* **Integrations**: connect your own systems and apps, including **API connections** for calling your own APIs from flows. See [Integrations](../integrations/overview.md) and [API connections](../integrations/api-connections.md).
 * **Billing**: your billing overview and wallet. See [Billing and wallet](../account/billing-and-wallet.md).
 * **Settings** → **Account**: your own profile.
 * **Settings** → **Plans**: compare and choose plans. See [Plans and add-ons](../account/plans-and-add-ons.md).
 * **Settings** → **Teams**: invite people and manage teams. See [Teams](../account/teams.md).
 * **Settings** → **Branches**: add and manage branches. See [Branches](../account/branches.md).
 
-> \[!NOTE] You only see the items your role allows. For example, **Broadcasts** needs **Broadcast view**. **Billing**, **Plans**, **Teams** and **Branches** need **Full control**. See [Roles and permissions](../account/roles-and-permissions.md).
+> \[!NOTE] You only see the items your role allows. For example, **Broadcasts** needs **Broadcast view**, **Flows** needs **Workflow view**, and **Workers** needs **Campaign view**. **Billing**, **Plans**, **Teams** and **Branches** need **Full control**. See [Roles and permissions](../account/roles-and-permissions.md).
 
 If your plan is not active, clicking a sidebar item shows **Upgrade Required** with an **Upgrade** button.
 
@@ -72,11 +74,13 @@ The **Explore Flowflex** cards take you to the main areas. You see only the card
 
 The top bar shows where you are, then your wallet balance, your name and the notifications bell on the right.
 
+On a computer, the **Conversations** screen has no top bar, so the chat gets the full height. Use the sidebar to move around, or open any other page to get the top bar back.
+
 ### Wallet balance
 
-The chip with a coin icon shows your wallet balance. Hover over it to see the full balance and the time of the last activity. Click it to open your wallet. See [Billing and wallet](../account/billing-and-wallet.md).
+The chip with a coin icon shows your available wallet balance. Hover over it to see the full amount, any pending charges, such as **120.00 credits pending charges (approximate)**, and the time of the last activity. Click it to open your wallet. See [Billing and wallet](../account/billing-and-wallet.md#see-your-balance-and-spend).
 
-Recent usage can take a little while to appear in your balance.
+Recent usage can take up to 2 hours to appear in your balance.
 
 ### Your name and branch
 
@@ -112,7 +116,7 @@ The bell opens **Notifications**. An orange dot means you have unread notificati
 
 You get a notification when longer tasks finish, for example:
 
-* Audience imports and exports, and bulk actions on contacts, lists, segments and templates. A bulk action reports what happened, such as **Add tag completed — 120 contacts updated.**
+* Audience imports and exports, and bulk actions on contacts, groups, segments and templates. A bulk action reports what happened, such as **Add tag completed — 120 contacts updated.**
 * WhatsApp template status updates and template deletions.
 * Broadcast metrics exports.
 * Wallet recharges and credits.
@@ -125,7 +129,7 @@ You get a notification when longer tasks finish, for example:
 
 Press **Ctrl+S** anywhere in the app to open quick search. Type part of a page name, then pick it to jump there.
 
-You can jump to Home, Workflow, Broadcast, Audience, Conversations, Chat Settings, Integrations, Account, Billing, Teams, Branches, Templates and Channels. Quick search leaves out pages your role cannot open, and the page you are already on.
+You can jump to Home, Workflow (your flows), Broadcast, Audience, Conversations, Chat Settings, Integrations, Account, Billing, Teams, Branches, Templates and Channels. Quick search leaves out pages your role cannot open, and the page you are already on.
 
 ## Organisation switcher
 
@@ -157,7 +161,9 @@ FlowFlex may also show an announcement bar above the top bar. Click **Click here
 
 ## AI Assistant button
 
-The round **AI Assistant** button with a robot logo sits in the bottom-right corner of each page. On the Conversations pages, a smaller button sits near the top right instead, so it doesn't cover the chat.
+The round **AI Assistant** button with a robot logo sits in the bottom-right corner of each page. On a phone, the Conversations pages show a smaller button near the top right, so it doesn't cover the chat.
+
+On a computer, the Conversations screen has no floating button. Open the **⋮** menu in the chat header and click **Ask FlowFlex support** instead.
 
 Click it to ask how to do something in FlowFlex, or to check why a broadcast, flow, channel or worker isn't working. If you still need help, the assistant hands you over to the FlowFlex support team. See [AI Assistant](../help/ai-assistant.md).
 

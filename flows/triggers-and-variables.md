@@ -31,6 +31,16 @@ Choose **WhatsApp**, then select **WhatsApp Incoming Chat** from **WhatsApp even
 
 A real flow starts from incoming messages only once it's published and an [active worker](workers.md) runs it on a WhatsApp number. Practice in Learn flow builder uses sample data and doesn't start a worker.
 
+## Run from chat
+
+Choose **FlowFlex**, then **Run from chat**, to let an agent start the flow for the contact they're chatting with, from the inbox. The contact's details come from the chat: **Trigger** → **from** is their number.
+
+Under **Fields agents fill**, add anything the agent should type before the flow runs, such as an order number. For each field, enter the **Label shown to agent**, choose its **Type** (**Text**, **Number**, **Date** or **Choice list**) and whether it's **Required**. Each field becomes a variable, such as `{{trigger.data.order_number}}`, named after its label. You can add up to 10 fields, or none if the agent only needs to start the flow.
+
+Changing a label after publishing changes its variable, so update any step that uses it.
+
+Rangoli Store's `Send return label` flow asks the agent for **Order number**, then sends the customer a return link for that order. To make it available in the inbox, publish the flow and activate a worker with **Run from chat** on the store's number. See [Workers](workers.md).
+
 ## Connected app events
 
 Choose **Apps**, then the connected app and the event, listed under the app's events, such as **Shopify events**. What information you get depends on the event: an order event may include a customer object and an item list, while another event has a different structure.

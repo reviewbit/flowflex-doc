@@ -36,9 +36,11 @@ How a template's quality is rated after approval, and when Meta pauses it, is co
 - **No emojis or line breaks in the header.** Meta may reject them. **Checked.**
 - **Footer:** up to 60 characters and no variables ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components)). **Checked.**
 - **Body:** required, up to 1,024 characters ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components)). **Checked.**
-- **Buttons:** up to 10 buttons in total, including up to 10 quick replies, 2 link buttons, 1 call button and 1 copy-code button. Each button needs a label of up to 25 characters, and labels must be different. Quick replies sit together; FlowFlex groups them automatically ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components)). **Checked.**
+- **Buttons:** up to 10 buttons in total, including up to 10 quick replies, 2 link buttons, 1 call button and 1 copy-code button. **Visit website**, **Send WhatsApp message** and **Call a number (per send)** all count as link buttons. Each button needs a label of up to 25 characters, and labels must be different. Quick replies sit together; FlowFlex groups them automatically ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components)). **Checked.**
 - **Links** start with `https://` or `http://`, are up to 2,000 characters, and have at most one variable, at the end. **Checked.**
-- **Call numbers** include the country code, digits only, such as `+919000000001`. **Checked.**
+- **Call numbers** include the country code, such as `+919000000001`. Pick the country in the phone field, then type the number. **Checked.**
+- **WhatsApp and call numbers set per send** (on **Send WhatsApp message** and **Call a number (per send)**) need 6 to 20 digits with the country code, and the opening message up to 500 characters. FlowFlex checks the sample in the template and the value on every send.
+- **Carousel card bodies:** up to 160 characters and at most 2 line breaks per card. WhatsApp rejects a card over either limit. FlowFlex marks the card in red while you write and won't submit it until you fix it.
 
 ## Examples that get approved
 

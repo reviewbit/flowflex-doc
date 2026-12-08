@@ -25,9 +25,15 @@ Have these ready:
 
 1. Go to **Channels** and click **Connect channel**. During onboarding, the Home page shows **Continue with Facebook** instead.
 2. If you see **Channel limit reached**, your plan has no free channel. Add an extra channel under **Settings** → **Plans** → **Configure Add-ons**, or upgrade your plan. See [Plans and add-ons](../account/plans-and-add-ons.md).
-3. In the Meta popup, pick or create the Business portfolio and the WhatsApp Business Account. Add the number and verify it with the code Meta sends. You have up to 15 minutes to finish. After that you see **WhatsApp signup timed out. Please restart connection.**: start again from step 1.
-4. Wait for **WhatsApp number configured successfully**. If you see **Finalizing channel setup**, registration is still running. Click **Refresh status** after a minute.
-5. Open the channel and fill in the **Business Profile**: description (up to 150 characters), address, email and website. Customers see these details on your WhatsApp profile.
+3. In the Meta popup, pick or create the Business portfolio and the WhatsApp Business Account. Add the number and verify it with the code Meta sends. There's no time limit while the popup is open. On the last screen, click **Finish**: if you close the popup before **Finish**, Meta may set up the number without telling FlowFlex.
+4. While you work, a **Connecting your WhatsApp number** dialog shows three steps: **Connect in Meta**, **Verify your WhatsApp account** and **Set up the channel**. Keep the FlowFlex tab open until it finishes. If you try to leave or reload the tab, your browser asks you to confirm, because a reload breaks the connection. To cancel, close the dialog while it's still on **Connect in Meta**.
+5. When the dialog shows **WhatsApp connected**, the number is ready to use. For a coexistence number, contacts and chat history from the WhatsApp Business app import in the next few minutes. Click **View channel** or **Done**.
+6. Open the channel. In **Business profile**, click **Edit**, fill in the description (up to 150 characters), address, email and website, and click **Save changes**. You can also change the profile photo here. Customers see these details on your WhatsApp profile.
+
+If the dialog shows **Channel added** instead, the number was added but its setup isn't finished:
+
+* **Setup is still finishing:** setup continues in the background and can take a few minutes. If the channel shows **Finalizing channel setup**, click **Refresh status** after a minute.
+* **Setup needs attention:** open the channel to see what needs fixing under **Needs attention**.
 
 ## Check the channel
 
@@ -44,7 +50,24 @@ The Channels table shows the state of each number:
 
 The actions on each row include **Connect** (to reconnect a disconnected channel), **Refresh status** and delete.
 
-Open a channel to see its Quality Rating, Business Verification Status, Display Name Status, Official Business Account (blue tick) and Throughput Level.
+## The channel page
+
+Open a channel to see its details. The top of the page shows **Connection**, **Health**, **Quality**, **Messaging limit** and **Throughput**, with **Refresh status** to pull the latest from Meta. Below that:
+
+* **Needs attention:** any problem with the number, such as a disconnection, with **How to fix** where there are steps to follow. It only appears when there is something to fix.
+* **Account & verification:** **Business verification**, **Display name** status, **Official business account** (blue tick), **Throughput level** and, for some channels, **WhatsApp billing**. See [Who bills you for WhatsApp messages](connect-channel.md#who-bills-you-for-whatsapp-messages).
+* **WhatsApp Business app import:** for a coexistence number, the progress of the **Contacts** and **Chat history** import.
+* **Identifiers:** **Phone number ID**, **WABA ID**, **Business portfolio ID** and **Channel ID**, with a copy button each. Share these with support when you ask for help.
+* **Business profile:** the description, address, email and websites customers see. Click **Edit** to change them.
+* **Default audience tags:** tags added to contacts when they chat with this number. Click **Edit**, pick or create tags, and click **Save tags**. See [Tags](../audience/tags.md).
+
+## Who bills you for WhatsApp messages
+
+Meta charges for WhatsApp messages. Usually FlowFlex pays Meta and charges your FlowFlex wallet. See [Billing and wallet](../account/billing-and-wallet.md).
+
+Some businesses pay Meta directly, with their own card on the WhatsApp Business Account. For those channels, **Account & verification** shows **WhatsApp billing**: "Meta bills your own payment method directly. Not charged to your Flowflex wallet." Messages sent from that number aren't charged to your wallet.
+
+Each WhatsApp Business Account also has a billing currency, set in Meta. Meta's prices differ by currency, so if your accounts are billed in more than one currency, the message price list in FlowFlex has a switch such as **INR-billed accounts** and **USD-billed accounts**. Prices are always shown in credits.
 
 ## If a channel is disconnected in Meta
 
@@ -58,7 +81,7 @@ For a Coexistence number, the reason is one of these:
 * The WhatsApp Business app was inactive for too long.
 * The business account was downgraded in Meta.
 
-The channel page shows the same reason under **Errors & Warnings**, as **Disconnected in Meta** or **WhatsApp Business app disconnected**.
+The channel page shows the same reason under **Needs attention**, as **Disconnected in Meta** or **WhatsApp Business app disconnected**.
 
 While a channel is disconnected, FlowFlex can't send from it: chat replies, flows and broadcasts on that number stop. A reply from **Conversations** fails with "This WhatsApp number was disconnected from FlowFlex in Meta. Reconnect the channel to send messages."
 
@@ -81,7 +104,8 @@ After that, Meta raises the limit one level at a time (10K, 100K, Unlimited), wi
 | Message                        | Cause                                                                | Fix                                                                        |
 | ------------------------------ | -------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | **Disconnected**               | Meta removed FlowFlex's access, or the WhatsApp Business app number was disconnected | Hover the badge for the reason, then click **Connect**. See [If a channel is disconnected in Meta](connect-channel.md#if-a-channel-is-disconnected-in-meta). |
-| **WhatsApp signup timed out. Please restart connection.** | The Meta popup wasn't finished within 15 minutes | Start the connection again. |
+| **WhatsApp connection failed** | Meta or FlowFlex couldn't finish connecting the number | Read the reason in the dialog, then click **Connect channel** to try again. |
+| The number shows as connected in Meta, but not in FlowFlex | The Meta popup was closed before **Finish** | Click **Connect channel** and complete the popup again, including **Finish**. If it still fails, contact support. |
 | Display name declined          | The name doesn't match the brand                                     | Rename it to match the website or signage, then resubmit.                  |
 | **Channel needs reconnecting** | The number is connected at Meta but FlowFlex can't send for it yet   | Reconnect the channel from the channel page, or click **Contact Support**. |
 

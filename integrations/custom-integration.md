@@ -20,7 +20,7 @@ Rangoli Store creates an integration called `Rangoli Order Events` with an `orde
 
 <figure><img src="../.gitbook/assets/custom-integration-events.png" alt="Create custom integration form for Rangoli Order Events with an order.placed event, beside the webhook URL, headers and a sample curl request"><figcaption><p>Adding events to a custom integration</p></figcaption></figure>
 
-Click **Cancel** or **Back to integrations** to leave without creating anything.
+Click **Cancel** or **Back to integrations** to leave without creating anything. If you've filled anything in, FlowFlex asks you to confirm first, because what you entered will be lost.
 
 ### Details
 
@@ -158,7 +158,7 @@ For the full developer guides, see the [Developer quick start](../developers/qui
 
 1. In the flow's **Trigger**, under **Start this flow from**, choose **Custom**, then your integration, then the event. Only active integrations are listed. See [Choose the trigger](../flows/triggers-and-variables.md).
 2. Publish the flow.
-3. Go to **Workflows** → **Workers** and create a worker for the flow. Under **What starts this worker?**, choose **Custom integration**, then activate the worker. See [Workers](../flows/workers.md).
+3. Go to **Workers** and create a worker for the flow. Under **What starts this worker?**, choose **Custom integration**, then activate the worker. See [Workers](../flows/workers.md).
 
 From then on, each matching event starts the flow with the event's data.
 
@@ -176,7 +176,9 @@ On the **Integrations** page, click **Manage connection** on the integration's c
 
 1. Click **Edit**. The **Edit integration** page opens.
 2. Change the details, events or options.
-3. Click **Save changes**, or **Cancel** to discard them. Changes apply to new requests right away.
+3. Click **Save changes**. Changes apply to new requests right away.
+
+To leave without saving, click **Cancel**. If you changed anything, confirm **Discard changes?** with **Discard changes**, or click **Keep editing**.
 
 Editing doesn't change the API key or secret.
 

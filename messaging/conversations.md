@@ -4,7 +4,7 @@ description: "Read, reply to, assign and organise your customers' WhatsApp chats
 
 # Conversations
 
-**Messaging** → **Conversations** shows every chat your team can see. The screen has three parts: the conversation list on the left, titled **Inbox**, the open chat in the middle with its header and composer, and the **Customer Details** panel, which opens when you click the contact's name.
+**Messaging** → **Conversations** shows every chat your team can see. The screen has three parts: the conversation list on the left, titled **Inbox**, the open chat in the middle with its header and composer, and the **Customer Details** panel, which opens when you click the contact's name. On a computer, the chat screen has no app top bar, so the inbox uses the full height of the window.
 
 On a Monday morning, Chris Taylor, a support agent at Rangoli Store, opens **Unassigned** and finds a question from John Smith about a delayed order. Chris assigns the chat to themselves, replies with the `/hours` quick reply and a tracking update, and marks the chat **Resolved** once John confirms the parcel arrived.
 
@@ -80,13 +80,14 @@ A new chat has no open 24-hour window, so your first message must be a template.
 
 ## Chat header actions
 
-The header shows the contact's name, tags and number. From it you can:
+The header shows the contact's name, tags and phone number. From it you can:
 
 * **Change status:** click the status pill, such as **Open**. In **Set status**, pick **Open**, **Pending** or **Resolved**. A resolved chat shows **Reopen** instead of **Open**.
 * **Add or remove tags:** click **+ Tag**. In **Categorize contact**, tick tags, or type a new name and click **Create "…"**. This needs the **Audience edit** permission.
-* **Assign to yourself:** if the chat isn't yours, a banner appears above the composer. Click **Assign to me →**.
+* **Assign to yourself:** if the chat isn't yours, a line above the composer reads **Not assigned to you ·**. Click **Assign to me**.
 * **Assign to someone else:** right-click the chat in the list and choose **Assign agent**, or use **Assigned to** in **Customer Details**.
 * **Clear chat:** click **⋮** → **Clear chat** → **Yes**. This removes the messages from FlowFlex only. The customer's WhatsApp isn't affected.
+* **Get help:** click **⋮** → **Ask FlowFlex support** to open the support assistant.
 
 On a phone, **⋮** also holds **Mark as pending** (or **Mark as reopened**) and **Assign to me**.
 
@@ -94,17 +95,23 @@ On a phone, **⋮** also holds **Mark as pending** (or **Mark as reopened**) and
 
 <figure><img src="../.gitbook/assets/conversations-composer.png" alt="John Smith&#x27;s open chat about the Diwali sale, with John's tags at the top and a reply about free exchanges typed in the message box"><figcaption><p>Replying to a customer in Conversations</p></figcaption></figure>
 
-Type in the composer and press **Enter** to send. Press **Shift+Enter** for a new line.
+Type in the box at the top of the composer. Under it, one row holds everything else:
 
-The composer toolbar has:
+* **Reply** and **Note:** choose whether you're writing to the customer or a note for your team. See [Mentions and internal notes](conversations.md#mentions-and-internal-notes).
+* **Attach a file** (the paperclip). You can also paste a file or drop it on the composer. See [Attachments](conversations.md#attachments).
+* **Emoji**, or type `:` to search for one.
+* **Quick replies** (the lightning icon), or type `/`. See [Quick replies](conversations.md#quick-replies).
+* **Mention a teammate** (@). See [Mentions and internal notes](conversations.md#mentions-and-internal-notes).
+* **Formatting:** shows **Bold**, **Italic**, **Strikethrough**, **Monospace**, **Bulleted list** and **Numbered list**. You can also select text to format it.
+* **Send a template**, to open the template drawer. See [Send a template in a chat](conversations.md#send-a-template-in-a-chat).
+* **Run worker**, to start a worker for this contact. See [Run a worker from a chat](conversations.md#run-a-worker-from-a-chat).
+* **Expand composer**, for a bigger editor.
+* **Record a voice note**, up to 4 minutes, then click **Send**. Click the bin icon (**Discard**) to throw it away.
+* **Send**.
 
-* **Bold**, **Italic**, **Bulleted list** and **Numbered list** to format your text.
-* **Emoji** to insert an emoji.
-* **Attach file** to add one file. See [Attachments](conversations.md#attachments).
-* **Record a voice note** to record up to 4 minutes, then click **Send**. Click the bin icon to discard it.
-* **Assign** (@) to mention a teammate. See [Mentions and internal notes](conversations.md#mentions-and-internal-notes).
-* **Choose template** to open the template drawer.
-* **Expand composer** to open a larger editor.
+A line under the composer shows which key sends, for example "Enter to send · Shift + Enter for a new line". Click it to switch between **Enter** to send and **Ctrl+Enter** (**⌘+Enter** on a Mac) to send, which is safer for long replies.
+
+While you type a reply, the customer sees "typing…" in WhatsApp.
 
 ### Attachments
 
@@ -142,11 +149,11 @@ Once you've fixed the cause, send your reply again.
 
 An internal note is visible to your team only. The customer never sees it.
 
-* To add a note, type it and click **Internal note**.
+* To add a note, click **Note** in the composer (or press **Alt+P**). The composer shows **Only your team sees notes**. Type the note and click **Add note**. Click **Reply** (or press **Alt+L**) to go back to messaging the customer.
 * On a phone, switch the composer from **Reply to customer** to **Internal note** (**Only your team sees this**), type the note, and tap **Add note**. Switch back to **Reply to customer** and tap **Send** to message the customer.
-* To edit or delete your note, hover over it and click **Edit note** or **Delete note**.
+* To edit or delete your note, hover over it and click **Edit note** or **Delete note**. While you edit, click **Update note** to save or **Cancel edit** to stop.
 
-To hand a chat to a teammate, type `@` or click **Assign**, then pick a name, such as Alex Lee. The button changes to **Save note & assign**. Clicking it saves the note and assigns the chat to Alex Lee.
+To hand a chat to a teammate, type `@` or click **Mention a teammate**, then pick a name, such as Alex Lee. The composer shows "Assigns Alex Lee when saved", and the button changes to **Add note & assign**. Clicking it saves the note and assigns the chat to Alex Lee.
 
 A message that mentions a teammate is always saved as a note and never sent to the customer. You need the **Conversation assign** permission to mention.
 
@@ -156,9 +163,8 @@ WhatsApp lets you send free-form messages only within 24 hours of the customer's
 
 After the window closes:
 
-* The composer shows **WhatsApp requires an approved template to start or restart this conversation. Pick one to message the customer, or add an internal note below.**
-* **Send** and voice notes are hidden, so you can only send a template or add an internal note.
-* The chat ends with "To restart the conversation, you need to send a template message and wait for customer response".
+* A card replaces the composer: "The 24-hour reply window has closed. Send a template to start the conversation again; once the customer replies, you can write freely."
+* The card offers **Choose a template**, **Run worker** (when a worker can be started from this chat) and **Write a note**, which opens the composer for an internal note.
 
 When the customer replies, the window opens again for 24 hours.
 
@@ -166,15 +172,28 @@ When the customer replies, the window opens again for 24 hours.
 
 You need the **Template view** permission to see templates.
 
-1. Click **Choose template**.
+1. Click **Send a template** in the composer, or **Choose a template** when the reply window is closed.
 2. In **Choose a template**, search with **Search approved templates**. Only Approved templates for this chat's channel appear.
 3. Click a template, such as `order_shipped_v1`, to see its **Preview**.
-4. Fill in each field under **Dynamic variables**, such as the customer's name. For a location header, fill in **Latitude**, **Longitude**, **Location name** and **Address**.
+4. Fill in each field under **Dynamic variables**, such as the customer's name. For a location header, fill in **Latitude**, **Longitude**, **Location name** and **Address**. For a **Send WhatsApp message** or **Call a number (per send)** button, fill in the number (and the opening message), or leave it empty to use the template's sample value.
 5. Click **Send to** followed by the contact's number. The template appears in the chat.
 
 If the list is empty, click **Create Template**. See [Create a template](../whatsapp/create-template.md).
 
-> \[!WARNING] If the contact has opted out of WhatsApp marketing, a dot appears on **Choose template**. Hover over it to see **This customer is not subscribed to WhatsApp marketing. Marketing templates will be skipped.** Send a Utility template instead, or ask the customer to reply START. See [Subscription Auto Replies](settings.md#subscription-auto-replies).
+> \[!WARNING] If the contact has opted out of WhatsApp marketing, a dot appears on **Send a template**. Hover over it to see **This customer is not subscribed to WhatsApp marketing. Marketing templates will be skipped.** Send a Utility template instead, or ask the customer to reply START. See [Subscription Auto Replies](settings.md#subscription-auto-replies).
+
+## Run a worker from a chat
+
+**Run worker** starts a worker for the contact you're chatting with, for example to send a booking confirmation flow. It lists the workers whose flow starts from the **Run from chat** trigger and that are active on this chat's number.
+
+1. Click **Run worker** in the composer, or on the closed-window card.
+2. In **Run a worker**, pick the worker.
+3. Fill in the fields it asks for, if any.
+4. Click **Start worker**.
+
+If the list is empty, no flow on this number uses the **Run from chat** trigger yet. See [Workers](../flows/workers.md).
+
+A worker whose first step sends a template can restart a conversation after the 24-hour window has closed.
 
 ## Customer Details
 

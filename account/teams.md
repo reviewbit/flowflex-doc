@@ -67,11 +67,13 @@ Taylor Morgan, like Chris Taylor, gets the **Support agent** role, **Selected br
 3. Admins can also set the member's **Phone number** and click **Verify phone number**.
 4. Click **Save changes**. You see **User updated**.
 
+If you leave the **Invite member** or **Edit member** page before sending or saving, FlowFlex asks **Leave without saving?** first.
+
 ## Limits and messages
 
 | Message                                                                          | Cause                                       | Fix                                                                                          |
 | -------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| **User limit reached. You can purchase additional users for … each in Billing.** | All user seats are in use                   | Add **Additional Users** on [Plans](plans-and-add-ons.md). FlowFlex opens **Plans** for you. |
+| **User limit reached. You can purchase additional users for … each in Billing.** | All user seats are in use                   | Add **Users** under **Add more to your plan** on [Plans](plans-and-add-ons.md). FlowFlex opens **Plans** for you. |
 | **User limit reached. Please upgrade your plan to add more users.**              | Your plan has no user add-on                | Upgrade on [Plans](plans-and-add-ons.md)                                                     |
 | **Cannot invite N users. Your … plan allows only … users.**                      | You invited more people than you have seats | Invite fewer people, or add seats                                                            |
 | **Select at least one branch.** / **Select at least one channel.**               | **Selected** is chosen with nothing picked  | Pick one, or choose another option                                                           |

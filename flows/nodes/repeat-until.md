@@ -11,7 +11,7 @@ Use Repeat until when you need to try something more than once. Rangoli Store ch
 ## Set it up
 
 1. Add **Repeat until** from **Logic Blocks**.
-2. Add the steps to repeat after it, such as an [API](api.md) node that looks up the order and a [Set time delay](set-time-delay.md) of 1 hour. Save the API node with a response example that includes the status.
+2. Add the steps to repeat after it, such as an [API](api.md) node that looks up the order and a [Set time delay](set-time-delay.md) of 1 hour. Save the API node with a sample response that includes the status.
 3. Add **End loop** after the repeated steps.
 4. Open Repeat until and set **Maximum iterations**, from 1 to 10, such as `3`.
 5. Under **Stop when (checked after each iteration)**, add the condition, such as the API's order status equals `shipped`.

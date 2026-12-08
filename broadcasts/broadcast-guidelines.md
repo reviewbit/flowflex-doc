@@ -62,11 +62,11 @@ That pace is our advice; Meta doesn't publish a warm-up schedule. What works:
 
 ### Let FlowFlex send in batches
 
-You don't have to send everything at once. In **Schedule & audience**, set **Daily send count** to the number of people to reach each day. FlowFlex sends the broadcast in daily batches, 24 hours apart, until everyone has it or the **End date** arrives. Leave it empty to use your full portfolio limit.
+You don't have to send everything at once. In **Audience & schedule**, set **Messages per day** to the number of people to reach each day. FlowFlex sends the broadcast in daily batches, 24 hours apart, until everyone has it. It suggests 75% of your portfolio limit, so chats, automations and other template sends still have room.
 
-Batches protect you twice. If the first day gets a poor reaction, you can **Pause** before the rest go out. And the daily count can't go over your portfolio limit. If you plan two broadcasts for the same days, split the limit between them, because they share it.
+Batches protect you twice. If the first day gets a poor reaction, you can **Pause** before the rest go out, and the messages not yet sent wait for you. And the daily count can't go over your portfolio limit. If you plan two broadcasts for the same days, split the limit between them, because they share it.
 
-Pick an end date that leaves room for every batch. If 5,000 people get 1,000 a day, the broadcast needs at least five days. The review screen warns you when part of your audience won't fit in the schedule.
+FlowFlex works out the end date for you: if 5,000 people get 1,000 a day, **Your schedule** shows five days of sending. To finish by a set date instead, click **Edit** next to **Ends around**, and FlowFlex raises the daily count to fit, up to your limit.
 
 ### Meta tests your first messages too
 
@@ -120,7 +120,7 @@ Meta's own advice is short: make each message personal and useful, avoid open-en
 
 **Send at a good time.** Aim for your customers' daytime, roughly 10 AM to 8 PM, and set **Time zone** to where they live, not where you are. Rangoli Store sends at 11 AM on Saturdays, when its customers are planning their weekend shopping.
 
-**Don't send too often.** One or two marketing broadcasts a week is plenty for most audiences, with a few days between broadcasts to the same people. Meta also limits how many marketing messages each person receives from all businesses together, so someone with a busy inbox may not get yours that day ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits/)). Those messages fail with **Ecosystem health** and are worth trying again later. Turn on **Retry failed messages after 48 hrs**, set an end date more than 48 hours after the start, and FlowFlex tries them once more for you.
+**Don't send too often.** One or two marketing broadcasts a week is plenty for most audiences, with a few days between broadcasts to the same people. Meta also limits how many marketing messages each person receives from all businesses together, so someone with a busy inbox may not get yours that day ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits/)). Those messages fail with **Ecosystem health** and are worth trying again later. Keep **Retry failed messages** on, and FlowFlex tries them once more after 48 hours.
 
 **Test before you publish.** In the publish window, use **Send a test message** to send the broadcast to your own phone first. Check the name, the image, the link, and that the button opens the right page.
 

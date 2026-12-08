@@ -36,7 +36,7 @@ In FlowFlex, create a custom integration with an `order.placed` event. See [Cust
 3. In the message, type a greeting and use **Insert Variable** to add fields from the event data, for example `Hi {{trigger.name}}, your order {{trigger.order_id}} is confirmed!`
 4. Set **Destination number** to the customer's number from the event, `{{trigger.phone}}`.
 5. Click the arrow beside **Save** and choose **Save and publish**.
-6. Go to **Workflows** → **Workers** and create a worker for the flow. Under **What starts this worker?**, choose **Custom integration**, then activate the worker. See [Workers](../flows/workers.md).
+6. Go to **Workers** and create a worker for the flow. Under **What starts this worker?**, choose **Custom integration**, then activate the worker. See [Workers](../flows/workers.md).
 
 A Text message reaches customers only during an active conversation. To message customers who haven't written to you recently, use an approved [Template message](../flows/nodes/template-message.md) instead. See [Choose the trigger](../flows/triggers-and-variables.md) for how event fields become `{{trigger.*}}` variables.
 

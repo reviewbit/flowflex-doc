@@ -40,32 +40,59 @@ First fill in **Template details**:
 2. Pick the **Language** of the content. For several languages, create one template per language with the same name.
 3. For a Marketing template, pick a **Template format**: **Standard** (one message) or **Carousel** (2 to 10 swipeable cards).
 
-Then write the message. The preview shows how it will look on the customer's phone.
+Then write the message. The preview shows how it will look on the customer's phone, including Arabic and other right-to-left text.
 
 | Part    | Required | Limits in FlowFlex                                                                                                                                                                                      |
 | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Header  | No       | **None**, **Text** (60 characters, up to one variable `{{1}}`), **Image** (JPEG/PNG, 5 MB), **Video** (MP4/3GPP, 16 MB), **Document** (PDF/Office/txt, 100 MB) or **Location** (filled in at send time) |
 | Body    | Yes      | 1,024 characters. Variables `{{1}}` to `{{15}}`, numbered only.                                                                                                                                         |
 | Footer  | No       | 60 characters, no variables                                                                                                                                                                             |
-| Buttons | No       | Up to 10 buttons, 25 characters of text each. More than 3 show as a list.                                                                                                                               |
+| Buttons | No       | Up to 10 buttons, 25 characters of text each. More than 3 show as a list. See [Buttons](create-template.md#buttons).                                                                                    |
 
 Every variable needs a sample value. Meta reviews the template using these samples, so make them realistic: `John` for a name, `ORD-48213` for an order ID, never `test` or `abc`.
 
 #### Buttons
 
-| Button                                            | Limit             | Notes                                                                                                                                                                                |
-| ------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Quick reply → **Marketing opt-out** (Recommended) | 1, Marketing only | The button text is your STOP keyword. Tapping it unsubscribes the contact automatically. Add it to every Marketing template.                                                         |
-| Quick reply → **Custom**                          | –                 | Free text such as "Yes, interested". Replies arrive in **Conversations**.                                                                                                            |
-| **Visit Website**                                 | 2                 | The link starts with `https://` or `http://`. **Static** URL, or **Dynamic** URL that adds `{{1}}` at the end, for example `https://rangoli.example/order/{{1}}`. FlowFlex converts links to a tracked short link to count clicks. |
-| **Call Phone Number**                             | 1                 | Include the country code, digits only after the `+`, for example `+919000000001`.                                                                                                     |
-| **Copy offer Code**                               | 1, Marketing only | Up to 15 characters. Not shown on WhatsApp Web.                                                                                                                                      |
+The **Buttons** section is optional. Click **Add button** and pick a type from **Quick reply buttons** or **Call-to-action buttons**. Each button is one row: its **Type**, its **Button text**, and below them the fields only that type has. Quick replies and actions are listed in their own groups, **Quick replies** and **Actions**, because WhatsApp requires each kind to stay together. Drag a row by its handle to reorder it within its group, and click the bin icon to remove it. A line under the buttons shows what you've used, such as "4 of 10 buttons · 2 of 2 website, WhatsApp or Call a number".
 
-Every button needs a label of up to 25 characters, and no two buttons can have the same label. FlowFlex groups quick replies together automatically, as WhatsApp requires.
+| Button                                            | Limit                     | Notes                                                                                                                                                                                                                                          |
+| ------------------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quick reply → **Marketing opt-out** (Recommended) | 1, Marketing only         | The button text is your STOP keyword. Tapping it unsubscribes the contact automatically. Add it to every Marketing template.                                                                                                                   |
+| Quick reply → **Custom**                          | –                         | Free text such as "Yes, interested". Replies arrive in **Conversations**.                                                                                                                                                                      |
+| **Visit website**                                 | 2 link buttons in total   | The link starts with `https://` or `http://`. **Static** URL, or **Dynamic** URL that adds `{{1}}` at the end, for example `https://rangoli.example/order/{{1}}`. FlowFlex converts links to a tracked short link to count clicks.             |
+| **Send WhatsApp message**                         | 2 link buttons in total   | Opens a WhatsApp chat with a number you choose, with an opening message already typed. See [Send WhatsApp message button](create-template.md#send-whatsapp-message-button).                                                                    |
+| **Call a number (per send)**                      | 2 link buttons in total   | Opens the phone's dialer with a number you can change on every send. See [Call a number (per send) button](create-template.md#call-a-number-per-send-button).                                                                                  |
+| **Call Phone Number**                             | 1                         | One fixed number, set in the template. Pick the country in the **Phone number** field, then type the number.                                                                                                                                  |
+| **Copy offer code**                               | 1, Marketing only         | Up to 15 characters. Not shown on WhatsApp Web.                                                                                                                                                                                                |
+
+WhatsApp counts **Visit website**, **Send WhatsApp message** and **Call a number (per send)** as link buttons, so a template can have 2 of them in total, in any mix. The **Add button** menu marks the last two with "Counts as a website button".
+
+Every button needs a label of up to 25 characters, and no two buttons can have the same label. Each new button starts with a label you can change, such as **Visit website**, **Send WhatsApp message** or **Call now**. FlowFlex groups quick replies together automatically, as WhatsApp requires.
+
+##### Send WhatsApp message button
+
+This button opens a WhatsApp chat with a number of your choice, with an opening message already typed for the customer. Use it to send customers to another WhatsApp number, such as a branch or a salesperson, without hard-coding that number in the template.
+
+Rangoli Store's Diwali template has a **Chat with your store** button. Each customer's broadcast fills in the number of their nearest branch, so customers in Kochi reach the Kochi counter.
+
+Fill in the **Sample values**:
+
+* **WhatsApp number:** required. Pick the country in the field, then type the number, for example `+91 90000 00001`. It must have 6 to 20 digits with the country code.
+* **Opening message (optional):** up to 500 characters, such as `Hi, I'd like to know more`.
+
+You can set a different number or message each time you send the template: in a broadcast, map them to an audience field or type a value. The sample values are used whenever a send leaves them empty. FlowFlex checks the number when you send. If it's not 6 to 20 digits, you see **Enter a WhatsApp number with its country code, 6 to 20 digits.**
+
+##### Call a number (per send) button
+
+This button opens the customer's phone dialer with a number you can change for every send, for example the phone of the agent who owns the contact. Fill in a **Sample phone number** with its country code. It's used whenever a send leaves the number empty.
+
+WhatsApp shows this button as a link button, with a link icon. If you want the call icon and the number is the same for everyone, use **Call Phone Number** instead.
 
 #### Carousel
 
 A carousel has 2 to 10 cards. All cards use the same header type (all images or all videos) and the same buttons as Card 1, with 1 or 2 buttons per card. A carousel has no header, footer or buttons outside the cards.
+
+Each card's body can have up to 160 characters and up to 2 line breaks. The card shows a character count, and a card over either limit is marked in red, for example "Body has 3 line breaks. WhatsApp allows up to 2, so join some lines." Fix it before you submit. Spaces and blank lines at the start and end of a card's body are removed when you submit.
 
 #### Authentication
 
@@ -95,11 +122,19 @@ If Meta refuses the template straight away, step 4 shows **Template could not be
 
 Fix the problem and submit again. After a refusal like this, you can use the same name again.
 
+## Duplicate a template
+
+To start a new template from an existing one, click **Duplicate** (the copy icon) on its row in **Templates**. The create wizard opens with everything filled in: category, language, header media, body, samples, buttons and carousel cards. The name gets `_copy` at the end, such as `diwali_sale_2026_en_copy`.
+
+The copy starts on the same channel when your branch has it, and you can pick another channel. Change what you need, then submit it for review like any new template. Removing the media in the copy doesn't affect the original template.
+
+Rangoli Store duplicates `diwali_sale_2026_en`, changes the language to Hindi and the name to `diwali_sale_2026_hi`, translates the text and submits it.
+
 ## Track the review
 
 <figure><img src="../.gitbook/assets/templates-list.png" alt="Templates list with two approved English templates on the Rangoli Store channel: diwali_sale_2026_en (Marketing) and order_shipped_v1 (Utility)"><figcaption><p>Templates list with the approved demo templates</p></figcaption></figure>
 
-FlowFlex receives status changes from Meta automatically. Click **Sync from Meta** on a row, or **Refresh**, to pull them sooner.
+FlowFlex receives status changes from Meta automatically. Click **Sync from Meta** on a row, or **Refresh**, to pull them sooner. Each row also has an eye icon to preview the template, **Duplicate** and delete.
 
 | Status    | Meaning                                                                           | What to do                                                        |
 | --------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------- |

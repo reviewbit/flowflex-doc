@@ -8,7 +8,7 @@ description: >-
 
 Verify your business in Meta Business Suite so your WhatsApp number can reach more customers and unlock features that need a verified business.
 
-Business verification is Meta's check that your Business portfolio belongs to a real, registered business. You do it in Meta Business Suite, not in FlowFlex. FlowFlex shows the result on your channel page as **Business Verification Status**.
+Business verification is Meta's check that your Business portfolio belongs to a real, registered business. You do it in Meta Business Suite, not in FlowFlex. FlowFlex shows the result on your channel page, under **Account & verification** → **Business verification**.
 
 You can connect a number and start sending before you verify. Until you do, your Business portfolio can message up to 250 unique customers in a rolling 24 hours.
 
@@ -51,7 +51,7 @@ Review usually takes a few working days. You can check progress in Security Cent
 
 ## After you're verified
 
-* Security Center shows **Verified**, and your channel page in FlowFlex shows the new **Business Verification Status**. It can take a little while for FlowFlex to show the change.
+* Security Center shows **Verified**, and your channel page in FlowFlex shows the new status under **Business verification**. Click **Refresh status** on the channel page to check sooner. It can take a little while for FlowFlex to show the change.
 * Your portfolio limit moves from 250 to 2,000 unique customers in 24 hours. Meta raises it further as your quality stays high. See [Grow the portfolio limit](../whatsapp/connect-channel.md#grow-the-portfolio-limit).
 
 If you later change the business name, address or phone number in Meta Business Suite, Meta asks you to verify again.
@@ -66,7 +66,7 @@ Three things get mixed up:
 | Official Business Account (blue tick) | A badge next to your WhatsApp name for notable brands. Needs verification first. | Request it for the number in WhatsApp Manager |
 | Meta Verified for business            | A paid monthly subscription with a badge and extra support.                      | Meta's subscription sign-up                   |
 
-FlowFlex shows the first two on the channel page as **Business Verification Status** and **Official Business Account**.
+FlowFlex shows the first two on the channel page, under **Account & verification**, as **Business verification** and **Official business account**.
 
 ## Common problems
 

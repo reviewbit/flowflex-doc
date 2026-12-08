@@ -30,6 +30,8 @@ The examples below use this order:
 
 Inside the loop, `loop.item` is the current item and `loop.index` is its position, starting at 0. On the first pass `{{loop.item.name}}` is "Brass diya set", and on the second it's "Cotton kurta".
 
+You can also open the list itself in Insert Variable: inside a loop that walks it, **Use one item of <list>** offers **The loop's item**, and the chip reads, for example, `name · current loop item`. A Start loop without a description shows "For each item in <list>" on its card.
+
 ## Connect it
 
 Connect **Start loop** → the repeated steps → **End loop**. Then connect End loop's **Next step** to what should happen once, after every item, or to **End**.

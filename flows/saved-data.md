@@ -4,7 +4,8 @@ description: "Collect answers from your flows in tables, such as survey replies,
 
 # Saved data
 
-> \[!NOTE] Workflows is in Beta. If you don't see it in the sidebar, contact FlowFlex support.
+> [!WARNING]
+> Saved data is no longer available. The **Saved data** page is closed and the **Save data** step isn't offered for new steps. Flows that already have a Save data step keep running it. To keep details a flow collects, save them to the contact with [Save audience](nodes/audience-actions.md#save-audience), for example in a list field.
 
 The **Saved data** tab under **Workflows** holds the data tables your flows fill in. A flow adds a row each time it reaches a [Save data](nodes/save-data.md) node. Tables belong to the current branch.
 

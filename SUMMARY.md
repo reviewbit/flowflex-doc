@@ -18,8 +18,10 @@
 
 * [Audience overview](audience/overview.md)
 * [Contacts](audience/contacts.md)
-* [Lists](audience/lists.md)
+* [Groups](audience/lists.md)
 * [Segments](audience/segments.md)
+* [Fields](audience/fields.md)
+* [Choose items from a list](audience/list-items.md)
 * [Tags](audience/tags.md)
 * [Import and export](audience/import-export.md)
 
@@ -37,13 +39,13 @@
 * [Quick replies](messaging/quick-replies.md)
 * [Messaging settings](messaging/settings.md)
 
-## Workflows
+## Flows
 
-* [Workflows overview](flows/overview.md)
+* [Flows overview](flows/overview.md)
 * [Learn flow builder](flows/learning-the-builder.md)
 * [Build your first flow](flows/building-a-flow.md)
+* [Find your way around the builder](flows/flow-builder.md)
 * [Workers](flows/workers.md)
-* [Saved data](flows/saved-data.md)
 * [Choose the trigger](flows/triggers-and-variables.md)
 * [Select and insert variables](flows/using-variables.md)
 * [Set up WhatsApp messages](flows/whatsapp-message-setup.md)
@@ -51,6 +53,9 @@
 * [Set conditions and choose paths](flows/setting-conditions.md)
 * [Wait for and validate a reply](flows/response-wait.md)
 * [Versions, publishing and JSON files](flows/versions-and-portability.md)
+* [Subflows](flows/subflows.md)
+* [Flow languages](flows/flow-languages.md)
+* [Actions](flows/actions.md)
 * [Nodes](flows/nodes.md)
   * [Text message](flows/nodes/text-message.md)
   * [Template message](flows/nodes/template-message.md)
@@ -69,7 +74,6 @@
   * [Set time delay](flows/nodes/set-time-delay.md)
   * [End](flows/nodes/end.md)
   * [API](flows/nodes/api.md)
-  * [Save data](flows/nodes/save-data.md)
   * [Save variable](flows/nodes/save-variable.md)
   * [Utils function](flows/nodes/utils-function.md)
   * [Audience actions](flows/nodes/audience-actions.md)
@@ -77,6 +81,8 @@
 ## Integrations
 
 * [Integrations overview](integrations/overview.md)
+* [API connections](integrations/api-connections.md)
+* [Meta Ads](integrations/meta-ads.md)
 * [Set up a custom integration](integrations/custom-integration.md)
   * [Developer quick start](developers/quick-start.md)
   * [Install and use the SDK](sdk/overview.md)

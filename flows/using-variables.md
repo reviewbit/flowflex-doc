@@ -52,16 +52,35 @@ For the name, the inserted reference stands for `{{trigger.customer.name}}`. Sel
 
 ## Choose one item or the whole list
 
-A list holds several items. Selecting the first item's name gives you only that one name. It doesn't repeat the message for every item.
+A list holds several items. In the picker, list entries read **Item 1**, **Item 2** and so on. Selecting a field inside **Item 1** gives you only that item's value. It doesn't repeat the message for every item.
 
-To work through all the items, add a **Start loop** and choose the complete list in **Specify list**. The picker offers list selection in fields that need a list. Inside the loop, use the current item's fields. See [Repeat over a list](nodes/for-loop.md).
+When you open a list, **Use one item of <list>** offers two ways to pick one item:
+
+- **Item number:** a fixed position, where 1 is the first item. The picker reads it back, such as "= the 3rd item". The chip then reads, for example, `status · 3rd item`.
+- **The loop's item:** inside a Start loop that walks this list, the item the loop is on, which changes on every pass. It's offered only inside that loop, and is the default there.
+
+Click the arrow to open that item and pick one of its fields.
+
+To work through all the items, add a **Start loop** and choose the complete list in **Specify list**. See [Repeat over a list](nodes/for-loop.md).
+
+## Select a whole object or list
+
+Sometimes a step needs a whole object or list, such as the full incoming message for an API request. Object and list cards in the picker have a **Select** action that inserts the whole value; clicking the card still opens it. Inside an object or list, a bar shows where you are and its size, with **Select whole object** or **Select whole list**.
+
+In an API step's JSON body, a whole object or list is quoted for you so the body stays valid, and the real value is sent.
+
+## Leave blank if missing
+
+If a value might not exist for some customers, such as an optional field from an integration, click its chip and tick **Leave blank if missing**. The value is then left empty when it's missing, instead of stopping the run. The chip gets a dashed outline.
+
+Rangoli Store's welcome message reads "Hi {name}, welcome back!" Some contacts have no saved name, so the name chip has **Leave blank if missing** ticked.
 
 ## Use an API response
 
-1. Set up and save the API node with a response example.
+1. Set up and save the API node with a sample response.
 2. Place the message or condition after the API's matching response output.
 3. Open **Insert Variable** and choose that API node.
-4. Choose the response example, such as **200**, then open its nested fields.
+4. Choose the response status, such as **200**, then open its nested fields.
 5. Select the value you need, such as **order** → **delivery_date**.
 
 For example, with this response:
@@ -72,13 +91,15 @@ For example, with this response:
 }
 ```
 
-Choose the API node → **200** → **order** → **delivery_date** to put the date in Rangoli Store's status message. The example helps you find the field. When the flow runs, the service supplies the real date.
+Choose the API node → **200** → **order** → **delivery_date** to put the date in Rangoli Store's status message. The sample helps you find the field. When the flow runs, the service supplies the real date.
 
-An error response can have different fields. On an error path, select fields from that error example rather than assuming the success fields exist. See [API](nodes/api.md).
+An error response can have different fields. On an error path, select fields from that status's sample rather than assuming the success fields exist. See [API](nodes/api.md).
 
 ## Fill a template placeholder
 
-Template placeholders such as `{{1}}` are positions in the approved message, and you fill each one with a value. For the approved message `Hi {{1}}, order {{2}} is confirmed.`:
+In a Template step written in the flow, you insert flow values straight into the message, and each one becomes a template variable. See [Template message](nodes/template-message.md).
+
+In an older Template step that uses an approved template, placeholders such as `{{1}}` are positions in the approved message, and you fill each one with a value. For the approved message `Hi {{1}}, order {{2}} is confirmed.`:
 
 - **Body `{{1}}`:** select **Trigger** → **customer** → **name**.
 - **Body `{{2}}`:** select **Trigger** → **order** → **number**.
@@ -91,10 +112,16 @@ Turn on response waiting on the question node and save it first. In a later node
 
 For example, ask for an email address, turn on **Check format** → **Email**, then use the reply in **Save audience**. See [Wait for and validate a reply](response-wait.md).
 
+## Use values from other steps
+
+- **Get audience:** choose the step and pick a saved field, or a list's item field such as **Orders: Status**. See [Get audience](nodes/audience-actions.md#get-audience).
+- **Subflow:** choose the Subflow step and pick a value its subflow returns. See [Subflows](subflows.md#use-the-values-a-subflow-returns).
+
 ## If a field is missing
 
 - For a custom trigger, check that its sample includes the field. See [Choose the trigger](triggers-and-variables.md).
-- For an API, add or update its response example and save the node.
+- For an API, add or update its sample response and save the node.
+- For a value that's sometimes missing, tick [Leave blank if missing](#leave-blank-if-missing) on its chip.
 - For a reply, turn on response waiting and save the question node.
 - Check that you selected the right source and opened the right nested object.
 - Use a condition to handle optional information before you use it in a message.

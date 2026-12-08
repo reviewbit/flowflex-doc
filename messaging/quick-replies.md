@@ -34,7 +34,7 @@ In the **Quick Reply** table:
 ## Use a quick reply in a chat
 
 1. Open a conversation in **Messaging** → **Conversations**.
-2. In the composer, type `/`. The list of quick replies appears.
+2. In the composer, type `/`, or click **Quick replies** (the lightning icon). The list of quick replies appears.
 3. Keep typing to narrow it, such as `/hou`.
 4. Press **Enter**, or click the quick reply. Its content replaces the short code.
 5. Edit the text if needed, then send.

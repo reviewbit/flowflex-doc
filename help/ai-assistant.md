@@ -16,8 +16,9 @@ Open the panel in any of these ways:
 
 <figure><img src="../.gitbook/assets/ai-assistant.png" alt="AI Assistant panel open over the Broadcasts page, greeting Alex with How can I help today?, three popular questions, step-by-step guides and a message box"><figcaption><p>The AI Assistant panel</p></figcaption></figure>
 
-* **AI Assistant button:** click the round button with a robot logo in the bottom-right corner of the page. On the Conversations pages, a smaller button sits near the top right.
-* **Teaser:** when **Need a hand? Ask how to send a broadcast, fix a rejected template and more.** pops up next to the button, click it.
+* **AI Assistant button:** click the round button with a robot logo in the bottom-right corner of the page. On a phone, the Conversations pages show a smaller button near the top right.
+* **Conversations on a computer:** open the **⋮** menu in the chat header and click **Ask FlowFlex support**.
+* **Teaser:** when **Need a hand? Ask me anything about FlowFlex.** pops up next to the button, click it. It appears only a couple of times, a few days apart, and stops once you've opened the assistant or closed the teaser.
 * **Contact support:** click your name in the top bar, then **Contact support** under **Help**.
 * **Home page:** on the **Need a hand?** card, click **Ask the AI Assistant**.
 
