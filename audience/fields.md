@@ -211,7 +211,7 @@ Details about the parent, such as the father's name, describe the contact, not a
 **Set it up:**
 
 1. Create the `Students` list with the item fields above and `Student ID` as the ID field. See [Create a list field](fields.md#create-a-list-field).
-2. In the flow that receives student updates, use a **Save audience** step: the phone is the parent's number from the update, and under the `Students` list, **Add item** fills each item field from the update. On a list with an ID field, **Add item** updates the child if the ID is there and adds them if not. See [Audience actions](../flows/nodes/audience-actions.md).
+2. In the flow that receives student updates, use a **Save audience** step: the phone is the parent's number from the update, and under the `Students` list, **Add or update item** fills each item field from the update. It updates the child if the ID is there and adds them if not. See [Audience actions](../flows/nodes/audience-actions.md).
 3. To fill the list with the children you already have, export students with their parent's phone number from your school system and [import them into the list field](import-export.md#import-items-into-a-list-field). Importing the same students again updates them instead of adding copies.
 
 **Use it:**
