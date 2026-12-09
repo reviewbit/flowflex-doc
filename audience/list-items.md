@@ -4,17 +4,17 @@ description: "Say which items of a list field you mean, with one short sentence,
 
 # Choose items from a list
 
-A [list field](fields.md#list-fields) can hold many items per contact, such as a parent's children or a customer's fee payments. Wherever you use a list, in a segment, a broadcast variable or a flow step, you tell FlowFlex which item you mean. You do it the same way everywhere: a short sentence that picks one item, and filters that decide which items count.
+A [list field](fields.md#list-fields) can hold many items per contact, such as a customer's orders, a patient's appointments or a parent's children. Wherever you use a list, in a segment, a broadcast variable or a flow step, you tell FlowFlex which item you mean. You do it the same way everywhere: a short sentence that picks one item, and filters that decide which items count.
 
-Greenfield School keeps a `Fee payments` list on each parent, with the item fields `Student` (Text), `Amount` (Number), `Due date` (Date) and `Status` (Text). To remind each parent about the fee that's due soonest, it fills its template from the item picked by this rule:
+Rangoli Store keeps an `Orders` list on each customer, with the item fields `Order ID` (Text), `Product` (Text), `Amount` (Number), `Order date` (Date) and `Payment status` (Text). To remind each customer about their oldest unpaid order, it fills its template from the item picked by this rule:
 
-> Choose the **First** item sort by **Due date, oldest first**, where `Status` **is** `Unpaid`
+> Choose the **First** item sort by **Order date, oldest first**, where `Payment status` **is** `Unpaid`
 
 ## The sentence: which item
 
 When you pick a list where one item is needed, you see a sentence of pills:
 
-> Choose the **\[First ▾]** item sort by **\[Due date, newest first ▾]**
+> Choose the **\[First ▾]** item sort by **\[Order date, newest first ▾]**
 
 * **Which item:** click the first pill and choose **First**, **Last** or **Specific**. For **Specific**, type a position from 1 to 500: the pill then reads **3rd**, for example. If a contact has fewer matching items than that, their last matching item is used.
 * **Sort by:** the items are put in order before one is taken, so taking one item always needs a sort. Click the pill, point to an item field, and choose a direction:
@@ -30,7 +30,7 @@ In a flow's **Save audience** step, which updates or removes items, the first pi
 
 ## Filters: which items count
 
-Filters keep only the items you care about before one is picked. Click **Filter** at the end of the sentence, or under it, to open **Filter items**. When you close it, a short summary shows what you chose, such as **Where Status is Unpaid**. Click the summary to change it.
+Filters keep only the items you care about before one is picked. Click **Filter** at the end of the sentence, or under it, to open **Filter items**. When you close it, a short summary shows what you chose, such as **Where Payment status is Unpaid**. Click the summary to change it.
 
 Each filter is an item field, an operator and a value:
 
@@ -57,13 +57,13 @@ Click **+ Filter** to add another filter. With two or more, choose **Match** **A
 
 For a rule that mixes "and" and "or", click **+ Filter group**. Each group, **Filter group 1**, **Filter group 2** and so on, has its own **Match** **All** or **Any** once it holds two or more filters, and the top row reads **Match** **All** or **Any** **of these filter groups**. To remove a group, click its **×**.
 
-Greenfield School wants unpaid fees that are either large or due by the end of the year:
+Rangoli Store wants unpaid orders that are either large or placed before December:
 
-* **Filter group 1**: `Status` **is** `Unpaid`
-* **Filter group 2**, **Match Any**: `Amount` **>** `5000`, `Due date` **on or before** `31 Dec 2026`
+* **Filter group 1**: `Payment status` **is** `Unpaid`
+* **Filter group 2**, **Match Any**: `Amount` **>** `5000`, `Order date` **on or before** `30 Nov 2026`
 * Top row: **Match All of these filter groups**
 
-The summary reads: Where Status is Unpaid and (Amount > 5000 or Due date on or before 31 Dec 2026).
+The summary reads: Where Payment status is Unpaid and (Amount > 5000 or Order date on or before 30 Nov 2026).
 
 | Limit | Value |
 | ----- | ----- |
@@ -80,11 +80,11 @@ A segment condition on a list chooses how the items apply. See [Conditions on li
 
 * **Any item:** the contact has at least one item that matches the filters. Filters are optional: with none, any item at all counts.
 * **No item:** the contact has no item that matches the filters, including contacts with no items.
-* **One item:** the sentence picks one item, such as "The **First** item sort by **Due date, oldest first** must match", and the contact is in the segment only if that item matches the filters. It needs at least one filter.
+* **One item:** the sentence picks one item, such as "The **First** item sort by **Order date, newest first** must match", and the contact is in the segment only if that item matches the filters. It needs at least one filter.
 
 ### Broadcasts
 
-A template variable can use an item field, such as `Fee payments` → `Amount`. The sentence and optional filters sit under the field you picked, and each variable has its own. Each contact gets one message, filled from the item the rule picks. If a contact has no matching item, the variable uses its fallback value, so always set one. See [Send a broadcast](../broadcasts/send-broadcast.md).
+A template variable can use an item field, such as `Orders` → `Amount`. The sentence and optional filters sit under the field you picked, and each variable has its own. Each contact gets one message, filled from the item the rule picks. If a contact has no matching item, the variable uses its fallback value, so always set one. See [Send a broadcast](../broadcasts/send-broadcast.md).
 
 ### Flows
 
@@ -105,7 +105,7 @@ The last matching item is used.
 Yes. Use **is empty** to find them, or **has any value** to skip them.
 
 **Why does my rule ask for a sort?**
-Taking the first, last or a specific item only makes sense once the items are in order. Pick the field that decides which item comes first, such as the due date.
+Taking the first, last or a specific item only makes sense once the items are in order. Pick the field that decides which item comes first, such as the order date.
 
 ## See also
 

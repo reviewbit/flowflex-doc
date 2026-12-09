@@ -15,7 +15,7 @@ Some segments businesses build:
 * **Welcome newcomers:** contacts created in the last week, or tagged `new`.
 * **Run a local offer:** a city custom field equals `Kochi`.
 * **Fix your audience:** contacts whose message **Failed** with **Message undeliverable**.
-* **Reach parents of one class:** a `Students` list field with **Any item** where `Grade` is `Grade 5`. See [Conditions on list fields](segments.md#conditions-on-list-fields).
+* **Reach customers with an unpaid order:** an `Orders` list field with **Any item** where `Payment status` is `Unpaid`. See [Conditions on list fields](segments.md#conditions-on-list-fields).
 
 Go to **Audience** → **Segments** to create and manage segments.
 
@@ -129,22 +129,22 @@ John Smith, a repeat buyer in Kochi who read the message, joins the segment. Jan
 
 ## Conditions on list fields
 
-A [list field](fields.md#list-fields) keeps many items on a contact, such as a parent's children. In **Select property**, list fields are under **Lists**. After you pick one, choose how its items apply in the box next to it:
+A [list field](fields.md#list-fields) keeps many items on a contact, such as a customer's orders or a parent's children. In **Select property**, list fields are under **Lists**. After you pick one, choose how its items apply in the box next to it:
 
 * **Any item:** the contact has at least one item that matches the filters. With no filters, any item counts.
 * **No item:** the contact has no item that matches the filters. Contacts with no items at all match too.
-* **One item:** FlowFlex picks one item with a sentence, such as "The **First** item sort by **Due date, oldest first** must match", and the contact is in the segment only if that item matches the filters. Add at least one filter.
+* **One item:** FlowFlex picks one item with a sentence, such as "The **First** item sort by **Order date, newest first** must match", and the contact is in the segment only if that item matches the filters. Add at least one filter.
 
-Click **Filter** to add filters on the list's item fields, such as `Grade` **is** `Grade 5`. You can combine up to 10 filters in up to 3 filter groups. See [Choose items from a list](list-items.md) for the sentence, every operator and filter groups.
+Click **Filter** to add filters on the list's item fields, such as `Payment status` **is** `Unpaid`. You can combine up to 10 filters in up to 3 filter groups. See [Choose items from a list](list-items.md) for the sentence, every operator and filter groups.
 
-Greenfield School keeps a `Students` list on each parent. To message the parents of Grade 5:
+Rangoli Store keeps an `Orders` list on each customer. To remind customers with a large unpaid order:
 
-1. Click **Create segment** and enter the title `Grade 5 parents`.
-2. In **Group 1**, click **Select property** and pick **Students** under **Lists**. Leave **Any item** next to it.
-3. Click **Filter** and add `Grade` **is** `Grade 5`, then **+ Filter** and `Status` **is** `Active`. Leave **Match** on **All**, so both must be true of the same child.
+1. Click **Create segment** and enter the title `Unpaid orders over 2,000`.
+2. In **Group 1**, click **Select property** and pick **Orders** under **Lists**. Leave **Any item** next to it.
+3. Click **Filter** and add `Payment status` **is** `Unpaid`, then **+ Filter** and `Amount` **>=** `2000`. Leave **Match** on **All**, so both must be true of the same order.
 4. Click **Create**.
 
-A parent with one child in Grade 5 and another in Grade 8 is in the segment once. To find parents with no active child in Grade 5, choose **No item** instead.
+A customer with two such orders is in the segment once. To find customers with no unpaid order, choose **No item** and keep only the `Payment status` filter.
 
 The segment's **Conditions** tab shows each list condition with its item rule. A list used by a segment can't be deleted, and an item field used by a segment can't be removed. List conditions are only available in segments, not in the **Contacts** filter.
 
