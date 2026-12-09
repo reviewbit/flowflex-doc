@@ -137,7 +137,7 @@ const shots = {
     await d.getByPlaceholder("Joey John").fill(data.contacts[0].name);
     await d.getByPlaceholder("joejohn@gmail.com").fill(data.contacts[0].email);
     await d.getByPlaceholder("Enter phone number").fill(data.contacts[0].phone);
-    await d.getByPlaceholder("Kerala").fill("Greater Manchester");
+    await d.getByPlaceholder("State or region").fill("Greater Manchester");
     await d.getByPlaceholder("Address 1, Near 1st street").fill("14 Deansgate, Manchester");
   },
   "audience/contact-detail": async (p) => {
