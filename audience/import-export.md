@@ -137,7 +137,7 @@ When Alex imports the file again with a corrected name for Sam Wilson and a new 
 
 ## Import items into a list field
 
-An import can also fill a [list field](fields.md#list-fields): each row becomes one item on the contact whose phone number is in the row. Greenfield School, for example, imports a file of students with their parent's phone number into its `Students` list.
+An import can also fill a [list field](fields.md#list-fields): each row becomes one item on the contact whose phone number is in the row. Rangoli Store, for example, imports a file of orders with each customer's phone number into its `Orders` list.
 
 1. On the **Upload** step, choose **Into a list field** and pick the list in **Select list field**.
 2. Upload the file. A phone number that appears on several rows isn't a duplicate here: each row is another item of the same contact, so the summary reads **N rows ready to import**.
@@ -153,7 +153,7 @@ How rows are saved:
 * **A value that doesn't fit its field**, such as a date that can't be read, text in a number field, or text over 1,000 characters, is left out and listed as a warning. The rest of the row is still saved.
 * A row is skipped, and listed in the errors and warnings file, when its phone number is invalid or the contact already has 500 items in the list.
 
-The import history shows the number of items and the list, such as **240 items · Students**. **Assign owner** isn't available for imports into a list field. Lists that an integration keeps up to date, such as Shopify orders, can't be imported into.
+The import history shows the number of items and the list, such as **240 items · Orders**. **Assign owner** isn't available for imports into a list field. Lists that an integration keeps up to date, such as Shopify orders, can't be imported into.
 
 ## Errors and warnings
 
@@ -173,7 +173,7 @@ Bad optional data, such as an invalid email or an unknown country, never stops a
 
 ## Import history
 
-The **Imports** tab lists past imports under **Import history**, with their **Name**, **Audience count**, **Status** and **Import date**. **Audience count** counts each phone number once: the contacts the import created or updated. For an import into a list field, it shows the items instead, such as **240 items · Students**. The status is **Pending** while the import runs, **Completed** when it's done, or **Failed**. Search with **Search file name**, and click **Refresh** to update statuses.
+The **Imports** tab lists past imports under **Import history**, with their **Name**, **Audience count**, **Status** and **Import date**. **Audience count** counts each phone number once: the contacts the import created or updated. For an import into a list field, it shows the items instead, such as **240 items · Orders**. The status is **Pending** while the import runs, **Completed** when it's done, or **Failed**. Search with **Search file name**, and click **Refresh** to update statuses.
 
 From each row you can download the original file (**Download the file**), download the errors and warnings file (**Download the errors & warnings file**, red icon) when there are any, or delete the record from the ⋯ menu. To delete several records, select them and choose **Delete Selected**.
 

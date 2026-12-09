@@ -1,12 +1,12 @@
 ---
-description: "Manage the custom fields your contacts carry, and use list fields to keep many items, such as a parent's children or a customer's orders, on one contact."
+description: "Manage the custom fields your contacts carry, and use list fields to keep many items, such as a customer's orders, a patient's appointments or a parent's children, on one contact."
 ---
 
 # Fields
 
 A field holds one extra detail about a contact, such as a `city` or a `last_order_date`. The **Fields** tab lists every field in the branch: the custom fields you or your imports and flows created, and the fields that come from integrations such as Shopify. You use fields in filters, segments, flows and broadcast variables.
 
-Most fields hold one value per contact. A **list field** holds many **items** per contact, each with its own fields, such as every child of a parent or every order of a customer. See [List fields](fields.md#list-fields).
+Most fields hold one value per contact. A **list field** holds many **items** per contact, each with its own fields, such as a customer's orders, a patient's appointments or a parent's children. See [List fields](fields.md#list-fields).
 
 Rangoli Store keeps each customer's city in a custom field named `city`, which first came from an import. When the team decides `city` should read `City` everywhere, Jordan Brown renames it in the Fields tab, and FlowFlex updates the contacts, the segments and the flows that use it.
 
@@ -82,29 +82,29 @@ You can change the field again when it's finished. The tab checks back on its ow
 
 ## List fields
 
-A list field keeps many items on one contact. Each item is a row with its own **item fields**. A `Students` list on a parent, for example, can hold one item per child, each with a Student ID, a name and a grade. A `Fee payments` list can hold one item per payment, each with an amount and a due date.
+A list field keeps many items on one contact. Each item is a row with its own **item fields**. An `Orders` list on a customer, for example, can hold one item per order, each with an order ID, a product, an amount and a date. The same works for anything a contact can have more than one of: a patient's appointments, a member's bookings or a parent's children.
 
-Use a list field whenever one contact has more than one of something. An ordinary field holds one value, so a second child or a second order would replace the first. See [Example: one parent, several children](fields.md#example-one-parent-several-children).
+Use a list field whenever one contact has more than one of something. An ordinary field holds one value, so a second order or a second booking would replace the first. See [Example: one parent, several children](fields.md#example-one-parent-several-children).
 
 ### Create a list field
 
-Greenfield School wants each parent's contact to list their children.
+Rangoli Store wants each customer's contact to list their orders.
 
 1. In **Fields**, click **Add field**.
-2. Enter the **Name** `Students` and pick the **Type** **List**.
+2. Enter the **Name** `Orders` and pick the **Type** **List**.
 3. Under **Item fields**, give each item field a **Name** and a **Type**:
-   * **Text**, such as a name or a class.
-   * **Number**, such as a fee amount.
-   * **Date**, such as a due date.
-4. Click **+ Add item field** for each extra field. For the school: `Student ID` (Text), `Name` (Text), `Grade` (Text), `Division` (Text) and `Status` (Text).
-5. In **Identify each item by**, pick `Student ID`. See [The ID field](fields.md#the-id-field).
+   * **Text**, such as a product name or a status.
+   * **Number**, such as an amount.
+   * **Date**, such as an order date.
+4. Click **+ Add item field** for each extra field. For the store: `Order ID` (Text), `Product` (Text), `Amount` (Number), `Order date` (Date) and `Payment status` (Text).
+5. In **Identify each item by**, pick `Order ID`. See [The ID field](fields.md#the-id-field).
 6. Click **Create field**.
 
 Item fields hold plain values only: there are no lists or groups of fields inside an item. Each item field name must be unique in the list.
 
 ### The ID field
 
-**Identify each item by** names the item field that's different for every item of a contact, such as a student ID or an order ID. It's called the list's ID field.
+**Identify each item by** names the item field that's different for every item of a contact, such as an order ID, a booking number or a student ID. It's called the list's ID field.
 
 * **With an ID field:** when an import or a flow saves an item whose ID the contact already has, that item is updated. A new ID adds a new item. Fields the update leaves out keep their value.
 * **With None:** every import row and every flow save adds a new item. A flow can still update or remove the items it picks with a filter. See [Choose items from a list](list-items.md).
@@ -166,8 +166,8 @@ Items also come from a flow's **Save audience** step and from integrations.
 
 When you use a list somewhere, you say which items you mean: any item, no item, or one item picked by a sort and filters. See [Choose items from a list](list-items.md).
 
-* **Segments:** find parents with a child in Grade 5, or customers with no unpaid order. See [Conditions on list fields](segments.md#conditions-on-list-fields).
-* **Broadcasts:** fill a template variable from one item, such as the child's name or the fee due. See [Send a broadcast](../broadcasts/send-broadcast.md).
+* **Segments:** find customers with an unpaid order, or customers with no order in the last 90 days. See [Conditions on list fields](segments.md#conditions-on-list-fields).
+* **Broadcasts:** fill a template variable from one item, such as the latest order's product or the amount due. See [Send a broadcast](../broadcasts/send-broadcast.md).
 * **Flows:** **Save audience** adds, updates or removes items, and **Get audience** reads one item into the flow. See [Audience actions](../flows/nodes/audience-actions.md).
 
 ### Limits
@@ -184,6 +184,8 @@ When you use a list somewhere, you say which items you mean: any item, no item, 
 When a limit stops an item from being saved, FlowFlex skips that item and says why, for example in the import's errors and warnings file. Other items are still saved.
 
 ### Example: one parent, several children
+
+This example is about a school, but the same steps work for any contact with many items, such as a customer's orders or a patient's appointments.
 
 Greenfield School sends student details to FlowFlex from its school system. Each update is about one student and carries a parent's phone number. In FlowFlex, one phone number is one contact.
 
