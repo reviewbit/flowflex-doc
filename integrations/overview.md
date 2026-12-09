@@ -24,7 +24,7 @@ Rangoli Store takes orders on its own website. The team creates a custom integra
 * **Your custom integrations** lists the integrations you've created, with the number of connections.
 * **App directory** lists ready-made apps. Click **View integration** to open one. Once an app has connections in this branch, its card shows **Connected**, a count such as **1 of 2 connected**, or **Reconnect needed** when none of them works. Apps marked **Not available yet** can't be connected yet.
 
-<figure><img src="../.gitbook/assets/integrations-page.png" alt="Integrations page with the Rangoli Order Events custom integration and an App directory with apps such as Google Sheets, NocoDB and Zoho"><figcaption><p>The Integrations page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/integrations-page.png" alt="Integrations page with the Rangoli Order Events custom integration and an App directory with API connections, NocoDB and Zoho"><figcaption><p>The Integrations page</p></figcaption></figure>
 
 ## What you can connect
 

@@ -15,9 +15,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 loadEnv(path.join(here, ".env"));
 const data = JSON.parse(fs.readFileSync(path.join(here, "demo-data.json"), "utf8"));
 
-const APP = process.env.DOCS_APP_URL || "https://app.zen-tesla.flowflex.ai";
-const USERS = process.env.DOCS_USERS_URL || "https://users.zen-tesla.flowflex.ai";
-const API_HOST = new URL(process.env.DOCS_API_URL || "https://api.zen-tesla.flowflex.ai").host;
+const APP = process.env.DOCS_APP_URL || "https://app.dev.flowflex.ai";
+// Sign-in and sign-up now live in the main app (the separate login app was retired).
+const USERS = process.env.DOCS_USERS_URL || APP;
+const API_HOST = new URL(process.env.DOCS_API_URL || "https://api.dev.flowflex.ai").host;
+// Without DOCS_EMAIL/DOCS_PASSWORD, you sign in yourself once in a browser window and the session is kept here (git-ignored).
+const AUTH_FILE = path.join(here, ".auth.json");
+const MANUAL_SIGN_IN = !process.env.DOCS_EMAIL;
 const OUT = path.resolve(here, process.env.DOCS_OUT || "../../assets");
 const CACHE = process.env.DOCS_SHOTS_CACHE || path.join(process.env.HOME, ".cache/docs-shots");
 const WRITE_ALLOWED = [/\/login$/, /\/switch-org/, /\/generate-access-token/];
@@ -28,15 +32,14 @@ const READ_POSTS = [/^\/api\/chat\/conversations$/, /^\/api\/chat\/conversations
 const DUMMY_UPLOAD_HOST = "docs-shots.invalid";
 // Endpoints answered from demo data even when a page polls them with POST-free reads.
 
-for (const v of ["DOCS_EMAIL", "DOCS_PASSWORD"]) {
-  if (!process.env[v]) throw new Error(`Set ${v} (env or tools/screenshots/.env)`);
-}
+if (!MANUAL_SIGN_IN && !process.env.DOCS_PASSWORD) throw new Error("Set DOCS_PASSWORD (env or tools/screenshots/.env), or leave DOCS_EMAIL empty to sign in yourself");
 
 // ---------------------------------------------------------------------------
 // Shot list. Each shot opens a screen, fills it with demo data, and saves
 // <section>/<name>.png. Run a subset by passing shot names on the command line.
 // ---------------------------------------------------------------------------
 const b = data.broadcast;
+const CHAT_NOW = "2026-10-16T10:05:00Z"; // a few minutes after the demo thread's last message
 const t = data.templates;
 const m = data.lists_and_more;
 const shots = {
@@ -49,12 +52,14 @@ const shots = {
     await p.evaluate(() => document.querySelectorAll("p, span, div").forEach((el) => {
       if (el.children.length === 0 && /free trial/i.test(el.textContent || "")) el.style.visibility = "hidden";
     }));
-    const phone = p.getByPlaceholder("98765 43210");
+    const phone = p.locator('.su-phone input[type="tel"], input[type="tel"]').first();
+    // The box starts with the country code (+91), so type only the local number.
     await phone.click();
-    await p.keyboard.press("Control+A");
+    await p.keyboard.press("ControlOrMeta+A");
     await p.keyboard.press("Backspace");
-    await phone.pressSequentially("+919000000010", { delay: 40 });
+    await phone.pressSequentially(data.user.phone.replace(/^\+91/, ""), { delay: 40 });
     await snap(p, "phone");
+    await p.getByPlaceholder("e.g. Ravi Kulkarni").fill("Alex Lee");
     await p.getByPlaceholder("you@company.com").fill(data.user.email);
     return p;
   },
@@ -98,14 +103,17 @@ const shots = {
     await clickButton(p, "Continue");
     await p.getByPlaceholder("order_confirmation").fill(t.marketing.name);
     await snap(p, "name");
-    const bodyLabel = p.getByText("Body", { exact: true }).first();
-    await bodyLabel.scrollIntoViewIfNeeded();
-    const lb = await bodyLabel.boundingBox();
-    await p.mouse.click(lb.x + 120, lb.y + lb.height + 40);
+    const editor = p.locator('textarea[placeholder^="Enter template body"], [contenteditable="true"]').first();
+    await editor.scrollIntoViewIfNeeded();
+    await editor.click();
     await p.keyboard.type(t.marketing.body, { delay: 4 });
     await p.waitForTimeout(800);
-    await p.locator('input[placeholder*="ample"], input[placeholder*="Example"]').first().fill(t.marketing.samples["1"]).catch(() => {});
+    await p.locator('input[placeholder^="Provide content for {{1}}"], input[placeholder*="ample"]').first().fill(t.marketing.samples["1"]).catch(() => {});
     await snap(p, "body-typed");
+    // Name, format, body and preview in one image.
+    await p.setViewportSize({ width: data.viewport.width, height: 1500 });
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.waitForTimeout(800);
   },
   // ---- Audience ----
   "audience/overview-tabs": async (p) => { await go(p, "/audience/profiles"); await p.getByText("Audience overview").first().waitFor(); },
@@ -125,9 +133,9 @@ const shots = {
     await p.waitForTimeout(2000);
   },
   "audience/merge-list": async (p) => {
-    await go(p, "/audience/list");
+    await go(p, "/audience/groups");
     await p.getByText(m.lists[0].title).first().waitFor();
-    await rowAction(p, m.lists[0].title, "Merge list");
+    await rowAction(p, m.lists[0].title, "Merge group");
   },
   "audience/segment-builder": async (p) => {
     await go(p, "/audience/segments/new");
@@ -146,11 +154,12 @@ const shots = {
   },
   // ---- Broadcasts ----
   "broadcasts/broadcast-list": async (p) => { await go(p, "/broadcast"); await p.getByText(b.name).first().waitFor(); },
-  "broadcasts/create-details": async (p) => { await broadcastStep1(p); },
-  "broadcasts/create-schedule": async (p) => { await broadcastStep2(p); },
+  "broadcasts/create-details": async (p) => broadcastStep1(p),
+  "broadcasts/create-schedule": async (p) => broadcastStep2(p),
   "broadcasts/publish-modal": async (p) => {
-    await broadcastStep2(p);
+    p = await broadcastStep2(p);
     await clickButton(p, /Review broadcast/); await snap(p, "review"); await clickButton(p, /Publish broadcast/); await p.waitForTimeout(1500);
+    return p;
   },
   // ---- Messaging ----
   "broadcasts/report-overview": async (p) => {
@@ -175,8 +184,9 @@ const shots = {
     await broadcastTitleCrumb(p);
     await p.waitForTimeout(1500);
   },
-  "messaging/conversations-inbox": async (p) => { await go(p, "/chat"); await p.getByText(m.chats[0].name).first().waitFor(); await p.waitForTimeout(1500); },
+  "messaging/conversations-inbox": async (p) => { p = await pageAt(CHAT_NOW); await go(p, "/chat"); await p.getByText(m.chats[0].name).first().waitFor(); await p.waitForTimeout(1500); return p; },
   "messaging/conversations-composer": async (p) => {
+    p = await pageAt(CHAT_NOW);
     await go(p, "/chat");
     await p.getByText(m.chats[0].name).first().click();
     await p.getByText(m.thread[2].text).first().waitFor();
@@ -184,6 +194,7 @@ const shots = {
     await box.click().catch(() => {});
     await p.keyboard.type("Yes, exchanges are free within 7 days of delivery.", { delay: 5 }).catch(() => {});
     await p.waitForTimeout(800);
+    return p;
   },
   "messaging/settings-page": async (p) => { await go(p, "/chat/settings"); await p.getByText("Business hours").first().waitFor(); },
   "messaging/settings-subscription-auto-replies": async (p) => {
@@ -262,35 +273,45 @@ async function broadcastTitleCrumb(p) {
   }, ["6a1b2c3d4e5f60718293a300", data.broadcast.name]);
 }
 
+// The schedule must start after "now": the broadcast screens run on a clock set before the demo dates.
+const BROADCAST_NOW = "2026-10-31T06:00:00Z";
 async function broadcastStep1(p) {
+  p = await pageAt(BROADCAST_NOW);
   await go(p, "/broadcast/create");
   await p.getByLabel("Broadcast name").fill(b.name);
   await pickOption(p, p.getByLabel("Select channel"), data.channel.displayName);
   await pickOption(p, p.locator("#templates"), t.marketing.name).catch(() => {});
   await p.waitForTimeout(1500);
   await pickOption(p, p.locator(".ant-select", { hasText: "Static text" }).first(), "Audience field");
-  await pickOption(p, p.locator(".ant-select", { hasText: "Map {{1}} to an audience field" }).first(), "Name");
+  const fieldSelect = p.locator(".ant-select", { has: p.getByPlaceholder("Map {{1}} to an audience field") }).first();
+  await (await fieldSelect.count() ? fieldSelect : p.locator(".ant-select", { hasText: "Map {{1}} to an audience field" }).first()).click();
+  await p.locator(".ant-select-dropdown:visible").locator(".ant-menu-item, .ant-select-item-option").filter({ hasText: /^Name$/ }).first().click();
   await p.getByPlaceholder("Fallback value for {{1}} if the audience field is empty").fill("there");
   await p.waitForTimeout(800);
+  return p;
 }
 
 async function broadcastStep2(p) {
-  await broadcastStep1(p);
+  p = await broadcastStep1(p);
   await clickButton(p, "Continue");
-  await p.locator("#timezone").waitFor();
-  await pickOption(p, p.locator("#timezone"), "Kolkata").catch(() => {});
-  for (const [ph, v] of [["Select schedule date", "Nov 02, 2026 10:00 AM"], ["Select end date", "Nov 09, 2026 08:00 PM"]]) {
-    const input = p.getByPlaceholder(new RegExp(ph)).first();
-    await input.click();
-    await input.fill(v);
-    await p.keyboard.press("Enter");
-    await p.waitForTimeout(400);
-  }
-  await p.getByPlaceholder("2,000").fill(b.dailySendCount).catch(() => {});
-  await pickOption(p, p.locator("#audience_type"), "List").catch(() => {});
-  await pickOption(p, p.locator("#audience_type_id"), m.lists[0].title).catch(() => {});
+  // Audience first: a group, then the schedule (Schedule for later → a day, a time, the time zone).
+  await pickOption(p, p.locator("#audience_type"), "Group");
+  await pickOption(p, p.locator("#audience_type_id"), m.lists[0].title);
   await p.keyboard.press("Escape");
+  await p.getByText("Schedule for later", { exact: true }).click();
+  await p.locator('[aria-label="Quick picks"] button').first().click();
+  await p.getByLabel("Start time").first().click();
+  await p.keyboard.type("10:00 AM");
+  await p.keyboard.press("Enter");
+  // The time zone comes pre-filled from the organisation (India for the demo); pick it only when empty.
+  const tzSet = await p.getByText(/Kolkata/).first().isVisible().catch(() => false);
+  if (!tzSet) { await p.locator("#timezone").click({ force: true, timeout: 5000 }).catch(() => {}); await p.keyboard.type("Kolkata"); await p.keyboard.press("Enter"); }
+  const perDay = p.getByPlaceholder(/suggested|Channel limit/).first();
+  await perDay.fill(String(b.dailySendCount).replace(/\D/g, ""), { timeout: 5000 }).catch(() => {});
   await p.waitForTimeout(800);
+  await p.locator("[data-broadcast-schedule]").scrollIntoViewIfNeeded().catch(() => {});
+  await snap(p, "schedule");
+  return p;
 }
 
 // ---------------------------------------------------------------------------
@@ -301,6 +322,7 @@ const SURVEY = ["/", "/audience/profiles", "/audience/list", "/audience/segments
   "/settings/teams/roles/create", "/templates/create_template", "/broadcast/create"];
 if (process.env.DOCS_SURVEY) for (const r of SURVEY) shots[`survey${r}`] = async (p) => { await go(p, r); await p.waitForLoadState("networkidle", { timeout: 120000 }).catch(() => {}); await p.waitForTimeout(8000); };
 const wanted = process.argv.slice(2);
+if (MANUAL_SIGN_IN && (!fs.existsSync(AUTH_FILE) || process.env.DOCS_SIGN_IN_AGAIN)) await manualSignIn();
 let browser = await chromium.launch({
   executablePath: findBrowser(),
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
@@ -314,6 +336,7 @@ const contextOptions = {
   viewport: data.viewport,
   deviceScaleFactor: 2,
   locale: "en-IN",
+  storageState: MANUAL_SIGN_IN ? AUTH_FILE : undefined,
   timezoneId: b.timeZone,
   httpCredentials: process.env.DOCS_BASIC_USER
     ? { username: process.env.DOCS_BASIC_USER, password: process.env.DOCS_BASIC_PASSWORD || "" }
@@ -371,9 +394,37 @@ await context.route("**/*", guard);
 // A separate, signed-out browser tab for the sign-up screens (same write blocking).
 let activePage = null;
 async function signedOutPage() {
-  const ctx = await browser.newContext(contextOptions);
+  const ctx = await browser.newContext({ ...contextOptions, storageState: undefined });
   await ctx.route("**/*", guard);
   activePage = await ctx.newPage();
+  return activePage;
+}
+
+// The app swaps its sign-in tokens as it runs: keep the newest ones for the next run.
+async function saveSession() {
+  if (!MANUAL_SIGN_IN || !browser.isConnected()) return;
+  await context.storageState({ path: AUTH_FILE }).catch(() => {});
+}
+// Close an extra tab's context, carrying its (possibly refreshed) sign-in cookies back to the main one.
+async function closeExtra(p) {
+  const ctx = p.context();
+  if (ctx === context) return;
+  if (MANUAL_SIGN_IN) {
+    const { cookies } = await ctx.storageState().catch(() => ({ cookies: [] }));
+    const auth = cookies.filter((c) => /token/i.test(c.name));
+    if (auth.length) await context.addCookies(auth).catch(() => {});
+  }
+  await ctx.close().catch(() => {});
+}
+
+// A signed-in tab whose clock is fixed, for screens that compare dates with "now" (the chat reply window).
+async function pageAt(iso) {
+  const ctx = await browser.newContext({ ...contextOptions, storageState: await context.storageState() });
+  await ctx.addInitScript(() => { try { localStorage.setItem("flowflex-support-assistant-teaser-seen", "1"); } catch {} });
+  await ctx.route("**/*", guard);
+  await ctx.clock.setFixedTime(new Date(iso));
+  activePage = await ctx.newPage();
+  activePage.setDefaultTimeout(60000);
   return activePage;
 }
 
@@ -406,6 +457,7 @@ try {
   await signIn(page);
   mocking = true;
   await go(page, "/");
+  await saveSession();
 } catch (e) {
   fs.mkdirSync(path.join(here, "out"), { recursive: true });
   await page.screenshot({ path: path.join(here, "out/sign-in-failed.png") });
@@ -451,14 +503,20 @@ for (const [name, run] of Object.entries(shots)) {
     await target.waitForLoadState("networkidle").catch(() => {});
     await target.waitForTimeout(600);
     // The app asks for Inter but does not load it; it must be installed locally (setup.sh).
-    if (!(await target.evaluate(() => document.fonts.check('14px "Inter"')))) console.log(`  warning: Inter font not available`);
+    if (!(await target.evaluate(() => document.fonts.check('14px "Inter"')))) {
+      // Not installed here (e.g. macOS): load it from Google Fonts for the shot.
+      await target.addStyleTag({ url: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" }).catch(() => {});
+      await target.evaluate(() => document.fonts.ready).catch(() => {});
+      await target.waitForTimeout(500);
+      if (!(await target.evaluate(() => document.fonts.check('14px "Inter"')))) console.log(`  warning: Inter font not available`);
+    }
     if (name.startsWith("survey/")) { console.log(`ok   ${name}`); continue; }
     await target.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 }).catch(() => {});
     await scrubPage(target);
     const file = path.join(OUT, `${name}.png`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     await target.screenshot({ path: file });
-    if (target !== page) await target.context().close();
+    if (target !== page) await closeExtra(target);
     else if (page.viewportSize()?.height !== data.viewport.height) await page.setViewportSize(data.viewport);
     console.log(`ok   ${name}`);
   } catch (e) {
@@ -466,9 +524,11 @@ for (const [name, run] of Object.entries(shots)) {
     console.log(`FAIL ${name}: ${e.message.split("\n")[0]}`);
     fs.mkdirSync(path.join(here, "out/fail"), { recursive: true });
     await (activePage && !activePage.isClosed() ? activePage : page).screenshot({ path: path.join(here, "out/fail", `${name.replace("/", "__")}.png`) }).catch(() => {});
+    if (activePage && !activePage.isClosed() && activePage !== page) await closeExtra(activePage);
     if (/has been closed|crashed/.test(e.message)) await relaunch().catch((err) => console.log(`  relaunch failed: ${err.message}`));
   }
 }
+await saveSession();
 console.log(`not rewritten (check these screens for real data): ${[...unmocked].sort().join(", ")}`);
 if (process.env.DOCS_RECORD) {
   fs.mkdirSync(path.join(here, "out"), { recursive: true });
@@ -487,7 +547,39 @@ function shapeOf(v, depth = 0) {
 }
 
 // ---------------------------------------------------------------------------
+// Opens a visible browser on the sign-in page; you sign in and pick the organisation, then the session is saved.
+async function manualSignIn() {
+  const b = await chromium.launch({ executablePath: findBrowser(), headless: false });
+  const ctx = await b.newContext({ viewport: data.viewport });
+  const p = await ctx.newPage();
+  await p.goto(`${USERS}/auth/login`);
+  console.log("Sign in in the browser window that just opened (waiting up to 15 minutes)...");
+  // Poll rather than wait for a navigation: the app changes its address on the client side.
+  const deadline = Date.now() + 15 * 60000;
+  let last = "";
+  for (;;) {
+    const u = new URL(p.url());
+    if (u.pathname !== last) { last = u.pathname; console.log(`  at ${u.host}${u.pathname}`); }
+    if (u.href.startsWith(APP) && !/^\/(auth|users)(\/|$)/.test(u.pathname)) break;
+    if (Date.now() > deadline) throw new Error("timed out waiting for sign-in");
+    await p.waitForTimeout(1000);
+  }
+  await p.waitForLoadState("networkidle").catch(() => {});
+  await p.waitForTimeout(3000);
+  await ctx.storageState({ path: AUTH_FILE });
+  fs.chmodSync(AUTH_FILE, 0o600);
+  await b.close();
+  console.log("signed in; session saved");
+}
+
 async function signIn(p) {
+  if (MANUAL_SIGN_IN) {
+    await go(p, "/");
+    if (new URL(p.url()).pathname.startsWith("/auth")) throw new Error("saved session expired: run again with DOCS_SIGN_IN_AGAIN=1");
+    await selectBranch(p, process.env.DOCS_BRANCH || data.workspace.branch);
+    console.log("signed in (saved session)");
+    return;
+  }
   await p.goto(`${USERS}/auth/login`);
   await p.locator("#si-email").fill(process.env.DOCS_EMAIL);
   await p.locator("#si-password").fill(process.env.DOCS_PASSWORD);
@@ -553,7 +645,8 @@ async function go(p, route) {
 
 // Last line of defence before a screenshot: devbox host names and real-looking database IDs on screen.
 async function scrubPage(p) {
-  await p.addStyleTag({ content: "nextjs-portal, [data-nextjs-toast], #__next-build-watcher { display: none !important; }" }).catch(() => {});
+  // Toasts come from blocked writes (e.g. "Failed to mark conversation as read"): never show them.
+  await p.addStyleTag({ content: "nextjs-portal, [data-nextjs-toast], #__next-build-watcher, .ant-message, .ant-notification { display: none !important; }" }).catch(() => {});
   // The floating AI Assistant button covers drawer footers: hide it except in the shot about it.
   if (currentShot !== "help/ai-assistant") await p.evaluate(() => document.querySelectorAll('button[aria-label="Open AI Assistant"]').forEach((btn) => {
     let el = btn;
@@ -567,7 +660,7 @@ async function scrubPage(p) {
   await p.evaluate(([realEmail, demoEmail]) => {
     const realLocal = realEmail ? realEmail.split("@")[0] : null;
     const fakeId = (m) => (m.startsWith("6a1b2c3d") ? m : "6a1b2c3d4e5f60718293a" + m.slice(-3));
-    const fix = (t) => (realEmail ? t.split(realEmail).join(demoEmail) : t).replace(/https?:\/\/api\.zen-tesla\.flowflex\.ai/g, "https://api.flowflex.ai").replace(/[a-z0-9-]+\.zen-tesla\.flowflex\.ai/g, "app.flowflex.ai")
+    const fix = (t) => (realEmail ? t.split(realEmail).join(demoEmail) : t).replace(/https?:\/\/api\.(zen-tesla|dev)\.flowflex\.ai/g, "https://api.flowflex.ai").replace(/[a-z0-9-]+\.(zen-tesla|dev)\.flowflex\.ai/g, "app.flowflex.ai")
       .replace(/\b[0-9a-f]{24}\b/g, fakeId);
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = walk.nextNode()); ) { const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
@@ -614,6 +707,9 @@ async function pickFirstOption(p, select) {
 }
 
 function findBrowser() {
+  if (process.env.DOCS_BROWSER) return process.env.DOCS_BROWSER;
+  const mac = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  if (process.platform === "darwin" && fs.existsSync(mac)) return mac;
   const dir = path.join(CACHE, "browsers");
   const shell = fs.readdirSync(dir).find((d) => d.startsWith("chromium_headless_shell"));
   if (!shell) throw new Error("Run ./setup.sh first");

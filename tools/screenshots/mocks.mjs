@@ -151,7 +151,9 @@ export function buildRewriters(data, opts = {}) {
   ];
 
   const userName = demoUser.name;
-  const chatRows = () => demo.chats.map((c, i) => {
+  // The inbox reads previews from the stable alias messages_moleculer first, then the deployment-specific key.
+  const chatRows = () => chatRowsRaw().map((r) => ({ ...r, messages_moleculer: r[msgKey] }));
+  const chatRowsRaw = () => demo.chats.map((c, i) => {
     const at = new Date(Date.parse("2026-10-16T09:58:00Z") - i * 23 * 60000).toISOString();
     return { id: 9100 + i, contact_id: String(9100 + i), customer_id: ID(950 + i), name: c.name, display_name: c.name, whatsapp_profile_name: c.name,
       phone: c.phone, display_phone: c.phone, session: c.phone.replace("+", ""), email: null, profile_pic: null,
@@ -274,6 +276,7 @@ export function buildRewriters(data, opts = {}) {
     // Flows tab: fully synthetic demo flows (WhatsApp and custom-integration triggers).
     [/^\/api\/flows$/, () => ({ success: true, message: "OK", data: demoFlows.map((f, i) => ({
       _id: ID(760 + i), title: f.title, description: f.description, trigger_topic: f.topic, is_active: !!f.published, custom_trigger_id: null,
+      creator: { full_name: demoUser.name, email: demoUser.email },
       published_version: f.published ? ID(770 + i) : null, is_disabled_by_plan: false, disabled_reason: null, updatedAt: f.updated,
       fe_flow: { nodes: [{ id: "start", type: "start", position: { x: 0, y: 0 }, width: 240, height: 80, deletable: false, positionAbsolute: { x: 0, y: 0 },
         data: f.topic === "whatsapp.incoming_message" ? { trigger: "whatsapp", topic: f.topic, title: "WhatsApp Incoming Chat", description: "" }
