@@ -6,7 +6,7 @@ description: "Send the flow down one of several paths, depending on which set of
 
 ## When to use it
 
-Use a condition branch when there are more than two outcomes. After Rangoli Store's API node looks up an order, a condition branch checks the status: **Path 1** for `shipped` sends tracking details, and **Path 2** for `processing` tells the customer the order is being packed. For a simple Yes or No, use a [Condition split](condition-split.md).
+Use a condition branch when there are more than two outcomes. After Bluebell Goods' API node looks up an order, a condition branch checks the status: **Path 1** for `shipped` sends tracking details, and **Path 2** for `processing` tells the customer the order is being packed. For a simple Yes or No, use a [Condition split](condition-split.md).
 
 ## Set it up
 

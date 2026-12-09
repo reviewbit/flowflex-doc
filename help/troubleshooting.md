@@ -6,7 +6,7 @@ description: "Find the likely cause and the fix for common problems with flows, 
 
 Each section below answers a common question. Most flow problems come down to three things: which version is published, how the flow is triggered, and the settings on the step where it goes wrong. Check those first.
 
-When Rangoli Store's order-update flow stopped sending messages, Alex Lee opened the flow and found that the latest changes were saved with **Save as draft** but never published. Clicking **Publish** fixed it.
+When Bluebell Goods' order-update flow stopped sending messages, Alex Lee opened the flow and found that the latest changes were saved with **Save as draft** but never published. Clicking **Publish** fixed it.
 
 ## Why doesn't my flow start?
 
@@ -73,7 +73,7 @@ Open any node that shows an error and fill in its required settings, then click 
 ## Why does my API request fail?
 
 - **Non-2xx response:** check the service's error response, the credentials saved in the step's API connection, and the request details.
-- **Request failed:** check the API connection's base URL and the timeout settings. A connection's base URL must use `https://` with a domain name, such as `https://api.rangoli.example`, on the standard port.
+- **Request failed:** check the API connection's base URL and the timeout settings. A connection's base URL must use `https://` with a domain name, such as `https://api.bluebell.example`, on the standard port.
 - **No connection:** new API steps send through an API connection. Pick one in the step, or add one under **Integrations** → **API connections**. See [API connections](../integrations/api-connections.md).
 - **JSON error while editing:** put quotes around variable placeholders, and check commas and brackets.
 

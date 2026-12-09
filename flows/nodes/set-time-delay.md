@@ -6,7 +6,7 @@ description: "Pause the flow for a set time, or until a time of day you choose, 
 
 ## When to use it
 
-Use a time delay to space out messages or follow up later. Two hours after a customer browses the Diwali sale without ordering, Rangoli Store sends a reminder. A delay doesn't end early when the customer replies; to wait for a reply, use [response waiting](../response-wait.md) on a message.
+Use a time delay to space out messages or follow up later. Two hours after a customer browses the Winter sale without ordering, Bluebell Goods sends a reminder. A delay doesn't end early when the customer replies; to wait for a reply, use [response waiting](../response-wait.md) on a message.
 
 ## Set it up
 
@@ -19,7 +19,7 @@ Use a time delay to space out messages or follow up later. Two hours after a cus
    - **Delay until a dynamic time of day:** continue at a time taken from a variable in **Dynamic delay**, in the format the field asks for.
 5. Click **Save**.
 
-To follow up on the next business morning, Rangoli Store combines a 1-day delay with 10:00 AM in Asia/Kolkata on Monday to Saturday. Check the time zone matches your customers.
+To follow up on the next business morning, Bluebell Goods combines a 1-day delay with 10:00 AM in Europe/London on Monday to Saturday. Check the time zone matches your customers.
 
 ## Connect it
 

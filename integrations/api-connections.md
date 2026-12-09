@@ -8,7 +8,7 @@ Save an API's address and credentials once, so flow API steps can call it withou
 
 An API connection holds the base URL of one API, how FlowFlex signs in to it, and any headers it needs. In a flow, an **API** step picks the connection and adds only the method, path, query and body. The credentials are stored encrypted, never shown again, and never included when a flow is exported.
 
-Rangoli Store keeps its orders in its own order system. Alex Lee, the Admin, adds a connection called `Rangoli Orders` with the base URL `https://orders.rangoli.example/v1` and the order system's API key. The team's order-tracking flow then uses an API step with the path `/orders/{{trigger.order_id}}` to look up John Smith's order, without anyone on the flow team ever seeing the key.
+Bluebell Goods keeps its orders in its own order system. Alex Lee, the Admin, adds a connection called `Bluebell Orders` with the base URL `https://orders.bluebell.example/v1` and the order system's API key. The team's order-tracking flow then uses an API step with the path `/orders/{{trigger.order_id}}` to look up John Smith's order, without anyone on the flow team ever seeing the key.
 
 ## Add a connection
 
@@ -21,13 +21,13 @@ You can also add a connection from a flow: in an API step, choose **Add new conn
 
 ### Details
 
-* **Name:** required, up to 80 characters, such as `Rangoli Orders`. This is the name you pick in the flow builder. Names must be unique in the branch, whatever their letter case.
+* **Name:** required, up to 80 characters, such as `Bluebell Orders`. This is the name you pick in the flow builder. Names must be unique in the branch, whatever their letter case.
 * **Description (optional):** up to 500 characters, such as `Looks up orders and delivery status`.
 
 ### Address
 
-* **Base URL:** required. It must start with `https://` and use a public domain name, such as `https://orders.rangoli.example/v1`. It can include a path prefix, such as `/v1`. It can't include a port, a username or password, a query string, `.` or `..` segments, or variables. FlowFlex never follows redirects.
-* **Health check path (optional):** a path such as `/health`. FlowFlex calls it once, without credentials, when you save, so a wrong address shows up now instead of on the first customer message. If the address answers with an error, or doesn't answer, the connection isn't saved, and you see a message such as "The health check at https://orders.rangoli.example/v1/health answered 404. Check the base URL and path." If the check can't be run at that moment, the connection is saved and you see **Saved, but the health check couldn't be run just now.**
+* **Base URL:** required. It must start with `https://` and use a public domain name, such as `https://orders.bluebell.example/v1`. It can include a path prefix, such as `/v1`. It can't include a port, a username or password, a query string, `.` or `..` segments, or variables. FlowFlex never follows redirects.
+* **Health check path (optional):** a path such as `/health`. FlowFlex calls it once, without credentials, when you save, so a wrong address shows up now instead of on the first customer message. If the address answers with an error, or doesn't answer, the connection isn't saved, and you see a message such as "The health check at https://orders.bluebell.example/v1/health answered 404. Check the base URL and path." If the check can't be run at that moment, the connection is saved and you see **Saved, but the health check couldn't be run just now.**
 
 These messages tell you what to fix in **Base URL**:
 
@@ -54,7 +54,7 @@ Click **Add header** to add a header name and value that every request through t
 
 ## How a flow step uses the connection
 
-In the flow's **API** step, pick the connection under **API connection**. The step then sets the method, path, query, headers and body. The path is added after the base URL: with the base URL `https://orders.rangoli.example/v1`, a step with the path `/orders/RS-1042` calls `https://orders.rangoli.example/v1/orders/RS-1042`.
+In the flow's **API** step, pick the connection under **API connection**. The step then sets the method, path, query, headers and body. The path is added after the base URL: with the base URL `https://orders.bluebell.example/v1`, a step with the path `/orders/RS-1042` calls `https://orders.bluebell.example/v1/orders/RS-1042`.
 
 A step can only add to the path. It can't change the host, so the credentials are only ever sent to the connection's address. Click **Open API connections** beside the list to manage connections in a new tab.
 
@@ -74,7 +74,7 @@ On the **API connections** page, each connection shows its name, authentication 
 
 ## Connections belong to a branch
 
-Connections are saved per branch, like other integrations. A connection added in the Kochi branch doesn't appear in the Bengaluru branch. See [Branches](../account/branches.md).
+Connections are saved per branch, like other integrations. A connection added in the London branch doesn't appear in the Manchester branch. See [Branches](../account/branches.md).
 
 ## Permissions
 

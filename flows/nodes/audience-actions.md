@@ -12,7 +12,7 @@ None of these actions sends a message to the customer. Add a message node after 
 
 Add or remove tags on the contact, so you can find them later or route them differently.
 
-**When to use it:** when Jane Doe taps **Tell me more** on Rangoli Store's Diwali offer, the flow adds the `interested` tag, then sends the details. A later [contact-tag condition](contact-tag-conditions.md) or [segment](../../audience/segments.md) can pick up everyone with that tag.
+**When to use it:** when Jane Doe taps **Tell me more** on Bluebell Goods' Winter offer, the flow adds the `interested` tag, then sends the details. A later [contact-tag condition](contact-tag-conditions.md) or [segment](../../audience/segments.md) can pick up everyone with that tag.
 
 1. Add **Save tag** and open it.
 2. Set **Contact number**, for example **Trigger** → **from**.
@@ -24,7 +24,7 @@ Add or remove tags on the contact, so you can find them later or route them diff
 
 Save information the flow collected to the contact's profile, or to an item of one of the contact's lists. If the contact isn't in your audience yet, it's created.
 
-**When to use it:** Rangoli Store asks new customers for their email address, then saves the reply to the contact's email field. After each order, the same step saves the order to the contact's `Orders` list.
+**When to use it:** Bluebell Goods asks new customers for their email address, then saves the reply to the contact's email field. After each order, the same step saves the order to the contact's `Orders` list.
 
 1. Add **Save audience** after the step that collects the information, and open it.
 2. Set **Contact number**, usually **Trigger** → **from**.
@@ -52,7 +52,7 @@ A list field holds several items per contact, such as a customer's orders or boo
 | **Update item** | Changes the items the item conditions pick. Fields you don't set keep their value. |
 | **Remove item** | Removes the items the item conditions pick. |
 
-Rangoli Store's `Orders` list has **Order ID** as its ID field. A Save audience step after checkout uses **Add item** with **Order ID**, **Status** and **Order date**. When the order ships, another step uses **Update item** where **Order ID** is the trigger's order number, and sets **Status** to `shipped`.
+Bluebell Goods' `Orders` list has **Order ID** as its ID field. A Save audience step after checkout uses **Add item** with **Order ID**, **Status** and **Order date**. When the order ships, another step uses **Update item** where **Order ID** is the trigger's order number, and sets **Status** to `shipped`.
 
 ### Choose items with item conditions
 
@@ -73,7 +73,7 @@ With **Update item** and **Every**, the ID field can't be set, because every mat
 
 Read a contact's saved fields, and one item of their lists, into variables that later steps can use.
 
-**When to use it:** before replying to "Where is my order?", Rangoli Store reads the contact's name and the latest item of their `Orders` list, then sends "Hi Jane Doe, your order ORD-48213 is shipped."
+**When to use it:** before replying to "Where is my order?", Bluebell Goods reads the contact's name and the latest item of their `Orders` list, then sends "Hi Jane Doe, your order ORD-48213 is shipped."
 
 1. Add **Get audience** from **Audience Blocks** and open it.
 2. Set **Contact number**, usually **Trigger** → **from**. Only contacts in this branch are found.
@@ -93,7 +93,7 @@ In a later step, open [Insert Variable](../using-variables.md), choose the Get a
 
 Add a private note to the customer's conversation. Your team sees it in the inbox; the customer doesn't.
 
-**When to use it:** before handing a chat to an agent, Rangoli Store adds a note such as "Asked for a callback about order ORD-48213", so the agent has context straight away.
+**When to use it:** before handing a chat to an agent, Bluebell Goods adds a note such as "Asked for a callback about order ORD-48213", so the agent has context straight away.
 
 1. Add **Add Note** and open it.
 2. Set **Contact number**.
@@ -106,7 +106,7 @@ The note needs an existing conversation with the customer. Use it in flows that 
 
 Hand the conversation to a person on your team. The chat appears in that agent's inbox.
 
-**When to use it:** in Rangoli Store's order-tracking flow, a customer who taps **Talk to the team** is assigned to an agent, who picks up the chat with the whole conversation in front of them.
+**When to use it:** in Bluebell Goods' order-tracking flow, a customer who taps **Talk to the team** is assigned to an agent, who picks up the chat with the whole conversation in front of them.
 
 1. Add **Assign agent** and open it.
 2. Set **Contact number**.

@@ -11,31 +11,31 @@ import glob, html, os, re, sys
 SHOTS = {  # name: (caption shown under the image, alt text describing the screen)
     "get-started/create-account": (
         "The Create your account form, filled in",
-        "FlowFlex Create your account form with name Alex Lee, an Indian phone number, email alex@rangoli.example, a terms checkbox and the Create account button",
+        "FlowFlex Create your account form with name Alex Lee, a UK phone number, email alex@bluebell.example, a terms checkbox and the Create account button",
     ),
     "get-started/create-organisation": (
-        "Creating the Rangoli Store organisation",
-        "Business details step of workspace setup, with business name Rangoli Store and website filled in, and fields for country, address, state, city, time zone and postal code",
+        "Creating the Bluebell Goods organisation",
+        "Business details step of workspace setup, with business name Bluebell Goods and website filled in, and fields for country, address, state, city, time zone and postal code",
     ),
     "get-started/app-shell": (
         "The FlowFlex home page with the sidebar, top bar and setup checklist",
         "FlowFlex home page with the main sidebar, wallet balance and user in the top bar, a get-started banner and a setup checklist at 75%",
     ),
     "whatsapp/channels-list": (
-        "Channels with the connected Rangoli Store number",
-        "Channels table showing the Rangoli Store WhatsApp number as Connected, with its WABA ID, Available health and a 2K portfolio limit",
+        "Channels with the connected Bluebell Goods number",
+        "Channels table showing the Bluebell Goods WhatsApp number as Connected, with its WABA ID, Available health and a 2K portfolio limit",
     ),
     "whatsapp/template-select-channel": (
-        "Create template, step 1: selecting the Rangoli Store channel",
-        "Create template step 1, Select channel, with the Rangoli Store WhatsApp channel and its business account chosen",
+        "Create template, step 1: selecting the Bluebell Goods channel",
+        "Create template step 1, Select channel, with the Bluebell Goods WhatsApp channel and its business account chosen",
     ),
     "whatsapp/template-edit": (
-        "Create template: editing the Diwali sale template",
-        "Edit template step with the name diwali_sale_2026_en, English language, Standard format and the sale message body, beside a live WhatsApp preview",
+        "Create template: editing the Winter sale template",
+        "Edit template step with the name winter_sale_2026_en, English language, Standard format and the sale message body, beside a live WhatsApp preview",
     ),
     "whatsapp/templates-list": (
         "Templates list with the approved demo templates",
-        "Templates list with two approved English templates on the Rangoli Store channel: diwali_sale_2026_en (Marketing) and order_shipped_v1 (Utility)",
+        "Templates list with two approved English templates on the Bluebell Goods channel: winter_sale_2026_en (Marketing) and order_shipped_v1 (Utility)",
     ),
     "audience/overview-tabs": (
         "The Audience page with its six tabs and overview cards",
@@ -43,19 +43,19 @@ SHOTS = {  # name: (caption shown under the image, alt text describing the scree
     ),
     "audience/add-contact-drawer": (
         "Adding a new contact with Quick add",
-        "Add new contact drawer filled in for John Smith with email, phone, state Karnataka and a Bengaluru address, beside the contact list",
+        "Add new contact drawer filled in for John Smith with email, phone, state Greater Manchester and a Manchester address, beside the contact list",
     ),
     "audience/contact-detail": (
         "A contact's detail page",
-        "John Smith's contact page with his customer details, the repeat-buyer and vip tags, a Bengaluru address and the two lists he belongs to",
+        "John Smith's contact page with his customer details, the repeat-buyer and vip tags, a Manchester address and the two lists he belongs to",
     ),
     "audience/merge-list": (
         "The Merge list drawer",
-        "Merge list drawer merging Repeat buyers – Oct 2026 into Diwali early access, with Yes, keep source list selected",
+        "Merge list drawer merging Repeat buyers – Oct 2026 into Winter early access, with Yes, keep source list selected",
     ),
     "audience/segment-builder": (
         "Building a repeat buyers segment",
-        "Create segment drawer for a segment titled Bengaluru repeat buyers, with an empty condition group set to match all conditions",
+        "Create segment drawer for a segment titled Manchester repeat buyers, with an empty condition group set to match all conditions",
     ),
     "audience/tags-table": (
         "The Tags tab with manual and auto tags",
@@ -75,11 +75,11 @@ SHOTS = {  # name: (caption shown under the image, alt text describing the scree
     ),
     "broadcasts/create-details": (
         "Create broadcast, step 1: Details & message",
-        "Create broadcast step 1 with the broadcast name, the Rangoli Store channel, the diwali_sale_2026_en template and its variable mapped to the contact's Name, beside a live WhatsApp preview",
+        "Create broadcast step 1 with the broadcast name, the Bluebell Goods channel, the winter_sale_2026_en template and its variable mapped to the contact's Name, beside a live WhatsApp preview",
     ),
     "broadcasts/create-schedule": (
         "Create broadcast, step 2: Schedule & audience",
-        "Create broadcast step 2 with the Repeat buyers – Oct 2026 group as the audience, Schedule for later on Sun, 1 Nov 2026 at 10:00 AM India time, and 1,000 messages a day",
+        "Create broadcast step 2 with the Repeat buyers – Oct 2026 group as the audience, Schedule for later on Sun, 1 Nov 2026 at 10:00 AM UK time, and 1,000 messages a day",
     ),
     "broadcasts/publish-modal": (
         "The Publish broadcast confirmation with a test message",
@@ -87,11 +87,11 @@ SHOTS = {  # name: (caption shown under the image, alt text describing the scree
     ),
     "broadcasts/report-overview": (
         "A broadcast report, Overview tab",
-        "Overview of the Diwali Sale broadcast: 1,311 of 1,878 people read it, read, reply and link tap rates, sent, delivered, read, replied, tapped and failed counts, a sending schedule with two daily batches, an hourly engagement chart, next steps, failure reasons and the message with its link taps",
+        "Overview of the Winter Sale broadcast: 1,311 of 1,878 people read it, read, reply and link tap rates, sent, delivered, read, replied, tapped and failed counts, a sending schedule with two daily batches, an hourly engagement chart, next steps, failure reasons and the message with its link taps",
     ),
     "broadcasts/report-recipients": (
         "A broadcast report, Recipients tab",
-        "Recipients tab of the Diwali Sale broadcast with the recipient groups on the left, the Failed group selected with 38 people, its two failure reasons with what to do, Download and Send follow-up buttons, and the people table",
+        "Recipients tab of the Winter Sale broadcast with the recipient groups on the left, the Failed group selected with 38 people, its two failure reasons with what to do, Download and Send follow-up buttons, and the people table",
     ),
     "messaging/conversations-inbox": (
         "The Conversations inbox",
@@ -99,7 +99,7 @@ SHOTS = {  # name: (caption shown under the image, alt text describing the scree
     ),
     "messaging/conversations-composer": (
         "Replying to a customer in Conversations",
-        "John Smith's open chat about the Diwali sale, with his tags at the top and a reply about free exchanges typed in the message box",
+        "John Smith's open chat about the Winter sale, with his tags at the top and a reply about free exchanges typed in the message box",
     ),
     "messaging/settings-page": (
         "Messaging settings: business hours and assignment",
@@ -121,25 +121,21 @@ SHOTS = {  # name: (caption shown under the image, alt text describing the scree
         "The Workers tab",
         "Workers list with four workers, the flow each one runs, their active dates and status: two Active, one Paused and one Draft, with Pause, Resume and Finish setup actions",
     ),
-    "flows/saved-data-tables": (
-        "Saved data tables",
-        "Saved data with two tables, Store visit requests and Feedback after delivery, and the columns each one collects",
-    ),
     "help/ai-assistant": (
         "The AI Assistant panel",
         "AI Assistant panel open over the Broadcasts page, greeting Alex with How can I help today?, three popular questions, step-by-step guides and a message box",
     ),
     "integrations/integrations-page": (
         "The Integrations page",
-        "Integrations page with the Rangoli Order Events custom integration and an App directory with API connections, NocoDB and Zoho",
+        "Integrations page with the Bluebell Order Events custom integration and an App directory with API connections, NocoDB and Zoho",
     ),
     "integrations/custom-integration-events": (
         "Adding events to a custom integration",
-        "Create custom integration form for Rangoli Order Events with an order.placed event, beside the webhook URL, headers and a sample curl request",
+        "Create custom integration form for Bluebell Order Events with an order.placed event, beside the webhook URL, headers and a sample curl request",
     ),
     "integrations/custom-integration-live": (
         "A live custom integration with its webhook details",
-        "Rangoli Order Events integration with its order.placed and order.shipped events and sample payloads, and the API key in the credentials panel",
+        "Bluebell Order Events integration with its order.placed and order.shipped events and sample payloads, and the API key in the credentials panel",
     ),
     "account/set-credit-alert": (
         "The Set credit alert drawer",
@@ -147,19 +143,19 @@ SHOTS = {  # name: (caption shown under the image, alt text describing the scree
     ),
     "account/account-settings": (
         "Organisation and personal settings",
-        "Account settings with Rangoli Store's organisation name, website, India time zone, INR currency and admin notify email",
+        "Account settings with Bluebell Goods' organisation name, website, UK time zone, INR currency and admin notify email",
     ),
     "account/branches": (
         "Settings, Branches",
-        "Branches table with the active Kochi and Bengaluru branches and their locations",
+        "Branches table with the active London and Manchester branches and their locations",
     ),
     "account/team-members": (
         "Team page, Members tab",
         "Team page, Members tab, with Alex Lee and Chris Taylor as Admins and Jordan Brown as Channel Manager, with phone, status and last active time",
     ),
     "account/invite-user": (
-        "Inviting taylor@rangoli.example as a Support agent with access to the Kochi branch",
-        "Invite member page for taylor@rangoli.example with the Support agent role, the Kochi branch and access to current and future channels",
+        "Inviting taylor@bluebell.example as a Support agent with access to the London branch",
+        "Invite member page for taylor@bluebell.example with the Support agent role, the London branch and access to current and future channels",
     ),
     "account/create-role": (
         "Creating the Support agent role",

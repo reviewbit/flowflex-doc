@@ -20,7 +20,7 @@ Your available balance is what you can still spend. Meta reports the final charg
 
 Under the balance you then see either **No pending charges** or an amount such as **120.00 credits pending charges (approximate)**. The amount is an estimate. When Meta reports the real charge, it moves from pending charges into your spend, and the line updates. The same balance shows on the **Wallet** tab and in the top bar. If you see neither line, your balance updates only when Meta reports the charges.
 
-Rangoli Store sends a Diwali broadcast to 2,000 repeat buyers. While it sends, Alex sees the available balance go down and the pending charges go up. Over the next few hours, as Meta reports the charges, the pending charges go back down.
+Bluebell Goods sends a Winter broadcast to 2,000 repeat buyers. While it sends, Alex sees the available balance go down and the pending charges go up. Over the next few hours, as Meta reports the charges, the pending charges go back down.
 
 ### Billing issues
 
@@ -34,7 +34,7 @@ Some WhatsApp accounts pay Meta with the business's own card. For those channels
 
 ## Add message credits
 
-Before a big festive broadcast, Rangoli Store checks the overview and tops up the wallet so the whole audience can be reached.
+Before a big festive broadcast, Bluebell Goods checks the overview and tops up the wallet so the whole audience can be reached.
 
 1. Click **Add credits**.
 2. Enter the number of credits you want, or pick one of the suggested amounts.
@@ -53,7 +53,7 @@ The **Wallet** tab lists every recharge and adjustment. Click **Download receipt
 
 1. Click **Set alert**.
 2. Enter a **New credit threshold**.
-3. Optionally, add more email addresses, such as `accounts@rangoli.example`, so everyone who handles payments hears about it.
+3. Optionally, add more email addresses, such as `accounts@bluebell.example`, so everyone who handles payments hears about it.
 4. Click **Set alert**.
 
 When your credits fall below the threshold, FlowFlex emails a reminder with a link to the wallet, and reminds you again if the balance stays low.

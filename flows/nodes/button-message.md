@@ -6,7 +6,7 @@ description: "Send a WhatsApp message with up to three reply buttons, and send e
 
 ## When to use it
 
-Use a button message when the customer picks from a few clear choices. Rangoli Store's order-tracking flow opens with "Hi, how can we help?" and two buttons, **Track order** and **Talk to the team**. Each button leads to a different next step.
+Use a button message when the customer picks from a few clear choices. Bluebell Goods' order-tracking flow opens with "Hi, how can we help?" and two buttons, **Track order** and **Talk to the team**. Each button leads to a different next step.
 
 ## Set it up
 
@@ -22,7 +22,7 @@ Button labels can be up to 20 characters, the message up to 1,024, and a text he
 
 ## Connect it
 
-The node has one output per button, named after its label. Connect each one: Rangoli Store connects **Track order** to the API lookup and **Talk to the team** to **Assign agent**. If you set a waiting time, connect **No response** too.
+The node has one output per button, named after its label. Connect each one: Bluebell Goods connects **Track order** to the API lookup and **Talk to the team** to **Assign agent**. If you set a waiting time, connect **No response** too.
 
 ## See also
 

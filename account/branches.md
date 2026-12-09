@@ -4,7 +4,7 @@ description: "Split your organisation into separate workspaces, such as one per 
 
 # Branches
 
-A branch keeps its own WhatsApp channels, audience and work apart from the other branches. Rangoli Store runs a **Bengaluru** branch and a **Kochi** branch. The Kochi team sends offers to Kochi customers from the Kochi number, and never sees Bengaluru's chats or contacts.
+A branch keeps its own WhatsApp channels, audience and work apart from the other branches. Bluebell Goods runs a **Manchester** branch and a **London** branch. The London team sends offers to London customers from the London number, and never sees Manchester's chats or contacts.
 
 Each branch has its own:
 
@@ -22,17 +22,17 @@ Users see a branch only if their access includes it. See [Teams](teams.md).
 
 Go to **Settings** → **Branches**. Only Admins see this page in the sidebar.
 
-<figure><img src="../.gitbook/assets/branches.png" alt="Branches page with the active Kochi and Bengaluru branches and their locations"><figcaption><p>Branches page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/branches.png" alt="Branches page with the active London and Manchester branches and their locations"><figcaption><p>Branches page</p></figcaption></figure>
 
 The **Branches** page shows how many branches you have and lists each one with its **Branch** (logo and name), **Location** (the address from **Branch location**) and **Status**, which is **Active** or **Disabled by plan**. Click the edit icon in the **Action** column to change a branch, and use **Search branches** to find one.
 
 ## Create a branch
 
-When Rangoli Store opened its Kochi store, Alex Lee added a Kochi branch so the new team could work on its own.
+When Bluebell Goods opened its London store, Alex Lee added a London branch so the new team could work on its own.
 
 1. Click **Create branch**. FlowFlex first checks that your plan has room for another branch, then opens **Create new branch**.
 2. Optional: upload a logo. JPG or PNG, under 5 MB.
-3. Enter a **Branch name**, such as `Kochi`. It needs at least 3 characters; otherwise you see **Branch name must be at least 3 characters long**.
+3. Enter a **Branch name**, such as `London`. It needs at least 3 characters; otherwise you see **Branch name must be at least 3 characters long**.
 4. Optional: start typing an address in **Branch location** and pick a suggestion.
 5. Click **Create branch**. You see **Branch created successfully!**
 
@@ -56,7 +56,7 @@ You can't edit or switch to a branch that is **Disabled by plan**. Its edit icon
 
 ## Switch branch
 
-1. Click your name at the top right. The card shows your organisation and the branch you're in, such as **Kochi branch**.
+1. Click your name at the top right. The card shows your organisation and the branch you're in, such as **London branch**.
 2. Click **Switch**. The **Switch branch** panel opens.
 3. Click a branch. The branch you're in is listed first, marked **Current**. With more than six branches, use **Search branches** to find one.
 

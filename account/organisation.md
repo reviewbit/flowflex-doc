@@ -6,21 +6,21 @@ description: "Update your organisation's details and business address, manage yo
 
 Account settings hold the details that appear on your receipts, invoices and email notifications, plus your personal login details. Go to **Settings** → **Account**, or click your name in the top bar and choose **Account settings**. **On this page** lists the sections: **Organisation details**, **Business address**, **Personal details** and **Password & security**. If you don't see the organisation sections, ask an Admin.
 
-When Rangoli Store set up FlowFlex, Alex Lee added the shop's logo, website and time zone, then verified a phone number so FlowFlex could reach Alex on WhatsApp.
+When Bluebell Goods set up FlowFlex, Alex Lee added the shop's logo, website and time zone, then verified a phone number so FlowFlex could reach Alex on WhatsApp.
 
-<figure><img src="../.gitbook/assets/account-settings.png" alt="Account settings with Rangoli Store&#x27;s organisation name, website, India time zone, INR currency and admin notify email"><figcaption><p>Organisation and personal settings</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/account-settings.png" alt="Account settings with Bluebell Goods&#x27;s organisation name, website, UK time zone, INR currency and admin notify email"><figcaption><p>Organisation and personal settings</p></figcaption></figure>
 
 ## Organisation Details
 
 | Field                  | Rule                                                                                                           |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Logo                   | JPG or PNG, under 5 MB. Recommended size 230 × 230 px. It appears in all transactions and email notifications. |
-| **Organisation name**  | Required, such as `Rangoli Store`                                                                              |
-| **Website**            | A valid URL, with or without `https://`, such as `https://rangoli.example`                                     |
+| **Organisation name**  | Required, such as `Bluebell Goods`                                                                              |
+| **Website**            | A valid URL, with or without `https://`, such as `https://bluebell.example`                                     |
 | **Industry**           | Pick from the list                                                                                             |
 | **Time zone**          | Required                                                                                                       |
 | **Currency**           | Read-only. **Contact support to change currency.**                                                             |
-| **Admin notify email** | Optional. A valid email, such as `alex@rangoli.example`.                                                       |
+| **Admin notify email** | Optional. A valid email, such as `alex@bluebell.example`.                                                       |
 
 Click **Save** when you're done. You see **Organisation details updated**. Each section saves on its own. If you try to leave the page with unsaved changes, FlowFlex asks **Leave without saving?** Click **Stay on page** to go back and save, or **Leave page** to drop the changes.
 
@@ -39,7 +39,7 @@ Your profile is how your team sees you in FlowFlex.
 * **Profile picture:** JPG or PNG, under 5 MB. Preferred size 230 × 230.
 * **Name:** your display name.
 * **Email:** read-only, because it's your login.
-* **Phone number:** include the country code, such as `+919000000001`.
+* **Phone number:** include the country code, such as `+442079460101`.
 
 Click **Save** when you're done. You see **User updated successfully**.
 

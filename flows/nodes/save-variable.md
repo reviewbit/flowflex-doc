@@ -6,7 +6,7 @@ description: "Store a value under a name you choose, so later steps in the same 
 
 ## When to use it
 
-Use Save variable when several steps need the same value. Rangoli Store asks customers for their preferred delivery date, saves it as `preferred_date`, and uses it in the confirmation message and in the API request that books the delivery.
+Use Save variable when several steps need the same value. Bluebell Goods asks customers for their preferred delivery date, saves it as `preferred_date`, and uses it in the confirmation message and in the API request that books the delivery.
 
 ## Set it up
 

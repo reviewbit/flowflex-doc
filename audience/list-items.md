@@ -6,7 +6,7 @@ description: "Say which items of a list field you mean, with one short sentence,
 
 A [list field](fields.md#list-fields) can hold many items per contact, such as a customer's orders, a patient's appointments or a parent's children. Wherever you use a list, in a segment, a broadcast variable or a flow step, you tell FlowFlex which item you mean. You do it the same way everywhere: a short sentence that picks one item, and filters that decide which items count.
 
-Rangoli Store keeps an `Orders` list on each customer, with the item fields `Order ID` (Text), `Product` (Text), `Amount` (Number), `Order date` (Date) and `Payment status` (Text). To remind each customer about their oldest unpaid order, it fills its template from the item picked by this rule:
+For example, Bluebell Goods keeps an `Orders` list on each customer, with the item fields `Order ID` (Text), `Product` (Text), `Amount` (Number), `Order date` (Date) and `Payment status` (Text). To remind each customer about their oldest unpaid order, it fills its template from the item picked by this rule:
 
 > Choose the **First** item sort by **Order date, oldest first**, where `Payment status` **is** `Unpaid`
 
@@ -57,7 +57,7 @@ Click **+ Filter** to add another filter. With two or more, choose **Match** **A
 
 For a rule that mixes "and" and "or", click **+ Filter group**. Each group, **Filter group 1**, **Filter group 2** and so on, has its own **Match** **All** or **Any** once it holds two or more filters, and the top row reads **Match** **All** or **Any** **of these filter groups**. To remove a group, click its **×**.
 
-Rangoli Store wants unpaid orders that are either large or placed before December:
+For example, Bluebell Goods wants unpaid orders that are either large or placed before December:
 
 * **Filter group 1**: `Payment status` **is** `Unpaid`
 * **Filter group 2**, **Match Any**: `Amount` **>** `5000`, `Order date` **on or before** `30 Nov 2026`

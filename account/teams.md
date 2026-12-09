@@ -6,7 +6,7 @@ description: "Invite people to your organisation and choose which branches and W
 
 Teams controls where someone works. What they can do there comes from their role; see [Roles and permissions](roles-and-permissions.md). Go to **Settings** → **Teams**. Only Admins see this page in the sidebar. The **Team** page has two tabs, **Members** and **Roles**, each with a count.
 
-Rangoli Store's team is small. Alex Lee is the Admin. Chris Taylor answers customer chats for the Kochi store, and Jordan Brown, the marketing manager, plans broadcasts for both stores. When the Kochi store got busier, Alex invited Taylor Morgan to help Chris with the chats.
+Bluebell Goods' team is small. Alex Lee is the Admin. Chris Taylor answers customer chats for the London store, and Jordan Brown, the marketing manager, plans broadcasts for both stores. When the London store got busier, Alex invited Taylor Morgan to help Chris with the chats.
 
 ## Members
 
@@ -36,15 +36,15 @@ The **Actions** column offers:
 
 ## Invite a user
 
-Alex invites Taylor Morgan to answer Kochi chats.
+Alex invites Taylor Morgan to answer London chats.
 
 1. Click **Invite member**, or click your name at the top right and choose **Invite a user**. FlowFlex first checks that your plan has room for another user, then opens the **Invite member** page.
-2. In **User email**, type one or more addresses, such as `taylor@rangoli.example`. Separate several with a comma or space.
+2. In **User email**, type one or more addresses, such as `taylor@bluebell.example`. Separate several with a comma or space.
 3. Pick a **Role**, such as **Support agent**. Each role in the list shows its description.
 4. Under **Workspace access**, set **Branches** and **Channels**. See [Branch and channel access](teams.md#branch-and-channel-access).
 5. Click **Send invitation**. You see **Successfully sent an invitation to … with the role: ….**
 
-<figure><img src="../.gitbook/assets/invite-user.png" alt="Invite member page for taylor@rangoli.example with the Support agent role, the Kochi branch and access to current and future channels"><figcaption><p>Inviting taylor@rangoli.example as a Support agent with access to the Kochi branch</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/invite-user.png" alt="Invite member page for taylor@bluebell.example with the Support agent role, the London branch and access to current and future channels"><figcaption><p>Inviting taylor@bluebell.example as a Support agent with access to the London branch</p></figcaption></figure>
 
 The invitation link is valid for 24 hours. After that, the status shows **Invite expired**; click **Resend invitation** to send a new one. You see **Invitation resent successfully**.
 
@@ -58,7 +58,7 @@ The invitation link is valid for 24 hours. After that, the status shows **Invite
 
 A new invitation starts with **Selected branches only** set to the branch you're working in, and **Current and future channels**. The channel list shows each number with its branch name.
 
-Taylor Morgan, like Chris Taylor, gets the **Support agent** role, **Selected branches only** → **Kochi**, and **Selected channels only** → the Kochi number. Taylor sees Kochi chats and nothing from Bengaluru. Jordan Brown works across both stores, so Jordan has **Current and future branches**, and a new store would appear for Jordan without any change.
+Taylor Morgan, like Chris Taylor, gets the **Support agent** role, **Selected branches only** → **London**, and **Selected channels only** → the London number. Taylor sees London chats and nothing from Manchester. Jordan Brown works across both stores, so Jordan has **Current and future branches**, and a new store would appear for Jordan without any change.
 
 ## Edit a user
 

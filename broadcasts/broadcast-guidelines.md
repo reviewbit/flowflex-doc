@@ -4,7 +4,7 @@ description: "Send broadcasts that customers look forward to, and keep your What
 
 # Broadcast guidelines
 
-WhatsApp rewards businesses whose messages people read and act on, and slows down the ones people block. Almost every rule on this page comes back to that one idea. Follow along with Rangoli Store, a saree shop in Kochi, as it goes from its first broadcast to its busiest festive season.
+WhatsApp rewards businesses whose messages people read and act on, and slows down the ones people block. Almost every rule on this page comes back to that one idea. Follow along with Bluebell Goods, a clothing and homeware shop in London, as it goes from its first broadcast to its busiest festive season.
 
 Rules marked **Meta rule** come from Meta and link to the source. Everything else is FlowFlex's advice.
 
@@ -18,7 +18,7 @@ Every approved template gets its own rating: **High quality**, **Medium quality*
 
 A template that reaches low quality is paused: for 3 hours the first time, 6 hours the second time, and the third time it is disabled for good ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pausing)). Messages Meta refuses while a template is paused are not charged.
 
-Rangoli Store sent its first sale template, `big_sale_v1`, to every number it had ever collected. Within an hour, dozens of people who didn't remember the shop tapped **Block**, the template dropped to Low quality, and Meta paused it. FlowFlex paused the broadcast straight away, before more messages could go out. The team wrote `big_sale_v2`, sent it only to customers who had bought in the last six months, and this time most of them read it.
+Bluebell Goods sent its first sale template, `big_sale_v1`, to every number it had ever collected. Within an hour, dozens of people who didn't remember the shop tapped **Block**, the template dropped to Low quality, and Meta paused it. FlowFlex paused the broadcast straight away, before more messages could go out. The team wrote `big_sale_v2`, sent it only to customers who had bought in the last six months, and this time most of them read it.
 
 When Meta rejects, pauses or disables a template, it usually gives a reason, which you'll find in the status tooltip in **Templates**. The reasons fall into three groups:
 
@@ -45,13 +45,13 @@ The limit climbs in steps: 250, then 2,000, 10,000, 100,000, and finally unlimit
 - **From 250 to 2,000:** verify your business with Meta, or send good-quality templates to 2,000 different people within 30 days.
 - **Every step after that** happens on its own, usually within 6 hours, once you've used at least half of your current limit in the last 7 days and your messages are high quality.
 
-Conversations customers start don't use the limit. If John Smith messages Rangoli Store first, the replies to John don't count.
+Conversations customers start don't use the limit. If John Smith messages Bluebell Goods first, the replies to John don't count.
 
 ## Grow a new number gently
 
 A brand-new number is a stranger to WhatsApp. Its first few broadcasts decide how quickly it earns trust, so start with the people most likely to be glad to hear from you.
 
-Rangoli Store connected a new number in September. In the first week it sent a "thank you" offer to 200 customers who had bought in the last month. In the second week it sent a new-arrivals broadcast to 600 people who had chatted with the shop. Quality stayed GREEN, the business was verified, and by Diwali the limit had grown to 10,000 without a single paused template.
+Bluebell Goods connected a new number in September. In the first week it sent a "thank you" offer to 200 customers who had bought in the last month. In the second week it sent a new-arrivals broadcast to 600 people who had chatted with the shop. Quality stayed GREEN, the business was verified, and by winter the limit had grown to 10,000 without a single paused template.
 
 That pace is our advice; Meta doesn't publish a warm-up schedule. What works:
 
@@ -80,7 +80,7 @@ So a slow start isn't a fault. It's Meta deciding whether your broadcast deserve
 
 **Get clear permission first** ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in)). People must agree to hear from your business, and the opt-in must name your business. It can happen anywhere: a checkbox at checkout, a form on your website, a QR code at the counter, or a signed paper form.
 
-Rangoli Store added a checkbox to its checkout page: "Send me order updates and offers from Rangoli Store on WhatsApp." It names the shop and says what's coming, so nobody is surprised when the Diwali sale arrives.
+Bluebell Goods added a checkbox to its checkout page: "Send me order updates and offers from Bluebell Goods on WhatsApp." It names the shop and says what's coming, so nobody is surprised when the Winter sale arrives.
 
 Meta also suggests asking separately for each kind of message (order updates, offers, recommendations) and saying what's in it for the customer. People block messages they didn't expect, not messages they asked for.
 
@@ -100,7 +100,7 @@ Every template is **Marketing**, **Utility** or **Authentication**, and Meta che
 - **Marketing** is everything that sells, re-engages or announces: sales, new arrivals, abandoned carts, birthday wishes, renewal offers. A message that mixes an update with an offer is Marketing.
 - **Authentication** is only for one-time passcodes.
 
-Rangoli Store once added "Use code EXTRA10 on your next order!" to its shipping update. Meta moved the template to Marketing, so it was billed as Marketing, and customers who had opted out of offers stopped receiving their shipping updates in broadcasts. The fix was two templates: a clean shipping update for everyone, and a separate offer for subscribed customers.
+Bluebell Goods once added "Use code EXTRA10 on your next order!" to its shipping update. Meta moved the template to Marketing, so it was billed as Marketing, and customers who had opted out of offers stopped receiving their shipping updates in broadcasts. The fix was two templates: a clean shipping update for everyone, and a separate offer for subscribed customers.
 
 Putting promotions in Utility templates again and again leads Meta to restrict your Utility templates, so keep the two apart from the start.
 
@@ -108,7 +108,7 @@ Putting promotions in Utility templates again and again leads Meta to restrict y
 
 Meta's own advice is short: make each message personal and useful, avoid open-ended "Hi, we're here!" messages, and don't send too many in a day ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages#message-quality)). Here's what that looks like in practice.
 
-**Send to the people it's for.** "Repeat buyers in Kochi" will always beat "everyone". Use a [segment](../audience/segments.md) to pick contacts by what they bought, where they live, or how they reacted to your last broadcast. When Rangoli Store launched its silk collection, it sent the news only to customers who had bought silk before, and far more of them read it than usual.
+**Send to the people it's for.** "Repeat buyers in London" will always beat "everyone". Use a [segment](../audience/segments.md) to pick contacts by what they bought, where they live, or how they reacted to your last broadcast. When Bluebell Goods launched its silk collection, it sent the news only to customers who had bought silk before, and far more of them read it than usual.
 
 **Make it personal.** Start with the customer's name and add one detail that's theirs: their city, their last purchase, their appointment date. In FlowFlex, choose **Audience field** for a variable and fill in a fallback value, so nobody gets "Hi ," when a field is empty.
 
@@ -118,7 +118,7 @@ Meta's own advice is short: make each message personal and useful, avoid open-en
 
 **Write like a person.** No ALL CAPS, no row of 🎁🎁🎁, no "LAST CHANCE!!!" when it isn't. Shouting looks like spam, and people treat it that way.
 
-**Send at a good time.** Aim for your customers' daytime, roughly 10 AM to 8 PM, and set **Time zone** to where they live, not where you are. Rangoli Store sends at 11 AM on Saturdays, when its customers are planning their weekend shopping.
+**Send at a good time.** Aim for your customers' daytime, roughly 10 AM to 8 PM, and set **Time zone** to where they live, not where you are. Bluebell Goods sends at 11 AM on Saturdays, when its customers are planning their weekend shopping.
 
 **Don't send too often.** One or two marketing broadcasts a week is plenty for most audiences, with a few days between broadcasts to the same people. Meta also limits how many marketing messages each person receives from all businesses together, so someone with a busy inbox may not get yours that day ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits/)). Those messages fail with **Ecosystem health** and are worth trying again later. Keep **Retry failed messages** on, and FlowFlex tries them once more after 48 hours.
 
@@ -132,7 +132,7 @@ Meta's own advice is short: make each message personal and useful, avoid open-en
 
 **Follow up with the people who cared.** In the broadcast's **Recipients** tab, choose a group such as **Clicked a link** and click **Send follow-up** to create a draft for just those people, then send them a reminder a few days later. You can also build a [segment](../audience/segments.md#broadcast-activity) from the broadcast, for example everyone who **Clicked**. Sending more to people who engage, and less to people who don't, raises your quality for everyone.
 
-**Clean your list as you go.** **Message undeliverable** usually means the number isn't on WhatsApp. Fix or remove those contacts before the next send, and keep numbers in international format, such as `+919876543210`.
+**Clean your list as you go.** **Message undeliverable** usually means the number isn't on WhatsApp. Fix or remove those contacts before the next send, and keep numbers in international format, such as `+442079460123`.
 
 **Keep enough wallet balance for the whole audience.** FlowFlex checks your balance when you publish and stops with **Insufficient wallet balance** if it's too low.
 

@@ -8,7 +8,7 @@ Authenticate your requests to the FlowFlex API with your custom integration's AP
 
 The custom-integration API lets you send events and upload files from any language. By default every request uses HTTP Basic Auth, with the API key as the username and the API secret as the password. Basic Auth always works. For tools that can't set headers, the events endpoint can also read the secret from the URL, a header, a query parameter or a body field. The [SDK](../sdk/overview.md) is a convenience wrapper over the same endpoints and builds the header for you.
 
-For example, when Rangoli Store's website sends `order.placed` for John Smith's order, it signs the request with the key and secret from its `Rangoli Order Events` integration.
+For example, when Bluebell Goods' website sends `order.placed` for John Smith's order, it signs the request with the key and secret from its `Bluebell Order Events` integration.
 
 ## Base URL
 

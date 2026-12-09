@@ -6,7 +6,7 @@ description: "Send a menu of up to 10 choices that the customer opens and picks 
 
 ## When to use it
 
-Use a list message when there are more choices than fit on three buttons. Rangoli Store's help menu has a **View options** button that opens a list: **Track my order**, **Returns and exchanges**, **Store timings** and **Talk to the team**. Each row leads to a different next step.
+Use a list message when there are more choices than fit on three buttons. Bluebell Goods' help menu has a **View options** button that opens a list: **Track my order**, **Returns and exchanges**, **Store timings** and **Talk to the team**. Each row leads to a different next step.
 
 ## Set it up
 

@@ -6,7 +6,7 @@ description: "Find the node for each job in your flow, and open its page for set
 
 A node is one step in a flow. The builder's side panel groups nodes into **WhatsApp Blocks**, **Logic Blocks**, **Data Blocks**, **Audience Blocks**, **Other Blocks** and **Subflows**. Groups for integrations, such as **Meta Ads**, **ERPNext** and **Google Sheets**, appear only when that integration is set up for your account. Every flow also has a **Trigger** and an **End**, which aren't in the side panel.
 
-Rangoli Store's order-tracking flow uses a node from most groups: a **Button message** to offer **Track order** and **Talk to the team**, an **API** node to look up the order, a **Text message** for the status, and **Assign agent** to hand the chat to the team.
+Bluebell Goods' order-tracking flow uses a node from most groups: a **Button message** to offer **Track order** and **Talk to the team**, an **API** node to look up the order, a **Text message** for the status, and **Assign agent** to hand the chat to the team.
 
 Some settings work the same way in many nodes. See [Select and insert variables](using-variables.md), [Set up WhatsApp messages](whatsapp-message-setup.md), [Choose files and media](files-and-media.md) and [Set conditions and choose paths](setting-conditions.md).
 

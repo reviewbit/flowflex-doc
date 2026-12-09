@@ -4,15 +4,15 @@ description: "Create a broadcast, choose who gets it and when, check the estimat
 
 # Send a broadcast
 
-In this guide, Rangoli Store sends its approved Diwali template to repeat buyers. It starts on 20 October at 10:00 AM, greets each person by name, and tells each customer the number of their latest order.
+In this guide, Bluebell Goods sends its approved Winter template to repeat buyers. It starts on 20 October at 10:00 AM, greets each person by name, and tells each customer the number of their latest order.
 
 Go to **Broadcasts** and click **Create broadcast**. The wizard has three steps: **Details & message** → **Audience & schedule** → **Review & publish**. You can **Save as draft** at any step.
 
 ## 1. Details & message
 
-<figure><img src="../.gitbook/assets/create-details.png" alt="Create broadcast step 1 with the broadcast name, the Rangoli Store channel, the diwali_sale_2026_en template and its variable mapped to the contact's Name, beside a live WhatsApp preview"><figcaption><p>Create broadcast, step 1: Details &amp; message</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/create-details.png" alt="Create broadcast step 1 with the broadcast name, the Bluebell Goods channel, the winter_sale_2026_en template and its variable mapped to the contact's Name, beside a live WhatsApp preview"><figcaption><p>Create broadcast, step 1: Details &amp; message</p></figcaption></figure>
 
-1. **Broadcast name**: an internal name, such as `Diwali sale – repeat buyers – Oct 2026`.
+1. **Broadcast name**: an internal name, such as `Winter sale – repeat buyers – Oct 2026`.
 2. **Select channel**: pick the WhatsApp number to send from.
 3. **Select Template**: only **Approved** templates from that channel's WhatsApp Business Account are listed, each with its category and language. Click **Load more templates** if you don't see yours.
 4. **Map variables** under **Header Variables**, **Body Variables**, and **Button URL Variables**. Each variable is either:
@@ -34,11 +34,11 @@ If your contacts keep several of something in a [list field](../audience/fields.
 
 Each variable picks its own item, so one message can use the newest order's number in one variable and the oldest unpaid order's amount in another. Each contact still gets one message.
 
-Rangoli Store maps its body variable `{{2}}` to **Orders** › **Order number**, chooses the **First** item sorted by **Order date, newest first**, and sets the fallback to `your last order`.
+Bluebell Goods maps its body variable `{{2}}` to **Orders** › **Order number**, chooses the **First** item sorted by **Order date, newest first**, and sets the fallback to `your last order`.
 
 ## 2. Audience & schedule
 
-<figure><img src="../.gitbook/assets/create-schedule.png" alt="Create broadcast step 2 with the Repeat buyers – Oct 2026 group as the audience, Schedule for later on Sun, 1 Nov 2026 at 10:00 AM India time, and 1,000 messages a day"><figcaption><p>Create broadcast, step 2: Audience &amp; schedule</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/create-schedule.png" alt="Create broadcast step 2 with the Repeat buyers – Oct 2026 group as the audience, Schedule for later on Sun, 1 Nov 2026 at 10:00 AM UK time, and 1,000 messages a day"><figcaption><p>Create broadcast, step 2: Audience &amp; schedule</p></figcaption></figure>
 
 Now decide **who** gets it and **when** it goes out. Choose the audience first: the schedule stays locked until you do.
 
@@ -99,7 +99,7 @@ Your rates are on the **WhatsApp message charges** page in **Billing**; see [Bil
 
 ## What your customers see
 
-At 10:00 AM on 20 October, John Smith's phone lights up with "Hi John, the Rangoli Store Diwali Sale is live… Your order RS-2048 qualifies for early access", along with **Shop now**, an offer code to copy, and an opt-out button. A customer whose name you don't have sees "Hi there", and one with no orders sees "your last order". By the next morning, the broadcast's report shows who read it and who tapped **Shop now**, and the team can send a follow-up to just those people.
+At 10:00 AM on 20 October, John Smith's phone lights up with "Hi John, the Bluebell Goods Winter Sale is live… Your order RS-2048 qualifies for early access", along with **Shop now**, an offer code to copy, and an opt-out button. A customer whose name you don't have sees "Hi there", and one with no orders sees "your last order". By the next morning, the broadcast's report shows who read it and who tapped **Shop now**, and the team can send a follow-up to just those people.
 
 ## See also
 

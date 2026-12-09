@@ -6,7 +6,7 @@ description: "Save answers you send often, and insert them into any chat by typi
 
 A quick reply is a piece of saved text, such as your opening hours or return policy. Quick replies are shared by everyone in your organisation, so the whole team answers common questions the same way.
 
-Customers often ask Rangoli Store when it's open. Alex Lee saves a quick reply with the short code `/hours` and the content "Rangoli Store is open Monday to Saturday, 10 am to 8 pm." When Sam Wilson asks the same question, Chris Taylor types `/hou`, presses **Enter**, and sends the answer in seconds.
+Customers often ask Bluebell Goods when it's open. Alex Lee saves a quick reply with the short code `/hours` and the content "Bluebell Goods is open Monday to Saturday, 10 am to 8 pm." When Sam Wilson asks the same question, Chris Taylor types `/hou`, presses **Enter**, and sends the answer in seconds.
 
 ## Create a quick reply
 
@@ -14,7 +14,7 @@ You need the **Messaging settings edit** permission to add, edit or delete quick
 
 1. Go to **Messaging** → **Settings**.
 2. Scroll to **Quick Reply** and click **Add**. **Add Quick Reply** opens.
-3. Fill in the fields below, such as `hours` and Rangoli Store's opening hours.
+3. Fill in the fields below, such as `hours` and Bluebell Goods' opening hours.
 4. Click **Add**. The quick reply appears in the **Quick Reply** table.
 
 | Field          | Rule                                                                                                                                        |

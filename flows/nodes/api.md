@@ -6,9 +6,9 @@ description: "Use API to fetch information from another service through an API c
 
 ## When to use it
 
-Use API when the answer a customer needs lives in another system. In Rangoli Store's order-tracking flow, a customer taps **Track order**, the API node asks the store's order system for the latest order on that phone number, and the next message replies with its status.
+Use API when the answer a customer needs lives in another system. In Bluebell Goods' order-tracking flow, a customer taps **Track order**, the API node asks the store's order system for the latest order on that phone number, and the next message replies with its status.
 
-An API step calls a service through an **API connection**: a saved base URL and credentials, such as `https://api.rangoli.example` with its API key. The connection keeps keys out of the flow, so they aren't copied into exports. Ask the service's provider for the address and the key, then add the connection once and use it in any step. See [API connections](../../integrations/api-connections.md).
+An API step calls a service through an **API connection**: a saved base URL and credentials, such as `https://api.bluebell.example` with its API key. The connection keeps keys out of the flow, so they aren't copied into exports. Ask the service's provider for the address and the key, then add the connection once and use it in any step. See [API connections](../../integrations/api-connections.md).
 
 ## Set it up
 
@@ -46,7 +46,7 @@ API steps created before connections show **Older version: typed URL**. They kee
 
 ### Use the response in later steps
 
-In the next message, open Insert Variable and choose the API node, then the response status, then the field. For Rangoli Store: **Look up order** → **200** → **order** → **status**. The customer receives the real value from the service, not the sample. See [Use an API response](../using-variables.md#use-an-api-response).
+In the next message, open Insert Variable and choose the API node, then the response status, then the field. For Bluebell Goods: **Look up order** → **200** → **order** → **status**. The customer receives the real value from the service, not the sample. See [Use an API response](../using-variables.md#use-an-api-response).
 
 ## Connect it
 
@@ -56,7 +56,7 @@ In the next message, open Insert Variable and choose the API node, then the resp
 | **Non-2xx response** | The service returned an error, such as "order not found". |
 | **Request failed** | The request didn't complete, for example because the service didn't answer in time. |
 
-Connect all three. Rangoli Store sends **Success** to the status message, and both failure outputs to **Assign agent**, so a person follows up. If an older API node shows **Upgrade request** or **Convert to response outputs**, select it to get these three outputs, then connect each one.
+Connect all three. Bluebell Goods sends **Success** to the status message, and both failure outputs to **Assign agent**, so a person follows up. If an older API node shows **Upgrade request** or **Convert to response outputs**, select it to get these three outputs, then connect each one.
 
 ## Time limits and retries
 

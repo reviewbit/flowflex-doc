@@ -6,7 +6,7 @@ description: "Write a WhatsApp template inside the flow, fill it with each custo
 
 ## When to use it
 
-Use a template message for order updates, reminders, one-time codes and marketing, and whenever you message a customer outside the 24-hour reply window. When Rangoli Store's order system reports a shipment, the flow sends a shipping update, so John Smith receives "Hi John, your order ORD-48213 from Rangoli Store has been shipped. It should reach you by 18 Oct."
+Use a template message for order updates, reminders, one-time codes and marketing, and whenever you message a customer outside the 24-hour reply window. When Bluebell Goods' order system reports a shipment, the flow sends a shipping update, so John Smith receives "Hi John, your order ORD-48213 from Bluebell Goods has been shipped. It should reach you by 18 Oct."
 
 You write the template right in the step. WhatsApp reviews it when you activate a [worker](../workers.md) that uses the flow, on that worker's WhatsApp number, so one flow can run on several numbers. See [Template guidelines](../../whatsapp/template-guidelines.md) for what WhatsApp approves.
 
@@ -35,7 +35,7 @@ Under **Buttons**:
 
 A template can have up to 2 link and Send WhatsApp message buttons in all.
 
-Rangoli Store's delivery update has a **Chat with your courier** button: a Send WhatsApp message button whose number is the courier's phone from the order system, and whose opening message is "Hi, I'm asking about order " followed by the order number.
+Bluebell Goods' delivery update has a **Chat with your courier** button: a Send WhatsApp message button whose number is the courier's phone from the order system, and whose opening message is "Hi, I'm asking about order " followed by the order number.
 
 ### Login codes
 

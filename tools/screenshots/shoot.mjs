@@ -1,6 +1,6 @@
 // Takes the docs screenshots from a live FlowFlex app, filling every form with demo-data.json.
 //
-//   DOCS_EMAIL=... DOCS_PASSWORD=... DOCS_ORG="Rangoli Store (demo)" node shoot.mjs [shot-name ...]
+//   DOCS_EMAIL=... DOCS_PASSWORD=... DOCS_ORG="Bluebell Goods (demo)" node shoot.mjs [shot-name ...]
 //
 // DOCS_BASIC_USER / DOCS_BASIC_PASSWORD: the nginx basic-auth login, if the app sits behind one.
 // Credentials can also go in ./.env (git-ignored). Read-only by design: every POST/PUT/PATCH/DELETE
@@ -22,6 +22,8 @@ const API_HOST = new URL(process.env.DOCS_API_URL || "https://api.dev.flowflex.a
 // Without DOCS_EMAIL/DOCS_PASSWORD, you sign in yourself once in a browser window and the session is kept here (git-ignored).
 const AUTH_FILE = path.join(here, ".auth.json");
 const MANUAL_SIGN_IN = !process.env.DOCS_EMAIL;
+// The real branch to work in (it holds a connected channel on dev). Screens show the demo branch names instead.
+const DEV_BRANCH = process.env.DOCS_BRANCH || "Kochi";
 const OUT = path.resolve(here, process.env.DOCS_OUT || "../../assets");
 const CACHE = process.env.DOCS_SHOTS_CACHE || path.join(process.env.HOME, ".cache/docs-shots");
 const WRITE_ALLOWED = [/\/login$/, /\/switch-org/, /\/generate-access-token/];
@@ -53,11 +55,11 @@ const shots = {
       if (el.children.length === 0 && /free trial/i.test(el.textContent || "")) el.style.visibility = "hidden";
     }));
     const phone = p.locator('.su-phone input[type="tel"], input[type="tel"]').first();
-    // The box starts with the country code (+91), so type only the local number.
+    // The box starts with the country code (+44), so type only the local number.
     await phone.click();
     await p.keyboard.press("ControlOrMeta+A");
     await p.keyboard.press("Backspace");
-    await phone.pressSequentially(data.user.phone.replace(/^\+91/, ""), { delay: 40 });
+    await phone.pressSequentially(data.user.phone.replace(/^\+44/, ""), { delay: 40 });
     await snap(p, "phone");
     await p.getByPlaceholder("e.g. Ravi Kulkarni").fill("Alex Lee");
     await p.getByPlaceholder("you@company.com").fill(data.user.email);
@@ -66,6 +68,10 @@ const shots = {
   "get-started/create-organisation": async (p) => {
     // Real path: sign in on the login app, then "Add an organisation" on the organisation picker.
     mocking = false; // the login app reads some of the same responses; its form shows no account data
+    if (MANUAL_SIGN_IN) {
+      // Already signed in through the saved session: open the page directly.
+      p = await pageAt(new Date().toISOString());
+    } else {
     p = await signedOutPage();
     await p.goto(`${USERS}/auth/login`, { waitUntil: "domcontentloaded", timeout: 180000 });
     await p.locator("#si-email").fill(process.env.DOCS_EMAIL);
@@ -77,12 +83,19 @@ const shots = {
     // session is set, so open its create-organisation page directly (the picker is never captured).
     await p.waitForURL((u) => u.href.startsWith(APP) || u.pathname.includes("/organisations"), { timeout: 180000 });
     await snap(p, "signed-in");
+    }
     await p.goto(`${USERS}/users/create-organisation`, { waitUntil: "domcontentloaded", timeout: 180000 });
     await snap(p, "create-org-loaded");
-    await p.getByPlaceholder("e.g. Spicebox Foods").waitFor({ timeout: 120000 });
-    await p.getByPlaceholder("e.g. Spicebox Foods").fill(data.brand.name);
-    await p.getByPlaceholder("https://").fill(data.brand.website).catch(() => {});
-    await p.waitForTimeout(2500);
+    const name = p.getByPlaceholder("e.g. Spicebox Foods");
+    await name.waitFor({ timeout: 120000 });
+    await p.waitForLoadState("networkidle").catch(() => {});
+    // The form can reset once its data loads: fill again until the values stay.
+    for (let i = 0; i < 5; i++) {
+      await name.fill(data.brand.name);
+      await p.getByPlaceholder("https://").fill(data.brand.website).catch(() => {});
+      await p.waitForTimeout(2500);
+      if ((await name.inputValue()) === data.brand.name) break;
+    }
     await snap(p, "filled");
     mocking = true;
     return p;
@@ -124,8 +137,8 @@ const shots = {
     await d.getByPlaceholder("Joey John").fill(data.contacts[0].name);
     await d.getByPlaceholder("joejohn@gmail.com").fill(data.contacts[0].email);
     await d.getByPlaceholder("Enter phone number").fill(data.contacts[0].phone);
-    await d.getByPlaceholder("Kerala").fill("Karnataka");
-    await d.getByPlaceholder("Address 1, Near 1st street").fill("14 Indiranagar, Bengaluru");
+    await d.getByPlaceholder("Kerala").fill("Greater Manchester");
+    await d.getByPlaceholder("Address 1, Near 1st street").fill("14 Deansgate, Manchester");
   },
   "audience/contact-detail": async (p) => {
     await go(p, "/audience/profile?id=6a1b2c3d4e5f60718293a950");
@@ -149,6 +162,7 @@ const shots = {
     await p.getByText("Click to upload").click();
     await (await chooser).setFiles(path.join(here, "fixtures/contacts.csv"));
     await p.waitForTimeout(3000);
+    await p.getByText("All contacts", { exact: true }).first().click();
     await clickButton(p, /Next: Map columns/);
     await p.waitForTimeout(2000);
   },
@@ -213,14 +227,13 @@ const shots = {
   "messaging/quick-replies-table": async (p) => { await go(p, "/chat/settings"); await scrollTo(p, m.quickReplies[0].shortcut); },
   // ---- Workflows ----
   "flows/flows-list": async (p) => { await go(p, "/flows"); await p.getByText("Order status replies").first().waitFor({ timeout: 120000 }); await p.waitForTimeout(2000); },
-  "flows/workers-list": async (p) => { await go(p, "/flows?tab=workers"); await p.getByText("Order status replies – Rangoli Store").first().waitFor({ timeout: 120000 }); await p.waitForTimeout(2000); },
+  "flows/workers-list": async (p) => { await go(p, "/flows?tab=workers"); await p.getByText("Order status replies – Bluebell Goods").first().waitFor({ timeout: 120000 }); await p.waitForTimeout(2000); },
   "help/ai-assistant": async (p) => {
     await go(p, "/broadcast");
     await p.getByRole("button", { name: "Open AI Assistant" }).first().click();
     await p.getByText("How can I help today?").first().waitFor({ timeout: 60000 });
     await p.waitForTimeout(1500);
   },
-  "flows/saved-data-tables": async (p) => { await go(p, "/flows/saved_data"); await p.getByText(m.dataTables[0].title).first().waitFor(); },
   // ---- Integrations ----
   "integrations/integrations-page": async (p) => {
     await go(p, "/integrations");
@@ -230,14 +243,14 @@ const shots = {
   },
   "integrations/custom-integration-events": async (p) => {
     await go(p, "/integrations/custom");
-    await p.getByPlaceholder(/Acme CRM Events/i).fill("Rangoli Order Events").catch(() => {});
+    await p.getByPlaceholder(/Acme CRM Events/i).fill("Bluebell Order Events").catch(() => {});
     await p.getByPlaceholder("e.g. User created").first().fill("Order placed").catch(() => {});
     await p.getByPlaceholder("e.g. user.created").first().fill("order.placed").catch(() => {});
     await p.getByPlaceholder("e.g. User created").first().scrollIntoViewIfNeeded().catch(() => {});
   },
   "integrations/custom-integration-live": async (p) => {
     await go(p, "/integrations");
-    await p.locator("article", { hasText: "Rangoli Order Events" }).getByRole("button", { name: /Manage connection/ }).first().click();
+    await p.locator("article", { hasText: "Bluebell Order Events" }).getByRole("button", { name: /Manage connection/ }).first().click();
     await p.getByText("Credentials", { exact: true }).first().waitFor({ timeout: 120000 });
     await p.waitForTimeout(1500);
   },
@@ -248,15 +261,11 @@ const shots = {
   "account/team-members": async (p) => { await go(p, "/settings/teams/members"); await p.getByText(m.team[1].name).first().waitFor(); },
   "account/invite-user": async (p) => {
     await go(p, "/settings/teams/invite");
-    await p.getByText("User email").first().waitFor({ timeout: 180000 });
-    const email = p.locator(".ant-select", { hasText: "Enter email" }).first();
-    await email.click();
-    await p.keyboard.type("taylor@rangoli.example", { delay: 30 });
-    await p.keyboard.press("Enter").catch(() => {});
-    await p.keyboard.press("Escape").catch(() => {});
+    await p.getByPlaceholder("name@company.com").first().fill("taylor@bluebell.example", { timeout: 180000 });
     await pickOption(p, p.locator(".ant-select", { hasText: "Select role" }).first(), "Support agent").catch(() => {});
     await p.waitForTimeout(1000);
   },
+
 
   "account/create-role": async (p) => {
     await go(p, "/settings/teams/roles/create");
@@ -303,9 +312,13 @@ async function broadcastStep2(p) {
   await p.getByLabel("Start time").first().click();
   await p.keyboard.type("10:00 AM");
   await p.keyboard.press("Enter");
-  // The time zone comes pre-filled from the organisation (India for the demo); pick it only when empty.
-  const tzSet = await p.getByText(/Kolkata/).first().isVisible().catch(() => false);
-  if (!tzSet) { await p.locator("#timezone").click({ force: true, timeout: 5000 }).catch(() => {}); await p.keyboard.type("Kolkata"); await p.keyboard.press("Enter"); }
+  // The time zone comes pre-filled from the organisation (the dev org's is India); pick London unless it is already set.
+  const tzSet = await p.getByText(/London/).first().isVisible().catch(() => false);
+  if (!tzSet) {
+    await p.locator(".ant-select", { has: p.locator("#timezone") }).first().click({ timeout: 5000 }).catch(() => {});
+    await p.keyboard.type("London");
+    await p.locator(".ant-select-dropdown:visible .ant-select-item-option").filter({ hasText: /London/ }).first().click({ timeout: 5000 }).catch(() => p.keyboard.press("Enter"));
+  }
   const perDay = p.getByPlaceholder(/suggested|Channel limit/).first();
   await perDay.fill(String(b.dailySendCount).replace(/\D/g, ""), { timeout: 5000 }).catch(() => {});
   await p.waitForTimeout(800);
@@ -335,7 +348,7 @@ let browser = await chromium.launch({
 const contextOptions = {
   viewport: data.viewport,
   deviceScaleFactor: 2,
-  locale: "en-IN",
+  locale: "en-GB",
   storageState: MANUAL_SIGN_IN ? AUTH_FILE : undefined,
   timezoneId: b.timeZone,
   httpCredentials: process.env.DOCS_BASIC_USER
@@ -354,7 +367,7 @@ const chatMessageKey = (() => {
     return m ? m[1].trim() : undefined;
   } catch { return undefined; }
 })();
-const rewriters = buildRewriters(data, { chatMessageKey });
+const rewriters = buildRewriters(data, { chatMessageKey, realBranch: DEV_BRANCH });
 const unmocked = new Set();
 let mocking = false; // switched on after sign-in and branch selection
 let currentShot = "";
@@ -496,6 +509,7 @@ for (const [name, run] of Object.entries(shots)) {
   if (wanted.length && !wanted.includes(name)) continue;
   currentShot = name;
   activePage = null;
+  mocking = true; // a shot that switched it off and then failed must not leave real data on later shots
   debugStep = 0;
   if (page.isClosed() || !browser.isConnected()) await relaunch();
   try {
@@ -513,6 +527,12 @@ for (const [name, run] of Object.entries(shots)) {
     if (name.startsWith("survey/")) { console.log(`ok   ${name}`); continue; }
     await target.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 }).catch(() => {});
     await scrubPage(target);
+    // Inside the app, the demo organisation's name is always on screen (sidebar). If it isn't, the demo data
+    // didn't load and the screen may show real data: never save it.
+    const inApp = new URL(target.url()).host === new URL(APP).host && !/^\/(auth|users)(\/|$)/.test(new URL(target.url()).pathname);
+    if (inApp && !(await target.evaluate((brand) => document.body.innerText.includes(brand), data.brand.name))) {
+      throw new Error(`demo organisation name not on screen; not saved (check the mocks)`);
+    }
     const file = path.join(OUT, `${name}.png`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     await target.screenshot({ path: file });
@@ -576,7 +596,7 @@ async function signIn(p) {
   if (MANUAL_SIGN_IN) {
     await go(p, "/");
     if (new URL(p.url()).pathname.startsWith("/auth")) throw new Error("saved session expired: run again with DOCS_SIGN_IN_AGAIN=1");
-    await selectBranch(p, process.env.DOCS_BRANCH || data.workspace.branch);
+    await selectBranch(p, DEV_BRANCH);
     console.log("signed in (saved session)");
     return;
   }
@@ -596,7 +616,7 @@ async function signIn(p) {
     await go(p, "/");
   }
   await p.waitForLoadState("networkidle").catch(() => {});
-  await selectBranch(p, process.env.DOCS_BRANCH || data.workspace.branch);
+  await selectBranch(p, DEV_BRANCH);
   console.log("signed in");
 }
 

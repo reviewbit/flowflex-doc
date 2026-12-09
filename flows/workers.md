@@ -8,7 +8,7 @@ Use a worker to run a published flow for customers, starting it from incoming Wh
 
 A flow defines the steps. A worker connects those steps to your customers: it decides which messages or events start the flow, on which WhatsApp number, and for how long. You find workers under **Workers** in the sidebar. One flow can have several workers, for example one per WhatsApp number.
 
-Rangoli Store has published its order-tracking flow. To put it to work, Alex Lee creates a worker called `Rangoli Store – Order help` for the store's WhatsApp number and activates it. From then on, when Jane Doe messages the store, the flow replies with the **Track order** and **Talk to the team** buttons.
+Bluebell Goods has published its order-tracking flow. To put it to work, Alex Lee creates a worker called `Bluebell Goods – Order help` for the store's WhatsApp number and activates it. From then on, when Jane Doe messages the store, the flow replies with the **Track order** and **Talk to the team** buttons.
 
 ## How a worker works
 
@@ -34,13 +34,13 @@ Click **Create worker** on a published flow's card on the **Flows** page, or cre
 2. Under **What starts this worker?**, choose **WhatsApp message**, **Custom integration** or **Run from chat**.
 3. Choose the **WhatsApp number**: the number whose messages start the flow, or for Run from chat, the number whose chats agents can start it from. The flow's messages are sent from it.
 4. Fill in **Steps in this flow**, if the section appears (see below).
-5. Enter a **Worker name**, such as `Rangoli Store – Order help`.
+5. Enter a **Worker name**, such as `Bluebell Goods – Order help`.
 
 ### Steps in this flow
 
 Some steps leave a choice to each worker, so one flow works for any team or number. Each card is one step of the flow, in the order it runs:
 
-- **Assign agent** (set to **Choose in each worker**): in **Assign the conversation to**, pick one agent or **Round robin (next agent in this branch)**. For a round robin, optionally narrow it with **Only assign to** (leave empty to rotate across everyone in the branch) and **Never assign to**, for example a manager or someone on leave. Rangoli Store's flow has a choice named "Order help team", so Alex Lee picks a round robin that never assigns to the store manager.
+- **Assign agent** (set to **Choose in each worker**): in **Assign the conversation to**, pick one agent or **Round robin (next agent in this branch)**. For a round robin, optionally narrow it with **Only assign to** (leave empty to rotate across everyone in the branch) and **Never assign to**, for example a manager or someone on leave. Bluebell Goods' flow has a choice named "Order help team", so Alex Lee picks a round robin that never assigns to the store manager.
 - **Internal alert:** pick the **Team members** who get the alert, and optionally **Other WhatsApp numbers** or **Other emails**, up to 5 in all. For WhatsApp alerts, only members with a verified WhatsApp number are listed.
 - **Hand to AI agent:** pick the **AI agent that answers**.
 - **Template message:** nothing to choose. Templates written in the flow are created on this worker's WhatsApp number and sent for approval when you activate it.

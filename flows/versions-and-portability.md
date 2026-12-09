@@ -6,7 +6,7 @@ description: "Save changes as drafts, publish the version customers get, look ba
 
 Each time you save, the flow gets a new version. A draft doesn't change what customers receive until you publish it, so you can edit a live flow safely.
 
-Rangoli Store wants to add a **Return an item** button to its order-tracking flow. Alex Lee adds the button and clicks **Save as draft**. Customers keep getting the published version while Chris Taylor tests the draft. Once it works, Alex Lee publishes it.
+Bluebell Goods wants to add a **Return an item** button to its order-tracking flow. Alex Lee adds the button and clicks **Save as draft**. Customers keep getting the published version while Chris Taylor tests the draft. Once it works, Alex Lee publishes it.
 
 ## Save and publish
 

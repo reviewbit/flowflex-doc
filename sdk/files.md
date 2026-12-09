@@ -6,7 +6,7 @@ description: "Attach files, such as invoices or product photos, to an event by w
 
 Put an `ff.file(...)` anywhere in the payload. When you send the event, the SDK uploads the file to private storage through a presigned URL and replaces it with an opaque `assetId`. The flow's media node then sends the file on WhatsApp.
 
-When Rangoli Store creates John Smith's invoice for order `RS-1042`, the website sends `invoice.created` with `invoice: ff.file("./invoice.pdf")`. The flow's **Media message** node sends the PDF to John.
+When Bluebell Goods creates John Smith's invoice for order `RS-1042`, the website sends `invoice.created` with `invoice: ff.file("./invoice.pdf")`. The flow's **Media message** node sends the PDF to John.
 
 <!-- tabs:start -->
 

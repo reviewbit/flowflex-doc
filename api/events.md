@@ -8,7 +8,7 @@ Send an event to FlowFlex to start the flows that use it as their trigger.
 
 An event has a name and a body. FlowFlex matches the name, sent by default in the `x-event` header, to your integration's events, and the body becomes the flow's `{{trigger.*}}` variables.
 
-When John Smith places order `RS-1042`, Rangoli Store's website sends `order.placed` with John's name, order number and phone number. The confirmation flow reads them as `{{trigger.name}}`, `{{trigger.order_id}}` and `{{trigger.phone}}`.
+When John Smith places order `RS-1042`, Bluebell Goods' website sends `order.placed` with John's name, order number and phone number. The confirmation flow reads them as `{{trigger.name}}`, `{{trigger.order_id}}` and `{{trigger.phone}}`.
 
 ## <span class="badge post">POST</span> `/v1/events/{integrationCode}`
 

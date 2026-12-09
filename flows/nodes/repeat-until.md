@@ -6,7 +6,7 @@ description: "Repeat a set of steps until a condition is met or the attempt limi
 
 ## When to use it
 
-Use Repeat until when you need to try something more than once. Rangoli Store checks whether an order has shipped: the flow asks the order system for the status, waits an hour, and checks again, up to three times. Once the status is `shipped`, it sends the tracking message; if it never ships within the attempts, an agent follows up.
+Use Repeat until when you need to try something more than once. Bluebell Goods checks whether an order has shipped: the flow asks the order system for the status, waits an hour, and checks again, up to three times. Once the status is `shipped`, it sends the tracking message; if it never ships within the attempts, an agent follows up.
 
 ## Set it up
 
@@ -35,7 +35,7 @@ In Insert Variable, the Repeat until result has these fields:
 | `exhausted` | The attempt limit was reached without meeting the condition. |
 | `iterations` | How many passes ran. |
 
-Rangoli Store's condition split checks `conditionMet`: **Yes** sends the tracking message, and **No** goes to **Assign agent**.
+Bluebell Goods' condition split checks `conditionMet`: **Yes** sends the tracking message, and **No** goes to **Assign agent**.
 
 ## See also
 

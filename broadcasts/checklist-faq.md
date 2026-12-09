@@ -6,7 +6,7 @@ description: "Check these items before you publish a broadcast, and find quick a
 
 Most broadcast problems come from a few things: an unhealthy channel, a missing fallback, a broken link, or a wallet that runs short partway through. A few minutes with this list catches them before your customers do.
 
-Before Rangoli Store publishes "Diwali sale – repeat buyers – Oct 2026", Alex Lee runs through the list below and sends a test to Alex's own phone. The test shows a broken **Shop now** link, which Alex fixes before anyone else sees it.
+Before Bluebell Goods publishes "Winter sale – repeat buyers – Oct 2026", Alex Lee runs through the list below and sends a test to Alex's own phone. The test shows a broken **Shop now** link, which Alex fixes before anyone else sees it.
 
 ## Pre-send checklist
 
@@ -29,7 +29,7 @@ It isn't Approved yet, or it belongs to a different channel's WhatsApp Business 
 
 ### Can I edit an approved template?
 
-Create a new version, such as `diwali_sale_2026_en_v2`, and submit it for review. Don't change the wording while a broadcast is running.
+Create a new version, such as `winter_sale_2026_en_v2`, and submit it for review. Don't change the wording while a broadcast is running.
 
 ### Why did fewer people receive it than I selected?
 

@@ -6,7 +6,7 @@ description: "Pick the right message type, send it to the right customer, and de
 
 These settings are shared by the Text message, Template message, Button message, List message, Media message, Send location, Location request and Link button nodes. Each node's own page covers the rest.
 
-In Rangoli Store's order-tracking flow, the first message is a Button message with **Track order** and **Talk to the team**. Its **Destination number** is **Trigger** → **from**, so it goes to whoever messaged the store, such as Olivia Martin. It waits for a tap, and each button leads to its own path.
+In Bluebell Goods' order-tracking flow, the first message is a Button message with **Track order** and **Talk to the team**. Its **Destination number** is **Trigger** → **from**, so it goes to whoever messaged the store, such as Olivia Martin. It waits for a tap, and each button leads to its own path.
 
 ## Before you start
 
