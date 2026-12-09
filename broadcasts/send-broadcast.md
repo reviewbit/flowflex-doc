@@ -10,7 +10,7 @@ Go to **Broadcasts** and click **Create broadcast**. The wizard has three steps:
 
 ## 1. Details & message
 
-<figure><img src="../.gitbook/assets/create-details.png" alt="Create broadcast step 1 with the broadcast name, the Rangoli Store channel and the diwali_sale_2026_en template, beside a live WhatsApp preview"><figcaption><p>Create broadcast, step 1: Details &amp; message</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/create-details.png" alt="Create broadcast step 1 with the broadcast name, the Rangoli Store channel, the diwali_sale_2026_en template and its variable mapped to the contact's Name, beside a live WhatsApp preview"><figcaption><p>Create broadcast, step 1: Details &amp; message</p></figcaption></figure>
 
 1. **Broadcast name**: an internal name, such as `Diwali sale – repeat buyers – Oct 2026`.
 2. **Select channel**: pick the WhatsApp number to send from.
@@ -38,7 +38,7 @@ Rangoli Store maps its body variable `{{2}}` to **Orders** › **Order number**,
 
 ## 2. Audience & schedule
 
-<figure><img src="../.gitbook/assets/create-schedule.png" alt="Create broadcast step 2 with start and end dates, a daily send count of 1,000 and the Repeat buyers – Oct 2026 list as the audience"><figcaption><p>Create broadcast, step 2: Audience &amp; schedule</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/create-schedule.png" alt="Create broadcast step 2 with the Repeat buyers – Oct 2026 group as the audience, Schedule for later on Sun, 1 Nov 2026 at 10:00 AM India time, and 1,000 messages a day"><figcaption><p>Create broadcast, step 2: Audience &amp; schedule</p></figcaption></figure>
 
 Now decide **who** gets it and **when** it goes out. Choose the audience first: the schedule stays locked until you do.
 
@@ -63,7 +63,7 @@ If a segment is still updating, FlowFlex says so under the field. You can keep e
 
 ## 3. Review & publish
 
-<figure><img src="../.gitbook/assets/publish-modal.png" alt="Publish broadcast confirmation dialog with a Send a test message button, over the broadcast summary"><figcaption><p>The Publish broadcast confirmation with a test message</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/publish-modal.png" alt="Publish broadcast? dialog with the start date, daily limit and finish date, and a Send a test message button, over the Review &amp; publish summary"><figcaption><p>The Publish broadcast confirmation with a test message</p></figcaption></figure>
 
 1. Check the **Broadcast summary**: the channel, template, audience, **Retry failed messages**, **Estimated cost**, and **Your schedule**.
 2. Click **Publish broadcast**. The **Publish broadcast?** dialog says how many people it goes to, how many a day, when it starts and about when it finishes.

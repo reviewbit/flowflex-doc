@@ -75,15 +75,15 @@ SHOTS = {  # name: (caption shown under the image, alt text describing the scree
     ),
     "broadcasts/create-details": (
         "Create broadcast, step 1: Details & message",
-        "Create broadcast step 1 with the broadcast name, the Rangoli Store channel and the diwali_sale_2026_en template, beside a live WhatsApp preview",
+        "Create broadcast step 1 with the broadcast name, the Rangoli Store channel, the diwali_sale_2026_en template and its variable mapped to the contact's Name, beside a live WhatsApp preview",
     ),
     "broadcasts/create-schedule": (
         "Create broadcast, step 2: Schedule & audience",
-        "Create broadcast step 2 with start and end dates, a daily send count of 1,000 and the Repeat buyers – Oct 2026 list as the audience",
+        "Create broadcast step 2 with the Repeat buyers – Oct 2026 group as the audience, Schedule for later on Sun, 1 Nov 2026 at 10:00 AM India time, and 1,000 messages a day",
     ),
     "broadcasts/publish-modal": (
         "The Publish broadcast confirmation with a test message",
-        "Publish broadcast confirmation dialog with a Send a test message button, over the broadcast summary",
+        "Publish broadcast? dialog with the start date, daily limit and finish date, and a Send a test message button, over the Review &amp; publish summary",
     ),
     "broadcasts/report-overview": (
         "A broadcast report, Overview tab",
@@ -115,7 +115,7 @@ SHOTS = {  # name: (caption shown under the image, alt text describing the scree
     ),
     "flows/flows-list": (
         "The Flows tab with the demo flows",
-        "Workflows page on the Flows tab with six flow cards: published flows triggered by WhatsApp Incoming Chat, Order shipped and Order placed, and two drafts, each with Create worker and Open buttons",
+        "Flows page with six flow cards: published flows triggered by WhatsApp Incoming Chat, Order shipped and Order placed, and two drafts, each with Create worker and Open buttons",
     ),
     "flows/workers-list": (
         "The Workers tab",
@@ -131,7 +131,7 @@ SHOTS = {  # name: (caption shown under the image, alt text describing the scree
     ),
     "integrations/integrations-page": (
         "The Integrations page",
-        "Integrations page with the Rangoli Order Events custom integration and an App directory with apps such as Google Sheets, NocoDB and Zoho",
+        "Integrations page with the Rangoli Order Events custom integration and an App directory with API connections, NocoDB and Zoho",
     ),
     "integrations/custom-integration-events": (
         "Adding events to a custom integration",
