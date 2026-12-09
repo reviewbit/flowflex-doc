@@ -8,7 +8,7 @@ A group holds exactly the contacts you put in it. Contacts join only when you ad
 
 > \[!NOTE] Groups were called lists until November 2026. Only the name changed: your groups, their members and the broadcasts sent to them are the same. A [list field](fields.md#list-fields) is something else: it keeps many items, such as orders, on one contact.
 
-Before the Diwali sale, Jordan Brown at Rangoli Store creates the group `Repeat buyers – Oct 2026`, selects the customers who bought twice in September, including John Smith and Jane Doe, and adds them in one go. The broadcast `Diwali sale – repeat buyers – Oct 2026` then goes to exactly those customers.
+Before the Winter sale, Jordan Brown at Bluebell Goods creates the group `Repeat buyers – Oct 2026`, selects the customers who bought twice in September, including John Smith and Jane Doe, and adds them in one go. The broadcast `Winter sale – repeat buyers – Oct 2026` then goes to exactly those customers.
 
 Go to **Audience** → **Groups** to create, merge and manage groups. The table shows each group's **Name**, **Audience count**, **Created At** and **Updated date**, with rename (pencil), delete (bin) and ⋯ buttons at the end of the row. Use **Search groups** to find one.
 
@@ -45,9 +45,9 @@ Deleting a group doesn't delete its contacts.
 
 ## Merge groups
 
-Merging copies every contact from one or more source groups into a destination group. Each contact appears only once in the destination. Rangoli Store, for example, could merge `Repeat buyers – Oct 2026` into a year-round loyalty group after the sale.
+Merging copies every contact from one or more source groups into a destination group. Each contact appears only once in the destination. Bluebell Goods, for example, could merge `Repeat buyers – Oct 2026` into a year-round loyalty group after the sale.
 
-<figure><img src="../.gitbook/assets/merge-list.png" alt="Merge group drawer merging Repeat buyers – Oct 2026 into Diwali early access, with Yes, keep source group selected"><figcaption><p>The Merge group drawer</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/merge-list.png" alt="Merge group drawer merging Repeat buyers – Oct 2026 into Winter early access, with Yes, keep source group selected"><figcaption><p>The Merge group drawer</p></figcaption></figure>
 
 1. In the Groups table, click ⋯ → **Merge group** on a source group, or open the group and choose ⋯ → **Merge group**.
 2. **Source groups**: the group you clicked is filled in. Add more if needed, up to 5.

@@ -6,7 +6,7 @@ description: "Route customers by the tags on their contact, inside a Condition s
 
 ## When to use it
 
-Use a contact-tag condition to treat tagged customers differently. Rangoli Store tags customers `interested` when they ask about the Diwali sale. A later step in the flow checks for that tag and sends those customers the sale details, while everyone else gets the regular menu.
+Use a contact-tag condition to treat tagged customers differently. Bluebell Goods tags customers `interested` when they ask about the Winter sale. A later step in the flow checks for that tag and sends those customers the sale details, while everyone else gets the regular menu.
 
 ## Set it up
 

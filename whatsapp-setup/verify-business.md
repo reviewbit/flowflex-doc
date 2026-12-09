@@ -12,7 +12,7 @@ Business verification is Meta's check that your Business portfolio belongs to a 
 
 You can connect a number and start sending before you verify. Until you do, your Business portfolio can message up to 250 unique customers in a rolling 24 hours.
 
-Rangoli Store has connected its Kochi counter number to FlowFlex, but its Diwali sale broadcast stops at 250 customers a day. Alex Lee, the Admin, verifies the business in Meta Business Suite with the store's GST certificate and an electricity bill. A few days later the limit moves to 2,000, and the broadcast reaches the full list.
+Bluebell Goods has connected its London counter number to FlowFlex, but its Winter sale broadcast stops at 250 customers a day. Alex Lee, the Admin, verifies the business in Meta Business Suite with the store's GST certificate and an electricity bill. A few days later the limit moves to 2,000, and the broadcast reaches the full list.
 
 ## Before you start
 

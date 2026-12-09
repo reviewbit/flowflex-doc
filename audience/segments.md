@@ -4,16 +4,16 @@ description: "Group contacts by what they do and who they are, and let FlowFlex 
 
 # Segments
 
-A segment is a set of conditions, such as "tagged repeat-buyer and read the Diwali broadcast". FlowFlex finds every contact who matches, and keeps the membership current as tags, groups, contact details, list items and broadcast results change. To pick contacts by hand instead, use a [group](lists.md).
+A segment is a set of conditions, such as "tagged repeat-buyer and read the Winter broadcast". FlowFlex finds every contact who matches, and keeps the membership current as tags, groups, contact details, list items and broadcast results change. To pick contacts by hand instead, use a [group](lists.md).
 
-The day after its Diwali broadcast, Rangoli Store creates a segment of repeat buyers who clicked **Shop now**. It sends them a "last day of the sale" reminder, and leaves everyone else alone. More customers click over the next few hours, and the segment picks them up on its own.
+The day after its Winter broadcast, Bluebell Goods creates a segment of repeat buyers who clicked **Shop now**. It sends them a "last day of the sale" reminder, and leaves everyone else alone. More customers click over the next few hours, and the segment picks them up on its own.
 
 Some segments businesses build:
 
 * **Follow up a broadcast:** contacts who **Clicked**, or who **Read** a broadcast but **Not replied**.
 * **Reward loyal customers:** tag is `repeat-buyer` or `vip`.
 * **Welcome newcomers:** contacts created in the last week, or tagged `new`.
-* **Run a local offer:** a city custom field equals `Kochi`.
+* **Run a local offer:** a city custom field equals `London`.
 * **Fix your audience:** contacts whose message **Failed** with **Message undeliverable**.
 * **Reach customers with an unpaid order:** an `Orders` list field with **Any item** where `Payment status` is `Unpaid`. See [Conditions on list fields](segments.md#conditions-on-list-fields).
 
@@ -22,7 +22,7 @@ Go to **Audience** → **Segments** to create and manage segments.
 ## Create a segment
 
 1. Click **Create segment**. The **Create segment** drawer opens.
-2. Enter a **Title**, such as `Kochi repeat buyers who clicked the Diwali sale`. It needs 2 to 100 characters and must be unique in the branch.
+2. Enter a **Title**, such as `London repeat buyers who clicked the Winter sale`. It needs 2 to 100 characters and must be unique in the branch.
 3. Build the conditions. See [Build conditions](segments.md#build-conditions).
 4. Click **Create**.
 
@@ -30,7 +30,7 @@ FlowFlex then works out who matches. See [While a segment computes](segments.md#
 
 ## Build conditions
 
-<figure><img src="../.gitbook/assets/segment-builder.png" alt="Create segment drawer for a segment titled Bengaluru repeat buyers, with an empty condition group set to match all conditions"><figcaption><p>Building a repeat buyers segment</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/segment-builder.png" alt="Create segment drawer for a segment titled Manchester repeat buyers, with an empty condition group set to match all conditions"><figcaption><p>Building a repeat buyers segment</p></figcaption></figure>
 
 Conditions sit inside groups, shown as cards named **Group 1**, **Group 2** and so on. Each condition has three parts: a property, a condition, and a value.
 
@@ -77,7 +77,7 @@ Once you pick a field, the condition list shows only the operators for its type.
 
 ### Operators
 
-**Text** fields (Name, Phone, Email and text custom fields) offer **Equals to**, **Not Equal to**, **Contains**, **Does Not Contain**, **Starts With**, **Does Not Start With**, **Ends With** and **Does Not End With**. Each comes in a **Case Sensitive** and a **Case Insensitive** version. Case Insensitive treats `Kochi`, `kochi` and `KOCHI` as the same, so use it unless capitals matter.
+**Text** fields (Name, Phone, Email and text custom fields) offer **Equals to**, **Not Equal to**, **Contains**, **Does Not Contain**, **Starts With**, **Does Not Start With**, **Ends With** and **Does Not End With**. Each comes in a **Case Sensitive** and a **Case Insensitive** version. Case Insensitive treats `London`, `london` and `LONDON` as the same, so use it unless capitals matter.
 
 **Number** custom fields offer **Less than**, **Less than or Equal**, **Equals**, **Not Equals**, **Greater than** and **Greater than or equal**.
 
@@ -111,21 +111,21 @@ Combine a status with a "not" condition in a group set to **All**. For example, 
 
 ## Example: repeat buyers in two cities who read the sale
 
-Rangoli Store wants to follow up with repeat buyers in Kochi or Kozhikode who read `Diwali sale – repeat buyers – Oct 2026`. The city is stored in a custom field named `city`, which came from an import.
+Bluebell Goods wants to follow up with repeat buyers in London or Leeds who read `Winter sale – repeat buyers – Oct 2026`. The city is stored in a custom field named `city`, which came from an import.
 
-1. Click **Create segment** and enter the title `Kochi and Kozhikode repeat buyers – read Diwali sale`.
+1. Click **Create segment** and enter the title `London and Leeds repeat buyers – read Winter sale`.
 2. Leave the top row on **Match All of these groups**.
 3. In **Group 1**, leave **Match** on **All** and add two conditions:
    * **Tags** → **Contains** → `repeat-buyer`
-   * **Broadcast** → **Read** → `Diwali sale – repeat buyers – Oct 2026`
+   * **Broadcast** → **Read** → `Winter sale – repeat buyers – Oct 2026`
 4. Click **Add condition group**. In **Group 2**, set **Match** to **Any** and add:
-   * **city** → **Equals to Case Insensitive** → `Kochi`
-   * **city** → **Equals to Case Insensitive** → `Kozhikode`
+   * **city** → **Equals to Case Insensitive** → `London`
+   * **city** → **Equals to Case Insensitive** → `Leeds`
 5. Click **Create**.
 
-The segment now reads: (tagged repeat-buyer and read the Diwali broadcast) and (city is Kochi or city is Kozhikode).
+The segment now reads: (tagged repeat-buyer and read the Winter broadcast) and (city is London or city is Leeds).
 
-John Smith, a repeat buyer in Kochi who read the message, joins the segment. Jane Doe read it too but lives in Chennai, so isn't included. Sam Wilson lives in Kozhikode and read it, but is tagged `new` rather than `repeat-buyer`, so Sam isn't in it either.
+John Smith, a repeat buyer in London who read the message, joins the segment. Jane Doe read it too but lives in Singapore, so isn't included. Sam Wilson lives in Leeds and read it, but is tagged `new` rather than `repeat-buyer`, so Sam isn't in it either.
 
 ## Conditions on list fields
 
@@ -137,14 +137,14 @@ A [list field](fields.md#list-fields) keeps many items on a contact, such as a c
 
 Click **Filter** to add filters on the list's item fields, such as `Payment status` **is** `Unpaid`. You can combine up to 10 filters in up to 3 filter groups. See [Choose items from a list](list-items.md) for the sentence, every operator and filter groups.
 
-Rangoli Store keeps an `Orders` list on each customer. To remind customers with a large unpaid order:
+To build a segment from a list:
 
-1. Click **Create segment** and enter the title `Unpaid orders over 2,000`.
-2. In **Group 1**, click **Select property** and pick **Orders** under **Lists**. Leave **Any item** next to it.
-3. Click **Filter** and add `Payment status` **is** `Unpaid`, then **+ Filter** and `Amount` **>=** `2000`. Leave **Match** on **All**, so both must be true of the same order.
+1. Click **Create segment** and enter a title.
+2. In **Group 1**, click **Select property** and pick your list under **Lists**. Choose **Any item**, **No item** or **One item** next to it.
+3. Click **Filter** and add the filters an item must match. With two or more, choose **Match** **All** if they must all be true of the same item.
 4. Click **Create**.
 
-A customer with two such orders is in the segment once. To find customers with no unpaid order, choose **No item** and keep only the `Payment status` filter.
+For example, Bluebell Goods keeps an `Orders` list on each customer. To remind customers with a large unpaid order, it picks **Orders**, leaves **Any item**, and adds `Payment status` **is** `Unpaid` and `Amount` **>=** `2000` with **Match** **All**, so both must be true of the same order. A customer with two such orders is in the segment once. To find customers with no unpaid order, it would choose **No item** and keep only the `Payment status` filter.
 
 The segment's **Conditions** tab shows each list condition with its item rule. A list used by a segment can't be deleted, and an item field used by a segment can't be removed. List conditions are only available in segments, not in the **Contacts** filter.
 

@@ -8,7 +8,7 @@ Create a webhook URL and credentials that let your own systems, such as your web
 
 A custom integration is a named set of events with one webhook URL, an API key and a secret. Your system sends an event to the URL, and the flows that use that event start with the event's data. Use it for any system FlowFlex has no ready-made app for. For the code side, see the [Developer quick start](../developers/quick-start.md).
 
-Rangoli Store creates an integration called `Rangoli Order Events` with an `order.placed` event. When John Smith places order `RS-1042` on the website, the website sends `order.placed` with John's name, phone number, order number and total. A flow uses those values to send John a WhatsApp confirmation.
+Bluebell Goods creates an integration called `Bluebell Order Events` with an `order.placed` event. When John Smith places order `RS-1042` on the website, the website sends `order.placed` with John's name, phone number, order number and total. A flow uses those values to send John a WhatsApp confirmation.
 
 ## Create a custom integration
 
@@ -18,14 +18,14 @@ Rangoli Store creates an integration called `Rangoli Order Events` with an `orde
 4. Optional: on the **Options** tab, choose where FlowFlex reads the secret, the event name and the idempotency key. Keep the defaults if the sending system can set custom headers. See [Inbound request](custom-integration.md#inbound-request).
 5. Click **Create integration**. FlowFlex shows your webhook URL and credentials. See [Your integration is live](custom-integration.md#your-integration-is-live).
 
-<figure><img src="../.gitbook/assets/custom-integration-events.png" alt="Create custom integration form for Rangoli Order Events with an order.placed event, beside the webhook URL, headers and a sample curl request"><figcaption><p>Adding events to a custom integration</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/custom-integration-events.png" alt="Create custom integration form for Bluebell Order Events with an order.placed event, beside the webhook URL, headers and a sample curl request"><figcaption><p>Adding events to a custom integration</p></figcaption></figure>
 
 Click **Cancel** or **Back to integrations** to leave without creating anything. If you've filled anything in, FlowFlex asks you to confirm first, because what you entered will be lost.
 
 ### Details
 
-* **Logo:** a PNG or JPG up to 5 MB. Without one, FlowFlex shows the integration's initials: "Rangoli Order Events" shows **RO**.
-* **Integration name:** required, up to 80 characters, such as `Rangoli Order Events`. If you leave it empty, you see **Give the integration a name**.
+* **Logo:** a PNG or JPG up to 5 MB. Without one, FlowFlex shows the integration's initials: "Bluebell Order Events" shows **RO**.
+* **Integration name:** required, up to 80 characters, such as `Bluebell Order Events`. If you leave it empty, you see **Give the integration a name**.
 * **Description:** optional, up to 300 characters. A short note on what these events represent. It shows on the integration's card.
 
 ### Events
@@ -60,7 +60,7 @@ These messages tell you what to fix:
 * **Expected payload must be a JSON object, e.g. { "userId": "usr_123" }:** the payload is a list, text or a number.
 * **Invalid JSON:** a comma, quote or bracket is missing. The message says where.
 
-The sample gives the flow builder its `{{trigger.*}}` fields. Rangoli Store uses this sample for `order.placed`:
+The sample gives the flow builder its `{{trigger.*}}` fields. Bluebell Goods uses this sample for `order.placed`:
 
 ```json
 {
@@ -166,7 +166,7 @@ From then on, each matching event starts the flow with the event's data.
 
 On the **Integrations** page, click **Manage connection** on the integration's card. The page shows:
 
-<figure><img src="../.gitbook/assets/custom-integration-live.png" alt="Rangoli Order Events integration with its order.placed and order.shipped events and sample payloads, and the API key in the credentials panel"><figcaption><p>A live custom integration with its webhook details</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/custom-integration-live.png" alt="Bluebell Order Events integration with its order.placed and order.shipped events and sample payloads, and the API key in the credentials panel"><figcaption><p>A live custom integration with its webhook details</p></figcaption></figure>
 
 * The name, description and logo.
 * An **Events** tab and an **Options** tab, with a summary of the settings.

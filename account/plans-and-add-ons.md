@@ -10,7 +10,7 @@ The **Plans** page in the app always shows what each plan includes, and **Compar
 
 ## Subscribe, upgrade or add more
 
-When Rangoli Store opened a second branch in Kochi, the team didn't need a bigger plan, just one more branch. They clicked **Update Addons** on the current plan, added one branch under **Add more to your plan**, and confirmed.
+When Bluebell Goods opened a second branch in London, the team didn't need a bigger plan, just one more branch. They clicked **Update Addons** on the current plan, added one branch under **Add more to your plan**, and confirmed.
 
 1. Choose a billing cycle at the top of the page: **Monthly**, **Quarterly** or **Yearly**. The page opens on **Yearly**, and each cycle shows how much you can save, such as **Save up to 20%**.
 2. Click the button on a plan card: **Subscribe**, **Upgrade**, **Switch plan** (to a smaller plan), or **Update Addons** on your current plan. A **Recommended** tag marks the plan FlowFlex suggests.

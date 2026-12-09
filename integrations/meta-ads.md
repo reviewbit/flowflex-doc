@@ -9,7 +9,7 @@ Connect the Meta business that runs your ads, so flows can read ad, ad set and c
 > [!NOTE]
 > Meta Ads is switched on for each organisation by FlowFlex. If you don't see **Meta Ads** on the **Integrations** page, or the page says **Meta Ads is not enabled for this organization.**, contact FlowFlex support.
 
-Rangoli Store runs click-to-WhatsApp ads for the Diwali sale. Alex Lee, the Admin, connects the store's Meta business in the Kochi branch. The team's flows can now see which ad a customer came from, and report a purchase to Meta when a customer orders, so Meta can show the ads to more people like them.
+Bluebell Goods runs click-to-WhatsApp ads for the Winter sale. Alex Lee, the Admin, connects the store's Meta business in the London branch. The team's flows can now see which ad a customer came from, and report a purchase to Meta when a customer orders, so Meta can show the ads to more people like them.
 
 ## Connect Meta Ads
 
@@ -40,7 +40,7 @@ To stop using a business, click the bin icon on its card and confirm **Disconnec
 
 ## Connections belong to a branch
 
-Meta Ads connections are saved per branch. A business connected in the Kochi branch isn't available in the Bengaluru branch, so connect it again there if that branch's flows need it. See [Branches](../account/branches.md).
+Meta Ads connections are saved per branch. A business connected in the London branch isn't available in the Manchester branch, so connect it again there if that branch's flows need it. See [Branches](../account/branches.md).
 
 ## Permissions
 

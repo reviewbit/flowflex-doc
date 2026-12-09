@@ -6,7 +6,7 @@ description: "Get FlowFlex ready to send WhatsApp messages by connecting your nu
 
 You do these steps once, in this order. New to FlowFlex? Sign up at **app.flowflex.ai**; see [Sign up and sign in](get-started/sign-up-and-sign-in.md). When you finish, you can send broadcasts and run flows. If you get stuck on a step, ask the [AI Assistant](help/ai-assistant.md).
 
-Alex Lee, the admin at Rangoli Store, works through this list on day one. By the evening the store's WhatsApp number is connected, its repeat buyers are imported, a Diwali sale template is waiting for Meta's approval, and Chris Taylor and Jordan Brown have their invites.
+Alex Lee, the admin at Bluebell Goods, works through this list on day one. By the evening the store's WhatsApp number is connected, its repeat buyers are imported, a Winter sale template is waiting for Meta's approval, and Chris Taylor and Jordan Brown have their invites.
 
 ## Set up FlowFlex
 

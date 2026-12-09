@@ -9,9 +9,8 @@ description: "Collect answers from your flows in tables, such as survey replies,
 
 The **Saved data** tab under **Workflows** holds the data tables your flows fill in. A flow adds a row each time it reaches a [Save data](nodes/save-data.md) node. Tables belong to the current branch.
 
-At the end of its order-tracking flow, Rangoli Store asks customers to rate their order. The team creates a table called `diwali_reviews` with the columns `customer_number`, `rating` and `comment`. When Maria Garcia replies with a rating, the flow saves a row, and the team reads all the ratings in one place.
+At the end of its order-tracking flow, Bluebell Goods asks customers to rate their order. The team creates a table called `winter_reviews` with the columns `customer_number`, `rating` and `comment`. When Maria Garcia replies with a rating, the flow saves a row, and the team reads all the ratings in one place.
 
-<figure><img src="../.gitbook/assets/saved-data-tables.png" alt="Saved data with two tables, Store visit requests and Feedback after delivery, and the columns each one collects"><figcaption><p>Saved data tables</p></figcaption></figure>
 
 ## The table list
 
@@ -24,7 +23,7 @@ If you have no tables, you see **No tables yet** with 'Click "New table" to crea
 Create the table before you set up the Save data node.
 
 1. Click **New table**.
-2. In **Create flow-data table**, enter a **Title**, such as `diwali_reviews`. It's required, up to 80 characters.
+2. In **Create flow-data table**, enter a **Title**, such as `winter_reviews`. It's required, up to 80 characters.
 3. Under **Columns**, type a column name, such as `customer_number`, and click **Add** (or press **Enter**).
 4. Add the other columns, such as `rating` and `comment`. Click **×** on a tag to remove a column.
 5. Click **Create**.

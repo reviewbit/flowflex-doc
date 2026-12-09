@@ -8,7 +8,7 @@ Write WhatsApp templates that Meta approves the first time and customers are gla
 
 Most rejections come from five mistakes: the wrong category, badly placed variables, vague samples, a missing brand name, or prohibited content. Rules marked **Meta rule** come from Meta and link to the source. Everything else is FlowFlex's advice. Rules marked **Checked** are ones FlowFlex checks while you write, in the panel beside the preview. See [Check the template before you submit](create-template.md#check-the-template-before-you-submit).
 
-Rangoli Store's first shipping update, `Your order is ready {{1}}`, was rejected within minutes: it ended with a variable and never said who was writing. The team rewrote it as `order_shipped_v1`, with the shop's name, fixed text around each variable and a realistic order number as the sample. Meta approved it the same day.
+Bluebell Goods' first shipping update, `Your order is ready {{1}}`, was rejected within minutes: it ended with a variable and never said who was writing. The team rewrote it as `order_shipped_v1`, with the shop's name, fixed text around each variable and a realistic order number as the sample. Meta approved it the same day.
 
 How a template's quality is rated after approval, and when Meta pauses it, is covered in [Template quality](../broadcasts/broadcast-guidelines.md#template-quality).
 
@@ -38,7 +38,7 @@ How a template's quality is rated after approval, and when Meta pauses it, is co
 - **Body:** required, up to 1,024 characters ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components)). **Checked.**
 - **Buttons:** up to 10 buttons in total, including up to 10 quick replies, 2 link buttons, 1 call button and 1 copy-code button. **Visit website**, **Send WhatsApp message** and **Call a number (per send)** all count as link buttons. Each button needs a label of up to 25 characters, and labels must be different. Quick replies sit together; FlowFlex groups them automatically ([Meta rule](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components)). **Checked.**
 - **Links** start with `https://` or `http://`, are up to 2,000 characters, and have at most one variable, at the end. **Checked.**
-- **Call numbers** include the country code, such as `+919000000001`. Pick the country in the phone field, then type the number. **Checked.**
+- **Call numbers** include the country code, such as `+442079460101`. Pick the country in the phone field, then type the number. **Checked.**
 - **WhatsApp and call numbers set per send** (on **Send WhatsApp message** and **Call a number (per send)**) need 6 to 20 digits with the country code, and the opening message up to 500 characters. FlowFlex checks the sample in the template and the value on every send.
 - **Carousel card bodies:** up to 160 characters and at most 2 line breaks per card. WhatsApp rejects a card over either limit. FlowFlex marks the card in red while you write and won't submit it until you fix it.
 
@@ -47,24 +47,24 @@ How a template's quality is rated after approval, and when Meta pauses it, is co
 **Utility: shipping update**
 
 ```text
-Hi {{1}}, your order {{2}} from Rangoli Store has been shipped.
+Hi {{1}}, your order {{2}} from Bluebell Goods has been shipped.
 It should reach you by {{3}}. Track it using the button below.
 
 Footer: Reply HELP for support
-Button (Visit Website, Dynamic): Track order -> https://rangoli.example/track/{{1}}
+Button (Visit Website, Dynamic): Track order -> https://bluebell.example/track/{{1}}
 Body samples: {{1}} = John, {{2}} = ORD-48213, {{3}} = 18 Oct
 Button URL sample: {{1}} = ORD-48213
 ```
 
-**Marketing: Diwali sale**
+**Marketing: Winter sale**
 
 ```text
 Header (image): festive collection banner
-Hi {{1}}, the Rangoli Store Diwali Sale is live.
-Get up to 40% off sarees and kurtas until 25 October.
+Hi {{1}}, the Bluebell Goods Winter Sale is live.
+Get up to 40% off coats and knitwear until 25 October.
 
 Footer: Tap STOP to unsubscribe
-Buttons: Visit Website -> Shop now | Copy offer Code -> DIWALI40 | Quick reply (Marketing opt-out) -> STOP
+Buttons: Visit Website -> Shop now | Copy offer Code -> WINTER40 | Quick reply (Marketing opt-out) -> STOP
 Samples: {{1}} = John
 ```
 
@@ -87,7 +87,7 @@ Hi {{1}}, your appointment at {{2}} is on {{3}}.
 **No brand, and a variable at the end.** `Your order is ready {{1}}` breaks two rules at once. Put the name first and the variable inside the sentence:
 
 ```text
-Rangoli Store: your order {{1}} is ready for pickup.
+Bluebell Goods: your order {{1}} is ready for pickup.
 ```
 
 **Shouting and shortened links.** `CLICK NOW!!! FREE GIFT 🎁🎁🎁 bit.ly/xyz` looks like spam. Write a clear offer with the brand name, and put your own link in a **Visit Website** button.

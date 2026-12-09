@@ -6,7 +6,7 @@ description: "Practise building a flow on a sample customer, without sending any
 
 **Learn flow builder** has two parts: a guided demo you can watch, and a six-step lesson where you build a small flow yourself. Open it from the **Learn flow builder** link on the **Flows** page, or from **More actions** → **Learn flow builder ↗** in the builder header. From the header it opens in a new tab, so the flow you're editing stays open.
 
-Before building Rangoli Store's order-tracking flow, Jordan Brown works through the lesson in a spare ten minutes. Jordan picks the sample trigger, writes a greeting, connects the steps and tries the conversation, all on sample data.
+Before building Bluebell Goods' order-tracking flow, Jordan Brown works through the lesson in a spare ten minutes. Jordan picks the sample trigger, writes a greeting, connects the steps and tries the conversation, all on sample data.
 
 ## Watch the demo
 

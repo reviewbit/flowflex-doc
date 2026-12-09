@@ -10,7 +10,7 @@ Branch your flow on whether a team member replies to the customer in time.
 
 ## When to use it
 
-Use it after you hand a chat to your team, so a customer is never left waiting without an answer. When Emma Brown taps **Talk to the team**, Rangoli Store's flow assigns the chat to an agent, then waits 15 minutes. If Chris Taylor replies within that time, the flow ends there. If nobody replies, the flow sends "Sorry for the wait, we'll get back to you within the hour", or assigns the chat to someone else.
+Use it after you hand a chat to your team, so a customer is never left waiting without an answer. When Emma Brown taps **Talk to the team**, Bluebell Goods' flow assigns the chat to an agent, then waits 15 minutes. If Chris Taylor replies within that time, the flow ends there. If nobody replies, the flow sends "Sorry for the wait, we'll get back to you within the hour", or assigns the chat to someone else.
 
 Messages the flow sends itself don't count as a reply. Only replies from your team in **Conversations** count, plus replies from the WhatsApp Business app if you allow them.
 
@@ -22,7 +22,7 @@ The node watches the contact who started the flow, so use it in flows started by
 2. In **Wait for**, enter a whole number, such as `15`, and choose the **Unit**: **Minutes**, **Hours** or **Days**. The wait must be between 1 minute and 7 days.
 3. Under **Who counts as a reply**, choose **Any agent** or **Only the assigned agent**.
 4. Leave **Count replies from the WhatsApp Business app** ticked if your team also replies from the phone. Replies sent from the phone can't be traced to one agent, so they count for both options above. Untick it to ignore them.
-5. Check the summary at the bottom of the drawer. For Rangoli Store it reads that **Agent replied** runs right away when any agent messages the contact within 15 minutes, and **No agent reply** runs after 15 minutes if nobody replied.
+5. Check the summary at the bottom of the drawer. For Bluebell Goods it reads that **Agent replied** runs right away when any agent messages the contact within 15 minutes, and **No agent reply** runs after 15 minutes if nobody replied.
 6. Click **Save**.
 
 On the canvas, the node shows a summary such as "Waits 15 minutes for any agent".

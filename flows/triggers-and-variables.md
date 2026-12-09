@@ -6,7 +6,7 @@ description: "Decide what starts your flow, such as a customer's WhatsApp messag
 
 The **Trigger** is the first node in every flow, and each flow has exactly one. Besides starting the flow, it supplies the event's information, such as the sender's number or the order details, for later steps to use.
 
-Rangoli Store's order-tracking flow uses **WhatsApp Incoming Chat**, so it starts when a customer messages the store. The store's order confirmation flow starts from a different event: a new order in its connected shop. That event brings the customer's phone number and the order items with it.
+Bluebell Goods' order-tracking flow uses **WhatsApp Incoming Chat**, so it starts when a customer messages the store. The store's order confirmation flow starts from a different event: a new order in its connected shop. That event brings the customer's phone number and the order items with it.
 
 ## Choose an event
 
@@ -39,7 +39,7 @@ Under **Fields agents fill**, add anything the agent should type before the flow
 
 Changing a label after publishing changes its variable, so update any step that uses it.
 
-Rangoli Store's `Send return label` flow asks the agent for **Order number**, then sends the customer a return link for that order. To make it available in the inbox, publish the flow and activate a worker with **Run from chat** on the store's number. See [Workers](workers.md).
+Bluebell Goods' `Send return label` flow asks the agent for **Order number**, then sends the customer a return link for that order. To make it available in the inbox, publish the flow and activate a worker with **Run from chat** on the store's number. See [Workers](workers.md).
 
 ## Connected app events
 
@@ -57,7 +57,7 @@ For a custom event, give a sample of the data your system sends. Include every f
 {
   "customer": { "name": "John Smith", "phone": "919000000001" },
   "order": { "number": "ORD-1042", "total": 1250 },
-  "items": [{ "name": "Silk saree", "quantity": 2 }]
+  "items": [{ "name": "Silk coat", "quantity": 2 }]
 }
 ```
 

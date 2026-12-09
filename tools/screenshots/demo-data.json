@@ -1,24 +1,24 @@
 {
   "_comment": "Standard demo content for every docs screenshot. Fictional brand, people and numbers; never use real customer data.",
   "workspace": {
-    "branch": "Kochi"
+    "branch": "London"
   },
   "brand": {
-    "name": "Rangoli Store",
-    "website": "https://rangoli.example",
-    "email": "hello@rangoli.example",
-    "description": "Handwoven sarees and kurtas, delivered across India.",
-    "address": "12 MG Road, Bengaluru 560001"
+    "name": "Bluebell Goods",
+    "website": "https://bluebell.example",
+    "email": "hello@bluebell.example",
+    "description": "Clothing and homeware, delivered worldwide.",
+    "address": "12 High Street, London EC1A 1BB"
   },
   "channel": {
-    "displayName": "Rangoli Store"
+    "displayName": "Bluebell Goods"
   },
   "contacts": [
     {
       "name": "John Smith",
-      "phone": "+919000000001",
-      "email": "john.smith@rangoli.example",
-      "city": "Bengaluru",
+      "phone": "+442079460101",
+      "email": "john.smith@bluebell.example",
+      "city": "Manchester",
       "tags": [
         "repeat-buyer",
         "vip"
@@ -27,9 +27,9 @@
     },
     {
       "name": "Jane Doe",
-      "phone": "+919000000002",
-      "email": "jane.doe@rangoli.example",
-      "city": "Mumbai",
+      "phone": "+442079460102",
+      "email": "jane.doe@bluebell.example",
+      "city": "New York",
       "tags": [
         "repeat-buyer"
       ],
@@ -37,9 +37,9 @@
     },
     {
       "name": "Sam Wilson",
-      "phone": "+919000000003",
-      "email": "sam.wilson@rangoli.example",
-      "city": "Hyderabad",
+      "phone": "+442079460103",
+      "email": "sam.wilson@bluebell.example",
+      "city": "Dubai",
       "tags": [
         "new"
       ],
@@ -47,9 +47,9 @@
     },
     {
       "name": "Maria Garcia",
-      "phone": "+919000000004",
-      "email": "maria.garcia@rangoli.example",
-      "city": "Chennai",
+      "phone": "+442079460104",
+      "email": "maria.garcia@bluebell.example",
+      "city": "Singapore",
       "tags": [
         "repeat-buyer"
       ],
@@ -57,9 +57,9 @@
     },
     {
       "name": "David Chen",
-      "phone": "+919000000005",
-      "email": "david.chen@rangoli.example",
-      "city": "Kochi",
+      "phone": "+442079460105",
+      "email": "david.chen@bluebell.example",
+      "city": "London",
       "tags": [
         "whatsapp-chat"
       ],
@@ -67,9 +67,9 @@
     },
     {
       "name": "Emma Brown",
-      "phone": "+919000000006",
+      "phone": "+442079460106",
       "email": "",
-      "city": "Delhi",
+      "city": "Toronto",
       "tags": [
         "new"
       ],
@@ -77,9 +77,9 @@
     },
     {
       "name": "Olivia Martin",
-      "phone": "+919000000007",
-      "email": "olivia.martin@rangoli.example",
-      "city": "Lucknow",
+      "phone": "+442079460107",
+      "email": "olivia.martin@bluebell.example",
+      "city": "Berlin",
       "tags": [
         "repeat-buyer",
         "vip"
@@ -88,9 +88,9 @@
     },
     {
       "name": "Daniel Kim",
-      "phone": "+919000000008",
-      "email": "daniel.kim@rangoli.example",
-      "city": "Bengaluru",
+      "phone": "+442079460108",
+      "email": "daniel.kim@bluebell.example",
+      "city": "Manchester",
       "tags": [
         "whatsapp-chat"
       ],
@@ -102,10 +102,10 @@
   },
   "templates": {
     "marketing": {
-      "name": "diwali_sale_2026_en",
+      "name": "winter_sale_2026_en",
       "category": "Marketing",
       "language": "English",
-      "body": "Hi {{1}}, the Rangoli Store Diwali Sale is live. Get up to 40% off sarees and kurtas until 25 October.",
+      "body": "Hi {{1}}, the Bluebell Goods Winter Sale is live. Get up to 40% off coats and knitwear until 25 October.",
       "samples": {
         "1": "John"
       },
@@ -114,11 +114,11 @@
         {
           "type": "Visit website",
           "text": "Shop now",
-          "url": "https://rangoli.example/diwali"
+          "url": "https://bluebell.example/winter"
         },
         {
           "type": "Copy offer code",
-          "code": "DIWALI40"
+          "code": "WINTER40"
         },
         {
           "type": "Marketing opt-out",
@@ -130,7 +130,7 @@
       "name": "order_shipped_v1",
       "category": "Utility",
       "language": "English",
-      "body": "Hi {{1}}, your order {{2}} from Rangoli Store has been shipped. It should reach you by {{3}}.",
+      "body": "Hi {{1}}, your order {{2}} from Bluebell Goods has been shipped. It should reach you by {{3}}.",
       "samples": {
         "1": "John",
         "2": "ORD-48213",
@@ -141,15 +141,15 @@
         {
           "type": "Visit website",
           "text": "Track order",
-          "url": "https://rangoli.example/track/{{1}}",
+          "url": "https://bluebell.example/track/{{1}}",
           "sample": "ORD-48213"
         }
       ]
     }
   },
   "broadcast": {
-    "name": "Diwali Sale – Repeat buyers – Oct 2026",
-    "timeZone": "Asia/Kolkata",
+    "name": "Winter Sale – Repeat buyers – Oct 2026",
+    "timeZone": "Europe/London",
     "startDate": "2026-10-20 10:00",
     "endDate": "2026-10-27 20:00",
     "dailySendCount": "1000",
@@ -159,7 +159,7 @@
         "fallback": "there"
       }
     },
-    "testNumber": "+919000000001"
+    "testNumber": "+442079460101"
   },
   "viewport": {
     "width": 1440,
@@ -167,8 +167,8 @@
   },
   "user": {
     "name": "Alex Lee",
-    "email": "alex@rangoli.example",
-    "phone": "+919000000010"
+    "email": "alex@bluebell.example",
+    "phone": "+442079460110"
   },
   "lists_and_more": {
     "lists": [
@@ -178,24 +178,24 @@
         "created": "2026-10-02T09:00:00.000Z"
       },
       {
-        "title": "Diwali early access",
+        "title": "Winter early access",
         "count": 642,
         "created": "2026-09-28T09:00:00.000Z"
       },
       {
-        "title": "Wedding season enquiries",
+        "title": "Bulk order enquiries",
         "count": 215,
         "created": "2026-09-12T09:00:00.000Z"
       }
     ],
     "segments": [
       {
-        "title": "Bengaluru repeat buyers",
+        "title": "Manchester repeat buyers",
         "count": 734,
         "created": "2026-10-05T09:00:00.000Z"
       },
       {
-        "title": "Clicked the Diwali sale",
+        "title": "Clicked the Winter sale",
         "count": 909,
         "created": "2026-10-12T09:00:00.000Z"
       },
@@ -225,18 +225,18 @@
         "name": "whatsapp-chat",
         "count": 1520,
         "auto": true,
-        "description": "Added automatically from the Rangoli Store channel"
+        "description": "Added automatically from the Bluebell Goods channel"
       }
     ],
     "imports": [
       {
-        "title": "rangoli-customers-oct.csv",
+        "title": "bluebell-customers-oct.csv",
         "status": "completed",
         "count": 1878,
         "created": "2026-10-02T09:00:00.000Z"
       },
       {
-        "title": "diwali-early-access.xlsx",
+        "title": "winter-early-access.xlsx",
         "status": "completed",
         "count": 642,
         "created": "2026-09-28T09:00:00.000Z"
@@ -261,7 +261,7 @@
       },
       {
         "shortcut": "track",
-        "message": "You can track your order here: https://rangoli.example/track"
+        "message": "You can track your order here: https://bluebell.example/track"
       },
       {
         "shortcut": "returns",
@@ -291,22 +291,22 @@
     "team": [
       {
         "name": "Alex Lee",
-        "email": "alex@rangoli.example",
-        "phone": "+919000000010",
+        "email": "alex@bluebell.example",
+        "phone": "+442079460110",
         "role": "Admin",
         "lastActive": "2026-10-16T09:40:00.000Z"
       },
       {
         "name": "Chris Taylor",
-        "email": "chris@rangoli.example",
-        "phone": "+919000000011",
+        "email": "chris@bluebell.example",
+        "phone": "+442079460111",
         "role": "Support agent",
         "lastActive": "2026-10-16T08:15:00.000Z"
       },
       {
         "name": "Jordan Brown",
-        "email": "jordan@rangoli.example",
-        "phone": "+919000000012",
+        "email": "jordan@bluebell.example",
+        "phone": "+442079460112",
         "role": "Marketing manager",
         "lastActive": "2026-10-15T17:05:00.000Z"
       }
@@ -406,27 +406,27 @@
     "chats": [
       {
         "name": "John Smith",
-        "phone": "+919000000001",
-        "last": "Is the Diwali offer valid on silk sarees too?",
+        "phone": "+442079460101",
+        "last": "Is the Winter offer valid on wool coats too?",
         "unread": 2,
         "agent": "Alex Lee"
       },
       {
         "name": "Jane Doe",
-        "phone": "+919000000002",
+        "phone": "+442079460102",
         "last": "Thanks! When will my order ORD-48213 arrive?",
         "unread": 1,
         "agent": "Chris Taylor"
       },
       {
         "name": "Sam Wilson",
-        "phone": "+919000000003",
-        "last": "Do you have this kurta in size M?",
+        "phone": "+442079460103",
+        "last": "Do you have this jacket in size M?",
         "agent": null
       },
       {
         "name": "Maria Garcia",
-        "phone": "+919000000004",
+        "phone": "+442079460104",
         "last": "Your order has been shipped 🎉",
         "fromUs": true,
         "agent": "Chris Taylor",
@@ -434,14 +434,14 @@
       },
       {
         "name": "David Chen",
-        "phone": "+919000000005",
-        "last": "Can I visit the Kochi store this weekend?",
+        "phone": "+442079460105",
+        "last": "Can I visit the London store this weekend?",
         "agent": null
       },
       {
         "name": "Daniel Kim",
-        "phone": "+919000000008",
-        "last": "Thank you for shopping with Rangoli Store!",
+        "phone": "+442079460108",
+        "last": "Thank you for shopping with Bluebell Goods!",
         "fromUs": true,
         "agent": "Alex Lee",
         "status": "resolved",
@@ -452,23 +452,23 @@
       {
         "out": true,
         "broadcast": true,
-        "text": "Hi John, the Rangoli Store Diwali Sale is live. Get up to 40% off sarees and kurtas until 25 October.",
+        "text": "Hi John, the Bluebell Goods Winter Sale is live. Get up to 40% off coats and knitwear until 25 October.",
         "at": "2026-10-16T05:00:00.000Z"
       },
       {
         "out": false,
-        "text": "Wow, lovely! Is the offer valid on silk sarees too?",
+        "text": "Wow, lovely! Is the offer valid on wool coats too?",
         "at": "2026-10-16T09:41:00.000Z"
       },
       {
         "out": true,
         "agent": true,
-        "text": "Yes, John! All silk sarees are included. Use code DIWALI40 at checkout.",
+        "text": "Yes, John! All wool coats are included. Use code WINTER40 at checkout.",
         "at": "2026-10-16T09:44:00.000Z"
       },
       {
         "out": false,
-        "text": "Is the Diwali offer valid on silk sarees too? Can I also exchange if the colour doesn't suit?",
+        "text": "Is the Winter offer valid on wool coats too? Can I also exchange if the colour doesn't suit?",
         "at": "2026-10-16T09:58:00.000Z"
       }
     ]

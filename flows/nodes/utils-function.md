@@ -10,12 +10,12 @@ Add **Utils function** from **Other Blocks**, open it, and pick a helper in **Ch
 
 Work out how far a customer's shared location is from one of your branches.
 
-**When to use it:** Rangoli Store asks the customer to share their location, then checks the distance to the Kochi branch. If the customer is nearby, the flow offers store pickup; otherwise it offers home delivery.
+**When to use it:** Bluebell Goods asks the customer to share their location, then checks the distance to the London branch. If the customer is nearby, the flow offers store pickup; otherwise it offers home delivery.
 
 1. Add a [Location request](location-request.md) before this step.
 2. Add **Utils function** on the location request's **Next step**, open it, and choose **Calculate distance**.
 3. In **Source latitude** and **Source longitude**, insert the latitude and longitude from the location request.
-4. In **Choose a target location**, select the branch, such as **Kochi**.
+4. In **Choose a target location**, select the branch, such as **London**.
 5. Click **Save**.
 
 Use the result in a [Condition split](condition-split.md) or a message. The branch's stored location is used as the target, so check it's correct.
@@ -24,7 +24,7 @@ Use the result in a [Condition split](condition-split.md) or a message. The bran
 
 Find a country, state or city in text the customer typed.
 
-**When to use it:** Rangoli Store asks "Which city should we deliver to?". When Daniel Kim replies "bangalore please", the helper recognises Bengaluru, and the next message confirms the city.
+**When to use it:** Bluebell Goods asks "Which city should we deliver to?". When Daniel Kim replies "manchester pls", the helper recognises Manchester, and the next message confirms the city.
 
 1. Add **Utils function** after the step that collects the text, open it, and choose **Identify Places**.
 2. In **Text**, insert the customer's reply or another text field. It can be up to 2,000 characters.

@@ -8,7 +8,7 @@ Ask the AI Assistant how to do something in FlowFlex, or let it check why a broa
 
 The AI Assistant is a help chat inside FlowFlex, available to everyone who is signed in. It answers questions about using FlowFlex, walks you through common tasks step by step, and can look at a record you have open to find what went wrong. If it can't solve the problem, it hands you over to the FlowFlex support team.
 
-The morning after Rangoli Store's Diwali sale, Jordan Brown, the marketing manager, sees that `Diwali sale – repeat buyers – Oct 2026` had failures. Jordan opens the broadcast and asks the AI Assistant to check it. The check finds a problem under **Delivery**, and Jordan clicks **Open failure reasons** to see which contacts didn't get the message and why.
+The morning after Bluebell Goods' Winter sale, Jordan Brown, the marketing manager, sees that `Winter sale – repeat buyers – Oct 2026` had failures. Jordan opens the broadcast and asks the AI Assistant to check it. The check finds a problem under **Delivery**, and Jordan clicks **Open failure reasons** to see which contacts didn't get the message and why.
 
 ## Open the AI Assistant
 
@@ -46,7 +46,7 @@ When you open a broadcast, flow, channel or worker and then open the AI Assistan
 * **Check this channel:** its connection, quality and messaging limit.
 * **Check this Worker:** its trigger, number, rules and recent runs.
 
-1. Open the record, such as the broadcast `Diwali sale – repeat buyers – Oct 2026`.
+1. Open the record, such as the broadcast `Winter sale – repeat buyers – Oct 2026`.
 2. Open the AI Assistant and click the check it offers, such as **Check this broadcast**.
 3. Wait a few seconds while it checks. The result shows how many things it looked at, such as **Checked 9 things**.
 4. Read the results. They're grouped by area; for a broadcast, under **Setup**, **Sending** and **Delivery**. Each group says **No problems found** or how many problems it found, such as **1 problem found**.

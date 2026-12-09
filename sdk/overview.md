@@ -6,7 +6,7 @@ description: "Send custom-integration events, with files attached, from JavaScri
 
 `flowflex` is the official SDK for the custom-integration API. It builds the Basic Auth header, uploads any files in your payload through presigned URLs, and sends the event, so you make one call instead of several. It's available for JavaScript/TypeScript and Python.
 
-Rangoli Store's website uses the SDK to send `order.placed` when John Smith places order `RS-1042`. The confirmation flow reads the values as `{{trigger.name}}` and `{{trigger.order_id}}`.
+Bluebell Goods' website uses the SDK to send `order.placed` when John Smith places order `RS-1042`. The confirmation flow reads the values as `{{trigger.name}}` and `{{trigger.order_id}}`.
 
 ## Install
 

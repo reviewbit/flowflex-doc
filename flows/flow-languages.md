@@ -6,7 +6,7 @@ description: "Write one flow in several languages, translate each message, and c
 
 One flow can speak several languages. You write every message in the flow's default language, add translations for the others, and use a **Set language** step to choose which language a customer gets. A message without a translation is sent in the default language.
 
-Rangoli Store's customers in Kochi often prefer Malayalam. Alex Lee adds Malayalam to the order-tracking flow, translates the messages, and starts the flow with a Button message: **English** or **മലയാളം**. Each button leads to a **Set language** step, so every message after it goes out in the language the customer picked.
+Bluebell Goods' customers in London often prefer Malayalam. Alex Lee adds Malayalam to the order-tracking flow, translates the messages, and starts the flow with a Button message: **English** or **മലയാളം**. Each button leads to a **Set language** step, so every message after it goes out in the language the customer picked.
 
 ## Add languages to a flow
 

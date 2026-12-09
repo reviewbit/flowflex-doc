@@ -6,7 +6,7 @@ description: "Send each customer down the right path, based on an order's detail
 
 A condition compares a value from the flow with something you choose, such as "order status equals `shipped`". Condition split, Condition branch and Repeat until all use conditions. Each one then takes the path that matches.
 
-In Rangoli Store's order-tracking flow, the API returns the order's status. A Condition branch sends `shipped` orders to a message with the delivery date and `ready` orders to "Your order is packed and ships soon". When Emma Brown's order shows `shipped`, Emma Brown gets the delivery date.
+In Bluebell Goods' order-tracking flow, the API returns the order's status. A Condition branch sends `shipped` orders to a message with the delivery date and `ready` orders to "Your order is packed and ships soon". When Emma Brown's order shows `shipped`, Emma Brown gets the delivery date.
 
 ## Add a rule
 

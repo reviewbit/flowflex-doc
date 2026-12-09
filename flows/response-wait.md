@@ -6,7 +6,7 @@ description: "Pause a flow until the customer answers, check the answer's format
 
 Response waiting is a setting on message nodes. Turn it on when the next step needs something from the customer, such as an email address, a menu choice or a location. The node then gets a reply output and a **No response** output for when time runs out.
 
-In Rangoli Store's order-tracking flow, the button message waits 10 minutes. When Sam Wilson taps **Track order**, the flow looks up the order. If Sam Wilson doesn't tap anything in time, the **No response** path assigns the chat to the team.
+In Bluebell Goods' order-tracking flow, the button message waits 10 minutes. When Sam Wilson taps **Track order**, the flow looks up the order. If Sam Wilson doesn't tap anything in time, the **No response** path assigns the chat to the team.
 
 ## Set up a waiting message
 
@@ -40,7 +40,7 @@ Instead of connecting **No response** to a copy of the question, nudge the custo
 4. Click **Add reminder** for another one, up to three. Each waits **If still no reply after** its own time, counted from the previous message.
 5. Under **After the last reminder, wait**, set how long to wait after the last reminder before the step follows **No response**.
 
-A reply to the question or to any reminder counts as the answer. Rangoli Store's button message asks "Shall we confirm your order?", reminds after 2 hours, and assigns the chat to the team if there's still no tap 4 hours after that. The canvas card shows a line such as "1 reminder · last at 2 hours".
+A reply to the question or to any reminder counts as the answer. Bluebell Goods' button message asks "Shall we confirm your order?", reminds after 2 hours, and assigns the chat to the team if there's still no tap 4 hours after that. The canvas card shows a line such as "1 reminder · last at 2 hours".
 
 A reminder more than 24 hours after the question is outside WhatsApp's reply window, so it must be a **Template**, which you write in the reminder. For a Button or List message, the template gets the step's options as quick replies. If the flow has [several languages](flow-languages.md), each reminder has a box for each language.
 

@@ -6,7 +6,7 @@ description: "Fill any field with a customer's own details, such as their name, 
 
 A variable is a value the flow fills in when it runs. It can come from the event that started the flow, from the customer's reply, or from an earlier step such as an API call. You don't type a path to use one: **Insert Variable** opens a picker where you choose the value.
 
-In Rangoli Store's order-tracking flow, one status message serves every customer. When John Smith taps **Track order**, the API looks up the order and the message reads "Hi John Smith, order ORD-1042 arrives on 12 October." For Jane Doe, the same message shows Jane Doe's order and date.
+In Bluebell Goods' order-tracking flow, one status message serves every customer. When John Smith taps **Track order**, the API looks up the order and the message reads "Hi John Smith, order ORD-1042 arrives on 12 October." For Jane Doe, the same message shows Jane Doe's order and date.
 
 ## Insert a variable into a field
 
@@ -30,7 +30,7 @@ Suppose an order event has this sample:
   "customer": { "name": "John Smith", "phone": "919000000001" },
   "order": { "number": "ORD-1042", "total": 1250 },
   "items": [
-    { "name": "Silk saree", "quantity": 2 },
+    { "name": "Silk coat", "quantity": 2 },
     { "name": "Cotton dupatta", "quantity": 1 }
   ]
 }
@@ -73,7 +73,7 @@ In an API step's JSON body, a whole object or list is quoted for you so the body
 
 If a value might not exist for some customers, such as an optional field from an integration, click its chip and tick **Leave blank if missing**. The value is then left empty when it's missing, instead of stopping the run. The chip gets a dashed outline.
 
-Rangoli Store's welcome message reads "Hi {name}, welcome back!" Some contacts have no saved name, so the name chip has **Leave blank if missing** ticked.
+Bluebell Goods' welcome message reads "Hi {name}, welcome back!" Some contacts have no saved name, so the name chip has **Leave blank if missing** ticked.
 
 ## Use an API response
 
@@ -91,7 +91,7 @@ For example, with this response:
 }
 ```
 
-Choose the API node → **200** → **order** → **delivery_date** to put the date in Rangoli Store's status message. The sample helps you find the field. When the flow runs, the service supplies the real date.
+Choose the API node → **200** → **order** → **delivery_date** to put the date in Bluebell Goods' status message. The sample helps you find the field. When the flow runs, the service supplies the real date.
 
 An error response can have different fields. On an error path, select fields from that status's sample rather than assuming the success fields exist. See [API](nodes/api.md).
 

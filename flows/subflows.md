@@ -6,7 +6,7 @@ description: "Put steps you repeat into a subflow, run it from several places in
 
 A subflow is a group of steps you build once and run from several places in the same flow. Each subflow belongs to its flow: it's saved, published, exported and imported with it.
 
-Rangoli Store asks for the customer's city in three places: before booking a store visit, before a home delivery, and before a return pickup. Instead of three copies of the same question, Alex Lee builds an `Ask city` subflow and runs it from a **Subflow** step in each path. When the store adds Kochi, Alex Lee changes the list once.
+Bluebell Goods asks for the customer's city in three places: before booking a store visit, before a home delivery, and before a return pickup. Instead of three copies of the same question, Alex Lee builds an `Ask city` subflow and runs it from a **Subflow** step in each path. When the store adds London, Alex Lee changes the list once.
 
 ## Create a subflow
 

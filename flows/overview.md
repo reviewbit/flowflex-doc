@@ -6,7 +6,7 @@ description: "Answer customers, collect details and look up orders automatically
 
 A flow is a set of connected steps that runs on its own. Something starts it, such as a customer's WhatsApp message or a new order in a connected app, and each step does one job: send a message, wait for a reply, check a condition, call another service, or assign the chat to an agent.
 
-At Rangoli Store, most evening messages ask the same thing: "Where is my order?" So the team built a flow. When John Smith messages at 11 PM, the flow replies with two buttons, **Track order** and **Talk to the team**. John taps **Track order**, the flow looks up the latest order and replies with its status. Customers who tap **Talk to the team** are assigned to an agent, who picks up the chat the next morning with the whole conversation in front of them.
+At Bluebell Goods, most evening messages ask the same thing: "Where is my order?" So the team built a flow. When John Smith messages at 11 PM, the flow replies with two buttons, **Track order** and **Talk to the team**. John taps **Track order**, the flow looks up the latest order and replies with its status. Customers who tap **Talk to the team** are assigned to an agent, who picks up the chat the next morning with the whole conversation in front of them.
 
 You find workflows in two places in the sidebar:
 
@@ -17,7 +17,7 @@ You find workflows in two places in the sidebar:
 
 Every flow begins with a **Trigger**, the event that starts it. Each step after that is a **node**, and you connect nodes on the canvas to decide what happens next. Choices, such as the buttons in a message, each get their own path. An **End** node finishes a path.
 
-Rangoli Store's flow looks like this:
+Bluebell Goods' flow looks like this:
 
 ```text
 Trigger → Button message → Track order → API → Status message → End

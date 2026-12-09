@@ -11,7 +11,7 @@ Short links work too: **app.flowflex.ai/login** opens the sign-in page, and **ap
 > [!NOTE]
 > FlowFlex used to have a separate sign-in site and an older app address. Both now send you to **app.flowflex.ai**, so update any bookmarks. The first time you open the new address, sign in once.
 
-Alex Lee signs up with `alex@rangoli.example`, verifies the account by WhatsApp, and creates the **Rangoli Store** organisation. Later, when Chris Taylor accepts an invite, Chris signs in and goes straight into Rangoli Store.
+Alex Lee signs up with `alex@bluebell.example`, verifies the account by WhatsApp, and creates the **Bluebell Goods** organisation. Later, when Chris Taylor accepts an invite, Chris signs in and goes straight into Bluebell Goods.
 
 ## Create your account
 
@@ -25,11 +25,11 @@ New accounts start with a 14-day free trial, with no credit card needed. A banne
 | ---------------- | -------- | -------------------------------------------------------------------------- |
 | **Your name**    | Yes      | Your full name, for example `Alex Lee`.                                    |
 | **Phone number** | Yes      | FlowFlex guesses the country code from your time zone, so a shop in Dubai starts with +971. Change it if it's wrong. Gulf countries and India are listed first. Must be a valid number. |
-| **Email**        | Yes      | Your work email, for example `alex@rangoli.example`.                       |
+| **Email**        | Yes      | Your work email, for example `alex@bluebell.example`.                       |
 
 If the email is already registered, you see **An account with this email already exists.** Click **Log in instead**.
 
-<figure><img src="../.gitbook/assets/create-account.png" alt="FlowFlex Create your account form with name Alex Lee, an Indian phone number, email alex@rangoli.example, a terms checkbox and the Create account button"><figcaption><p>The Create your account form, filled in</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/create-account.png" alt="FlowFlex Create your account form with name Alex Lee, a UK phone number, email alex@bluebell.example, a terms checkbox and the Create account button"><figcaption><p>The Create your account form, filled in</p></figcaption></figure>
 
 ### Verify your account
 
@@ -88,7 +88,7 @@ All fields on this step are optional.
 
 Click **Finish setup**. FlowFlex creates the organisation and opens the app. To change something on step 1, click **Back**.
 
-<figure><img src="../.gitbook/assets/create-organisation.png" alt="Business details step of workspace setup, with business name Rangoli Store and website filled in, and fields for country, address, state, city, time zone and postal code"><figcaption><p>Creating the Rangoli Store organisation</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/create-organisation.png" alt="Business details step of workspace setup, with business name Bluebell Goods and website filled in, and fields for country, address, state, city, time zone and postal code"><figcaption><p>Creating the Bluebell Goods organisation</p></figcaption></figure>
 
 ### If setup is interrupted
 
@@ -97,7 +97,7 @@ Sometimes setup takes longer, or the connection drops. The button then changes t
 * **Setup is still in progress. Select Continue setup to resume.** Wait a moment, then click **Continue setup**.
 * **Setup could not finish. Select Continue setup to retry.** Click **Continue setup** to try again with the same details.
 
-If you come back later, you may see **Continue your workspace setup**. Click **Continue** followed by your organisation's name, for example **Continue Rangoli Store**.
+If you come back later, you may see **Continue your workspace setup**. Click **Continue** followed by your organisation's name, for example **Continue Bluebell Goods**.
 
 ## Sign in
 
@@ -118,7 +118,7 @@ What you see after signing in depends on how many organisations you belong to:
 On **Choose an organisation**:
 
 1. Check the count line, such as **You belong to 2 organisations. Pick one to continue.** Each row shows the organisation's logo or initials, its name and its industry.
-2. Click the organisation you want, such as **Rangoli Store**. A tick marks the selected one; the first organisation is selected to start with. If you belong to more than five, type in **Search organisations** to find it.
+2. Click the organisation you want, such as **Bluebell Goods**. A tick marks the selected one; the first organisation is selected to start with. If you belong to more than five, type in **Search organisations** to find it.
 3. Click **Continue**. You can also double-click a row to continue straight away.
 
 To create another organisation from this screen, click **+ Create a new organisation**. Inside the app you can switch organisations at any time. See [Find your way around](find-your-way-around.md#organisation-switcher).

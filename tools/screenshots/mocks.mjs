@@ -15,8 +15,8 @@ export function buildRewriters(data, opts = {}) {
   const demo = data.lists_and_more;
   const demoUser = data.user;
   const branches = [
-    { name: "Bengaluru", address: "MG Road, Bengaluru, Karnataka, India" },
-    { name: workspace.branch, address: "Marine Drive, Kochi, Kerala, India" },
+    { name: "Manchester", address: "Deansgate, Manchester, United Kingdom" },
+    { name: workspace.branch, address: "Oxford Street, London, United Kingdom" },
   ];
   const kochi = ID(902);
 
@@ -39,7 +39,7 @@ export function buildRewriters(data, opts = {}) {
       ...(real.phone_number_details || {}),
       id: "200000000000001",
       verified_name: data.channel.displayName,
-      display_phone_number: "+91 90000 10001",
+      display_phone_number: "+44 20 7946 0100",
       status: "CONNECTED",
       name_status: "APPROVED",
       quality_rating: "GREEN",
@@ -52,7 +52,7 @@ export function buildRewriters(data, opts = {}) {
 
   const metaTemplate = (t, i, real = {}) => {
     const components = [];
-    if (t.header?.type === "IMAGE") components.push({ type: "HEADER", format: "IMAGE", example: { header_handle: [`${brand.website}/assets/diwali-banner.jpg`] } });
+    if (t.header?.type === "IMAGE") components.push({ type: "HEADER", format: "IMAGE", example: { header_handle: [`${brand.website}/assets/winter-banner.jpg`] } });
     components.push({ type: "BODY", text: t.body, example: { body_text: [Object.values(t.samples)] } });
     if (t.footer) components.push({ type: "FOOTER", text: t.footer });
     const buttons = t.buttons.map((b) =>
@@ -74,15 +74,15 @@ export function buildRewriters(data, opts = {}) {
     total_retried: 0, total_unsubscribed_users: 0, total_recipients: sent + failed, total_clicked_links: [],
   });
   const demoBroadcasts = [
-    { title: broadcast.name, status: "active", start: "2026-10-20T04:30:00.000Z", end: "2026-10-27T14:30:00.000Z", s: stats(1840, 1792, 1311, 402, 96, 38), t: templates.marketing },
-    { title: "Order shipped – October", status: "completed", start: "2026-10-01T04:30:00.000Z", end: "2026-10-08T14:30:00.000Z", s: stats(960, 951, 870, 512, 41, 6), t: templates.utility },
-    { title: "Navratri preview – Draft", status: "draft", start: "2026-10-28T04:30:00.000Z", end: "2026-11-04T14:30:00.000Z", s: stats(0, 0, 0, 0, 0, 0), t: templates.marketing },
+    { title: broadcast.name, status: "active", start: "2026-10-20T09:00:00.000Z", end: "2026-10-27T19:00:00.000Z", s: stats(1840, 1792, 1311, 402, 96, 38), t: templates.marketing },
+    { title: "Order shipped – October", status: "completed", start: "2026-10-01T09:00:00.000Z", end: "2026-10-08T19:00:00.000Z", s: stats(960, 951, 870, 512, 41, 6), t: templates.utility },
+    { title: "Spring preview – Draft", status: "draft", start: "2026-10-28T09:00:00.000Z", end: "2026-11-04T19:00:00.000Z", s: stats(0, 0, 0, 0, 0, 0), t: templates.marketing },
   ];
 
   // ---- Broadcast report (demo broadcast ID(300)): numbers match the list row ----
   const batchDays = [
-    { batch: 1, recipients: 1000, sent: 980, delivered: 955, read: 702, replied: 52, clicked: 214, failed: 20, at: "2026-10-20T04:30:00.000Z", done: "2026-10-20T05:12:00.000Z" },
-    { batch: 2, recipients: 878, sent: 860, delivered: 837, read: 609, replied: 44, clicked: 188, failed: 18, at: "2026-10-21T04:30:00.000Z", done: "2026-10-21T05:08:00.000Z" },
+    { batch: 1, recipients: 1000, sent: 980, delivered: 955, read: 702, replied: 52, clicked: 214, failed: 20, at: "2026-10-20T09:00:00.000Z", done: "2026-10-20T09:42:00.000Z" },
+    { batch: 2, recipients: 878, sent: 860, delivered: 837, read: 609, replied: 44, clicked: 188, failed: 18, at: "2026-10-21T09:00:00.000Z", done: "2026-10-21T09:38:00.000Z" },
   ];
   const broadcastRow = (d, i, real = {}) => ({
     ...real, _id: ID(300 + i), title: d.title, status: d.status, channel: ID(1),
@@ -95,7 +95,7 @@ export function buildRewriters(data, opts = {}) {
     ...broadcastRow(demoBroadcasts[0], 0),
     org_id: ID(900), branch_id: kochi, retry: false, pause_reason: null, resume_at: null, messaging_limit_tier: "TIER_2K",
     list_ref: [{ _id: ID(400), title: demo.lists[0].title, audience_count: demo.lists[0].count }],
-    createdAt: "2026-10-18T09:00:00.000Z", updatedAt: "2026-10-21T05:08:00.000Z",
+    createdAt: "2026-10-18T09:00:00.000Z", updatedAt: "2026-10-21T09:38:00.000Z",
     jobs: batchDays.map((b, i) => ({ batchNumber: b.batch, status: "completed", timestamp: batchDays[0].at, opts: { delay: i * 86400000 },
       customerCount: b.recipients, processedCustomers: b.recipients, completedAt: b.done })),
   });
@@ -121,7 +121,7 @@ export function buildRewriters(data, opts = {}) {
       spread(start + 1, "read", b.read, 3); spread(start + 1, "replied", b.replied, 2.5); spread(start + 1, "clicked", b.clicked, 2.5);
     });
     return { granularity: "hour", points, truncated: false,
-      links: [{ short_code: "rngl-diwali", label: "Shop now", url: `${brand.website}/diwali`, clicks: 468, unique_people: 402 }] };
+      links: [{ short_code: "bbg-winter", label: "Shop now", url: `${brand.website}/winter`, clicks: 468, unique_people: 402 }] };
   };
   const failureReasons = [
     { label: "Ecosystem health: Meta chose not to deliver", value: "code:131049", count: 26 },
@@ -137,15 +137,15 @@ export function buildRewriters(data, opts = {}) {
 
   const demoFlows = [
     { title: "Order status replies", description: "Answers \"Where is my order?\" with the latest tracking link.", topic: "whatsapp.incoming_message", published: true, updated: "2026-10-21T09:00:00.000Z" },
-    { title: "Diwali sale enquiries", description: "Replies to customers who ask about the Diwali Sale and shares the offer code.", topic: "whatsapp.incoming_message", published: true, updated: "2026-10-19T09:00:00.000Z" },
+    { title: "Winter sale enquiries", description: "Replies to customers who ask about the Winter Sale and shares the offer code.", topic: "whatsapp.incoming_message", published: true, updated: "2026-10-19T09:00:00.000Z" },
     { title: "Order shipped updates", description: "Sends the shipping update when the website marks an order as shipped.", topic: "custom:order.shipped", event: "Order shipped", published: true, updated: "2026-10-14T09:00:00.000Z" },
     { title: "Thank-you after order", description: "Thanks the customer and asks for feedback after each new order.", topic: "custom:order.placed", event: "Order placed", published: true, updated: "2026-10-08T09:00:00.000Z" },
-    { title: "Store visit booking", description: "Books a visit to the Kochi or Bengaluru store.", topic: "whatsapp.incoming_message", published: false, updated: "2026-10-06T09:00:00.000Z" },
-    { title: "Navratri collection launch", description: "Draft for the Navratri collection launch.", topic: "whatsapp.incoming_message", published: false, updated: "2026-09-30T09:00:00.000Z" },
+    { title: "Store visit booking", description: "Books a visit to the London or Manchester store.", topic: "whatsapp.incoming_message", published: false, updated: "2026-10-06T09:00:00.000Z" },
+    { title: "Spring collection launch", description: "Draft for the Spring collection launch.", topic: "whatsapp.incoming_message", published: false, updated: "2026-09-30T09:00:00.000Z" },
   ];
   const demoWorkers = [
-    { title: "Order status replies – Rangoli Store", flow: "Order status replies", description: "Answers order questions on the Rangoli Store number.", status: "Active", start: "2026-10-01T00:00:00.000Z", end: "2026-12-31T23:59:00.000Z" },
-    { title: "Diwali sale enquiries – Kochi", flow: "Diwali sale enquiries", description: "Replies to Diwali Sale questions for the Kochi store.", status: "Active", start: "2026-10-15T00:00:00.000Z", end: "2026-10-27T23:59:00.000Z" },
+    { title: "Order status replies – Bluebell Goods", flow: "Order status replies", description: "Answers order questions on the Bluebell Goods number.", status: "Active", start: "2026-10-01T00:00:00.000Z", end: "2026-12-31T23:59:00.000Z" },
+    { title: "Winter sale enquiries – London", flow: "Winter sale enquiries", description: "Replies to Winter Sale questions for the London store.", status: "Active", start: "2026-10-15T00:00:00.000Z", end: "2026-10-27T23:59:00.000Z" },
     { title: "Shipping updates – website orders", flow: "Order shipped updates", description: "Runs when an order shipped event arrives from the website.", status: "Paused", start: "2026-09-20T00:00:00.000Z", end: "2026-12-31T23:59:00.000Z" },
     { title: "Thank-you messages", flow: "Thank-you after order", description: "Thanks customers after each new order.", status: "Draft", start: "2026-11-01T00:00:00.000Z", end: "2026-12-31T23:59:00.000Z" },
   ];
@@ -158,24 +158,24 @@ export function buildRewriters(data, opts = {}) {
     return { id: 9100 + i, contact_id: String(9100 + i), customer_id: ID(950 + i), name: c.name, display_name: c.name, whatsapp_profile_name: c.name,
       phone: c.phone, display_phone: c.phone, session: c.phone.replace("+", ""), email: null, profile_pic: null,
       unread_count: c.unread || 0, status: c.status || "open", session_status: c.expired ? "expired" : "active",
-      assigned_to: c.agent ? ID(800 + demo.team.findIndex((m) => m.name === c.agent)) : null, channel_id: ID(1), channel_phone_number: "919000010001",
+      assigned_to: c.agent ? ID(800 + demo.team.findIndex((m) => m.name === c.agent)) : null, channel_id: ID(1), channel_phone_number: "442079460100",
       customer_assignment_ref: null, updated_at: at, created_at: at, tags: [],
       [msgKey]: [{ id: 9200 + i, contact_id: String(9100 + i), message_id: `wamid.demo${i}`, type: c.fromUs ? "outbound" : "inbound", status: "read",
         search_text: c.last, meta_payload: { type: "text", text: { body: c.last } }, reaction: [], created_at: at, updated_at: at }] };
   });
-  const demoIntegration = (real = {}) => ({ ...real, _id: ID(750), name: "Rangoli Order Events", description: "Order and delivery events from the Rangoli Store website.", icon_url: null,
-    api_key: "cik_xxxxxxxxxxxx", code: "ic_rangoli01", isActive: true, allow_adhoc_topics: false, deletedAt: null, org_id: real.org_id, branch_id: real.branch_id,
+  const demoIntegration = (real = {}) => ({ ...real, _id: ID(750), name: "Bluebell Order Events", description: "Order and delivery events from the Bluebell Goods website.", icon_url: null,
+    api_key: "cik_xxxxxxxxxxxx", code: "ic_bluebell01", isActive: true, allow_adhoc_topics: false, deletedAt: null, org_id: real.org_id, branch_id: real.branch_id,
     createdAt: "2026-10-01T09:00:00.000Z", updatedAt: "2026-10-01T09:00:00.000Z",
-    events: [{ topic: "order.placed", title: "Order placed", description: "A customer places an order", category: "orders", sample_payload: { name: "John Smith", phone: "+919000000001", order_id: "ORD-48213", total: "2499" } },
-             { topic: "order.shipped", title: "Order shipped", description: "An order leaves the warehouse", category: "orders", sample_payload: { name: "John Smith", phone: "+919000000001", order_id: "ORD-48213", eta: "18 Oct" } }] });
+    events: [{ topic: "order.placed", title: "Order placed", description: "A customer places an order", category: "orders", sample_payload: { name: "John Smith", phone: "+442079460101", order_id: "ORD-48213", total: "2499" } },
+             { topic: "order.shipped", title: "Order shipped", description: "An order leaves the warehouse", category: "orders", sample_payload: { name: "John Smith", phone: "+442079460101", order_id: "ORD-48213", eta: "18 Oct" } }] });
   const contactRows = () => contacts.map((c, i) => ({
-    _id: ID(950 + i), name: c.name, phone: c.phone, email: c.email || null, country: "India", state: "", addresses: [c.city],
-    tags: c.tags.map((n, j) => ({ _id: ID(500 + j), name: n })), assigned_user: c.owner ? { full_name: c.owner, name: c.owner, email: `${c.owner.toLowerCase()}@rangoli.example` } : null,
+    _id: ID(950 + i), name: c.name, phone: c.phone, email: c.email || null, country: "United Kingdom", state: "", addresses: [c.city],
+    tags: c.tags.map((n, j) => ({ _id: ID(500 + j), name: n })), assigned_user: c.owner ? { full_name: c.owner, name: c.owner, email: `${c.owner.toLowerCase()}@bluebell.example` } : null,
     whatsapp_marketing_consent: true, sms_marketing_consent: false, email_marketing_consent: !!c.email,
     createdAt: new Date(Date.parse("2026-10-14T10:00:00Z") - i * 86400000 * 3).toISOString(), meta: {},
   }));
   const demoBranchList = (real) => {
-    const main = real.find((r) => r.name === workspace.branch) || real[0];
+    const main = real.find((r) => r.name === (opts.realBranch || workspace.branch)) || real[0];
     const other = real.find((r) => r !== main);
     return [main, other].filter(Boolean).map((r, i) => ({ ...r, name: i === 0 ? workspace.branch : branches[0].name, profile_img: "" }));
   };
@@ -200,7 +200,7 @@ export function buildRewriters(data, opts = {}) {
     [/^\/api\/whatsapp-template\/[^/]+$/, () => ({ success: true, message: "OK", data: template(templates.marketing, 0) }), { synthetic: true }],
     [/^\/api\/timelines$/, () => ({ success: true, data: [
       { _id: ID(980), status: "created", event_type: "user", title: "Broadcast created", details: `Created by ${demoUser.name}`, createdAt: "2026-10-18T09:00:00.000Z" },
-      { _id: ID(981), status: "scheduled", event_type: "user", title: "Broadcast scheduled", details: "Starts 20 Oct 2026, 10:00 AM (Asia/Kolkata)", createdAt: "2026-10-18T09:05:00.000Z" },
+      { _id: ID(981), status: "scheduled", event_type: "user", title: "Broadcast scheduled", details: "Starts 20 Oct 2026, 10:00 AM (Europe/London)", createdAt: "2026-10-18T09:05:00.000Z" },
       { _id: ID(982), status: "sent", event_type: "system", title: "Batch 1 sent", details: "1,000 people", createdAt: batchDays[0].done },
       { _id: ID(983), status: "sent", event_type: "system", title: "Batch 2 sent", details: "878 people", createdAt: batchDays[1].done },
     ], pagination: { page: 1, pageSize: 10, total: 4, totalPages: 1 } }), { synthetic: true }],
@@ -210,17 +210,19 @@ export function buildRewriters(data, opts = {}) {
     // Keep the real branch IDs (the API needs them); show only the demo branch plus one demo sibling.
     [/^\/api\/branches$/, (b) => {
       const real = b.data || [];
-      const main = real.find((r) => r.name === workspace.branch) || real[0];
+      const main = real.find((r) => r.name === (opts.realBranch || workspace.branch)) || real[0];
       const other = real.find((r) => r !== main);
       const out = [main, other].filter(Boolean).map((r, i) => ({ ...r, name: i === 0 ? workspace.branch : branches[0].name,
         location: { ...(r.location || {}), formatted_address: i === 0 ? branches[1].address : branches[0].address }, profile_img: "" }));
       return { ...b, data: out, pagination: { ...(b.pagination || {}), total: out.length, totalPages: 1 } };
     }],
+    // The invite page asks whether one more member fits the plan; the dev org is full, which sends it to Plans.
+    [/^\/api\/users\/can-invite$/, () => ({ success: true, message: "OK", data: { canInvite: true } }), { synthetic: true }],
     [/^\/api\/user$/, (b) => ({ ...renameUser(b, demoUser), ...(b.data ? { data: renameUser(b.data, demoUser) } : {}) })],
     [/^\/api\/user-config$/, (b) => ({
       ...b,
-      data: { ...b.data, user_org: { ...b.data?.user_org, name: brand.name, createdAt: "2026-09-01T09:00:00.000Z", website: brand.website, def_notify_email: brand.email, profile_image: "",
-        business_address: { address1: brand.address, state: "Karnataka", city: "Bengaluru", zip: "560001" } },
+      data: { ...b.data, user_org: { ...b.data?.user_org, name: brand.name, createdAt: "2026-09-01T09:00:00.000Z", website: brand.website, def_notify_email: brand.email, profile_image: "", timezone: data.broadcast.timeZone,
+        business_address: { address1: brand.address, state: "England", city: "London", zip: "EC1A 1BB" } },
         ...(b.data?.user ? { user: renameUser(b.data.user, demoUser) } : {}),
         ...(b.data?.user_data ? { user_data: renameUser(b.data.user_data, demoUser) } : {}),
         // Branch list in the profile drawer: keep real IDs, show only the demo branch names.
@@ -249,9 +251,9 @@ export function buildRewriters(data, opts = {}) {
     // Saving a broadcast draft (publish dialog): answered here, never sent to the backend.
     [/^\/api\/broadcast$/, () => ({ success: true, message: "Broadcast saved", data: { _id: ID(399), status: "draft" } }), { synthetic: true, methods: ["POST", "PUT", "PATCH"] }],
     // ---- Messaging ----
-    [/^\/api\/business-hours$/, (b) => ({ ...b, data: { ...(b.data || {}), quick_reply: { ...(b.data?.quick_reply || {}), reply: [] },
+    [/^\/api\/business-hours$/, (b) => ({ ...b, data: { ...(b.data || {}), timezone: broadcast.timeZone, quick_reply: { ...(b.data?.quick_reply || {}), reply: [] },
       hours_mode: "custom",
-      bussiness_hours: Object.fromEntries(["mon", "tue", "wed", "thur", "fri", "sat", "sun"].map((d) => [d, { stime: "2026-01-01T04:30:00.000Z", etime: "2026-01-01T14:30:00.000Z", enabled: d !== "sun" }])),
+      bussiness_hours: Object.fromEntries(["mon", "tue", "wed", "thur", "fri", "sat", "sun"].map((d) => [d, { stime: "2026-01-01T10:00:00.000Z", etime: "2026-01-01T20:00:00.000Z", enabled: d !== "sun" }])),
       marketing_preference_languages: [
         { language_code: "en", start_keyword: "START", stop_keyword: "STOP", start_auto_reply: "You have been subscribed. Reply STOP to unsubscribe anytime.", start_auto_reply_enabled: true, stop_auto_reply: "You have been unsubscribed. Reply START to subscribe again.", stop_auto_reply_enabled: true },
         { language_code: "hi", start_keyword: "शुरू", stop_keyword: "बंद", start_auto_reply: "आपने सदस्यता ले ली है। सदस्यता छोड़ने के लिए बंद लिखें।", start_auto_reply_enabled: true, stop_auto_reply: "आपकी सदस्यता बंद कर दी गई है। फिर से शुरू करने के लिए शुरू लिखें।", stop_auto_reply_enabled: true }],
@@ -280,7 +282,7 @@ export function buildRewriters(data, opts = {}) {
       published_version: f.published ? ID(770 + i) : null, is_disabled_by_plan: false, disabled_reason: null, updatedAt: f.updated,
       fe_flow: { nodes: [{ id: "start", type: "start", position: { x: 0, y: 0 }, width: 240, height: 80, deletable: false, positionAbsolute: { x: 0, y: 0 },
         data: f.topic === "whatsapp.incoming_message" ? { trigger: "whatsapp", topic: f.topic, title: "WhatsApp Incoming Chat", description: "" }
-          : { trigger: `custom_${ID(750)}`, topic: f.topic, trigger_topic_title: f.event, trigger_topic_description: "", description: "", integration_name: "Rangoli Order Events", integration_id: ID(750), title: f.event } }] },
+          : { trigger: `custom_${ID(750)}`, topic: f.topic, trigger_topic_title: f.event, trigger_topic_description: "", description: "", integration_name: "Bluebell Order Events", integration_id: ID(750), title: f.event } }] },
     })), pagination: { total: demoFlows.length, page: 1, pageSize: "12", totalPages: 1 } }), { synthetic: true }],
     // Workers tab (served by /campaigns): each worker runs one of the demo flows above.
     [/^\/api\/campaigns$/, (b) => ({ success: true, message: "OK", ...b, data: demoWorkers.map((c, i) => {
@@ -292,11 +294,11 @@ export function buildRewriters(data, opts = {}) {
     }), pagination: page(b.pagination, demoWorkers.length), total: demoWorkers.length }), { synthetic: true }],
     // ---- Integrations ----
     [/^\/api\/custom-integrations$/, (b) => ({ ...b, data: [demoIntegration(b.data?.[0])] })],
-    [/^\/api\/__unused_custom_integrations$/, (b) => ({ ...b, data: [{ ...(b.data?.[0] || {}), _id: ID(750), name: "Rangoli Order Events", description: "Order and delivery events from the Rangoli Store website.", icon_url: null, api_key: "cik_xxxxxxxxxxxx", code: "ic_rangoli01", isActive: true,
-      events: [{ topic: "order.placed", title: "Order placed", description: "A customer places an order", category: "orders", sample_payload: { name: "John Smith", phone: "+919000000001", order_id: "ORD-48213", total: "2499" } },
-               { topic: "order.shipped", title: "Order shipped", description: "An order leaves the warehouse", category: "orders", sample_payload: { name: "John Smith", phone: "+919000000001", order_id: "ORD-48213", eta: "18 Oct" } }] }] })],
+    [/^\/api\/__unused_custom_integrations$/, (b) => ({ ...b, data: [{ ...(b.data?.[0] || {}), _id: ID(750), name: "Bluebell Order Events", description: "Order and delivery events from the Bluebell Goods website.", icon_url: null, api_key: "cik_xxxxxxxxxxxx", code: "ic_bluebell01", isActive: true,
+      events: [{ topic: "order.placed", title: "Order placed", description: "A customer places an order", category: "orders", sample_payload: { name: "John Smith", phone: "+442079460101", order_id: "ORD-48213", total: "2499" } },
+               { topic: "order.shipped", title: "Order shipped", description: "An order leaves the warehouse", category: "orders", sample_payload: { name: "John Smith", phone: "+442079460101", order_id: "ORD-48213", eta: "18 Oct" } }] }] })],
     [/^\/api\/custom-integrations\/[^/]+$/, () => ({ success: true, data: demoIntegration() }), { synthetic: true }],
-    [/^\/api\/integration$/, (b) => (b.data ? { ...b, data: { ...b.data, config: { api_key: "••••••••", api_secret_key: "••••••••", access_token: "••••••••", shop_domain: "rangoli-store.myshopify.com" } } } : b)],
+    [/^\/api\/integration$/, (b) => (b.data ? { ...b, data: { ...b.data, config: { api_key: "••••••••", api_secret_key: "••••••••", access_token: "••••••••", shop_domain: "bluebell-goods.myshopify.com" } } } : b)],
     // ---- Account ----
     [/^\/api\/branch-agents$/, (b) => ({ ...b, data: demo.team.map((m, i) => ({ user_id: ID(800 + i), full_name: m.name, email: m.email, profile_pic: "", status: "active" })) })],
     [/^\/api\/member-access\/channels$/, (b) => ({ ...b, data: [channel(b.data?.[0])] })],
@@ -309,7 +311,7 @@ export function buildRewriters(data, opts = {}) {
         subscription_start_date: "2026-10-01T00:00:00.000Z", next_billing_date: "2027-01-01T00:00:00.000Z", subscription_end_date: "2027-01-01T00:00:00.000Z", addons: [] } } : {}),
       ...(b.data?.subscription ? { subscription: { ...b.data.subscription, name: brand.name, website: brand.website, next_billing_date: "2027-01-01T00:00:00.000Z", subscription_end_date: "2027-01-01T00:00:00.000Z", subscription_start_date: "2026-10-01T00:00:00.000Z" } } : {}),
       addons: [], change_request: null, ...(b.data?.organisation ? { organisation: { ...b.data.organisation, name: brand.name, website: brand.website,
-      business_address: { address1: brand.address, state: "Karnataka", city: "Bengaluru", zip: "560001" }, billing_details: { ...(b.data.organisation.billing_details || {}), full_name: demoUser.name, billing_name: brand.name, billing_email: brand.email } } } : {}) } })],
+      business_address: { address1: brand.address, state: "England", city: "London", zip: "EC1A 1BB" }, billing_details: { ...(b.data.organisation.billing_details || {}), full_name: demoUser.name, billing_name: brand.name, billing_email: brand.email } } } : {}) } })],
     [/^\/api\/roles$/, (b) => {
       const real = b.data || [];
       const admin = real.find((r) => r.name === "Admin") || real[0];
@@ -329,7 +331,7 @@ export function buildRewriters(data, opts = {}) {
     [/^\/api\/transactions$/, (b) => ({ ...b, data: { ...(b.data || {}), transactions: [
       { amount: 5000, type: "wallet_recharge", status: "success", description: "Wallet recharge", createdAt: "2026-10-01T06:12:00.000Z" },
       { amount: 2500, type: "wallet_recharge", status: "success", description: "Wallet recharge", createdAt: "2026-09-15T05:40:00.000Z" },
-    ].map((x, i) => ({ ...(b.data?.transactions?.[0] || {}), _id: ID(870 + i), userId: ID(800), merchant_order_id: `order_RNG${1000 + i}`, currency: "INR",
+    ].map((x, i) => ({ ...(b.data?.transactions?.[0] || {}), _id: ID(870 + i), userId: ID(800), merchant_order_id: `order_BBG${1000 + i}`, currency: "INR",
       service_charges: Math.round(x.amount * 0.025), gst_amount: 0, net_amount: x.amount, updatedAt: x.createdAt, ...x })) } })],
     [/^\/api\/notifications$/, (b) => ({ ...b, data: Array.isArray(b.data) ? [] : b.data })],
   ].map(([re, fn, opts]) => ({ re, fn, userName, synthetic: !!opts?.synthetic, methods: opts?.methods || ["GET"] }));

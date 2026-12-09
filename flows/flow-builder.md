@@ -6,7 +6,7 @@ description: "Find your way around the flow builder: the header, the side panel,
 
 The builder has three parts: a header with the flow's name and the save buttons, a side panel with every step you can add, and the canvas where you connect the steps.
 
-Alex Lee opens Rangoli Store's order-tracking flow to add a **Return an item** button. The flow opens on its view page, so nothing changes by accident. Alex Lee clicks **Edit**, adds the step, saves a draft for Chris Taylor to test, then publishes it.
+Alex Lee opens Bluebell Goods' order-tracking flow to add a **Return an item** button. The flow opens on its view page, so nothing changes by accident. Alex Lee clicks **Edit**, adds the step, saves a draft for Chris Taylor to test, then publishes it.
 
 ## View page and edit page
 

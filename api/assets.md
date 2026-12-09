@@ -6,7 +6,7 @@ description: "Upload a file, such as an invoice PDF, so a flow can send it on Wh
 
 You upload the file to private storage and get back an opaque `assetId`. You then put the `assetId` in your event body, and the flow's media node sends the file when it runs. The upload goes straight to storage through a presigned URL.
 
-When Rangoli Store creates John Smith's invoice, the website uploads `invoice.pdf`, gets an `assetId`, and sends `invoice.created` with that `assetId` and John's phone number. The flow sends the PDF to John.
+When Bluebell Goods creates John Smith's invoice, the website uploads `invoice.pdf`, gets an `assetId`, and sends `invoice.created` with that `assetId` and John's phone number. The flow sends the PDF to John.
 
 > [!TIP]
 > The [SDK](../sdk/files.md) does all of this for you with `ff.file(...)`. Use these endpoints only if you're not using the SDK.

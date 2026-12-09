@@ -10,7 +10,7 @@ A channel is one WhatsApp number. You connect it through Meta's Embedded Signup 
 
 FlowFlex connects in **coexistence** mode, so the business can keep using the WhatsApp Business app on the phone. The app's contacts and chat history are synced into FlowFlex.
 
-Rangoli Store already answers customers from the WhatsApp Business app at its Kochi counter. Alex Lee, the Admin, connects that same number to FlowFlex. The counter staff keep chatting from the phone, and the marketing team can now send the Diwali sale broadcast from FlowFlex.
+Bluebell Goods already answers customers from the WhatsApp Business app at its London counter. Alex Lee, the Admin, connects that same number to FlowFlex. The counter staff keep chatting from the phone, and the marketing team can now send the Winter sale broadcast from FlowFlex.
 
 ## Before you start
 
@@ -37,7 +37,7 @@ If the dialog shows **Channel added** instead, the number was added but its setu
 
 ## Check the channel
 
-<figure><img src="../.gitbook/assets/channels-list.png" alt="Channels table showing the Rangoli Store WhatsApp number as Connected, with its WABA ID, Available health and a 2K portfolio limit"><figcaption><p>Channels table with the connected Rangoli Store number</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/channels-list.png" alt="Channels table showing the Bluebell Goods WhatsApp number as Connected, with its WABA ID, Available health and a 2K portfolio limit"><figcaption><p>Channels table with the connected Bluebell Goods number</p></figcaption></figure>
 
 The Channels table shows the state of each number:
 

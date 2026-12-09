@@ -1,7 +1,7 @@
 # Docs screenshots
 
 Takes the screenshots used in these docs from a live FlowFlex app, with every form filled from
-[`demo-data.json`](demo-data.json) so all images show the same fictional brand (Rangoli Store),
+[`demo-data.json`](demo-data.json) so all images show the same fictional brand (Bluebell Goods),
 contacts, templates and broadcast.
 
 The script is read-only: it blocks every POST/PUT/PATCH/DELETE to the API except sign-in, so it
@@ -35,5 +35,5 @@ Then copy the new images over the ones in `.gitbook/assets/`, which the pages us
 Rules for every screenshot:
 
 - Use a demo organisation that contains only the data in `demo-data.json`.
-- Viewport 1440 × 900 at 2× scale, light theme, time zone Asia/Kolkata.
+- Viewport 1440 × 900 at 2× scale, light theme, time zone Europe/London.
 - To change the content, edit `demo-data.json`, not the script.

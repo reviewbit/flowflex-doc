@@ -8,7 +8,7 @@ Open any broadcast to see how it performed, who to follow up with, and why any m
 
 Every published broadcast has its own report. It starts with a one-line summary, compares your rates with your usual results, shows how sending is going day by day, and suggests what to do next. From the report you can download recipients or create a follow-up broadcast for a group of them.
 
-In this guide, Jordan Brown at Rangoli Store checks "Diwali sale – repeat buyers – Oct 2026" the morning after it starts. Jordan sees that most repeat buyers read the message, finds a handful of failed messages, and creates a follow-up for everyone who tapped **Shop now**.
+In this guide, Jordan Brown at Bluebell Goods checks "Winter sale – repeat buyers – Oct 2026" the morning after it starts. Jordan sees that most repeat buyers read the message, finds a handful of failed messages, and creates a follow-up for everyone who tapped **Shop now**.
 
 ## The broadcast list
 
@@ -65,7 +65,7 @@ Below the header are three tabs: **Overview**, **Recipients** and **Activity**.
    * **N people haven't opened it yet:** **Try another time**.
    * **N people tapped a link:** **Follow up**.
 
-<figure><img src="../.gitbook/assets/report-overview.png" alt="Overview of the Diwali Sale broadcast: 1,311 of 1,878 people read it, read, reply and link tap rates, sent, delivered, read, replied, tapped and failed counts, a sending schedule with two daily batches, an hourly engagement chart, next steps, failure reasons and the message with its link taps"><figcaption><p>A broadcast report, Overview tab</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/report-overview.png" alt="Overview of the Winter Sale broadcast: 1,311 of 1,878 people read it, read, reply and link tap rates, sent, delivered, read, replied, tapped and failed counts, a sending schedule with two daily batches, an hourly engagement chart, next steps, failure reasons and the message with its link taps"><figcaption><p>A broadcast report, Overview tab</p></figcaption></figure>
 
    Each of these creates a follow-up draft (see [Follow up on a broadcast](results-and-errors.md#follow-up-on-a-broadcast)). If there's nothing to suggest, the card says **Nothing needs your attention.**
 7. **Check Failed messages.** Failures are grouped by reason, such as **Limited by Meta**, **Not on WhatsApp**, **Template problem**, **Opted out**, **Sending too fast** and **Other reasons**, each with a suggested fix and **See who**. [Common errors](results-and-errors.md#common-errors) explains each reason in detail. Failed messages aren't charged.
@@ -78,7 +78,7 @@ Jordan sees "820 of 1,000 people read your message", a read rate above the usual
 
 The **Recipients** tab lists the people behind each number. Choose a group: **Sent**, **Delivered**, **Read**, **Read, no reply**, **Delivered, not read**, **Replied**, **Clicked a link** or **Failed**.
 
-<figure><img src="../.gitbook/assets/report-recipients.png" alt="Recipients tab of the Diwali Sale broadcast with the recipient groups on the left, the Failed group selected with 38 people, its two failure reasons with what to do, Download and Send follow-up buttons, and the people table"><figcaption><p>A broadcast report, Recipients tab</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/report-recipients.png" alt="Recipients tab of the Winter Sale broadcast with the recipient groups on the left, the Failed group selected with 38 people, its two failure reasons with what to do, Download and Send follow-up buttons, and the people table"><figcaption><p>A broadcast report, Recipients tab</p></figcaption></figure>
 
 Each group shows how many people are in it, what it means, and a tip. The **Failed** group also lists the reasons, with **What to do:** for each one. The table shows each contact's **Name**, **Number**, **Status** and **Last update**; use **Search name or number** to find someone. In **Failed** the third column is **Reason**, and in **Clicked a link** it's **Link**.
 
@@ -93,14 +93,14 @@ A follow-up is a new draft broadcast for one group of recipients, such as everyo
 
 1. In the **Recipients** tab, choose a group and click **Send follow-up**. To follow up only with people who tapped one reply button, choose **Replied** and pick the button first. You can also use an action under **What to do next** on the **Overview** tab.
 2. FlowFlex asks **Send a follow-up to "{group}"?** and shows how many people will get it. For the **Failed** group, if Meta limited delivery, wait at least 24 hours before sending, or use a Utility template.
-3. Click **Create draft**. The create wizard opens with a draft named after the original broadcast and the group, such as "Diwali sale – repeat buyers – Oct 2026 – follow-up (Clicked a link)". It uses the same channel and time zone, with the group as its audience.
+3. Click **Create draft**. The create wizard opens with a draft named after the original broadcast and the group, such as "Winter sale – repeat buyers – Oct 2026 – follow-up (Clicked a link)". It uses the same channel and time zone, with the group as its audience.
 4. Choose the template and the schedule, then publish as usual. See [Send a broadcast](send-broadcast.md).
 
 If the group is empty, FlowFlex shows **No contacts in this group to follow up with**.
 
 For a large group, the draft's audience is a new [segment](../audience/segments.md) instead of a fixed set of people. FlowFlex says "Draft created for about … people, using the segment …". The segment takes a few minutes to update: the draft shows **Updating** beside the audience, and **Publish broadcast** stays off until the segment is ready. You can choose the template and schedule and save the draft in the meantime.
 
-Jordan creates a follow-up for **Clicked a link** and schedules a reminder for three days later, so only customers who showed interest hear from Rangoli Store again.
+Jordan creates a follow-up for **Clicked a link** and schedules a reminder for three days later, so only customers who showed interest hear from Bluebell Goods again.
 
 Jordan also picks **Notify me** in the **Replied** filter and sends those 60 people a message the day new arrivals land.
 

@@ -10,7 +10,7 @@ Where a node needs a file, you choose a **File source**. The source decides whet
 - **Public URL:** a file at a direct link. Paste the link, or insert the variable that holds it.
 - **Uploaded file:** a different private file for each customer, such as an invoice. In **Asset ID**, insert the assetId your integration supplies.
 
-Rangoli Store's order-tracking flow sends each customer's own invoice. The store's system uploads the invoice and passes its assetId in the order event. When David Chen taps **Track order**, the flow sends the status with David Chen's invoice attached.
+Bluebell Goods' order-tracking flow sends each customer's own invoice. The store's system uploads the invoice and passes its assetId in the order event. When David Chen taps **Track order**, the flow sends the status with David Chen's invoice attached.
 
 ## Upload one reusable file
 

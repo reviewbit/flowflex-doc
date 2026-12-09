@@ -6,7 +6,7 @@ description: "Read the action badge on each step: how many actions a step uses e
 
 Every step card in the builder has a small badge with a number. It's the most **actions** that step uses each time it runs. An action is one piece of work FlowFlex does for the run, such as sending a message, starting a timer or calling another service.
 
-Rangoli Store's order-tracking flow sends a Button message that waits for a tap. Its badge reads 3: one action to send the message, and up to two to wait for the reply. The **Talk to the team** path's Assign agent step reads 1.
+Bluebell Goods' order-tracking flow sends a Button message that waits for a tap. Its badge reads 3: one action to send the message, and up to two to wait for the reply. The **Talk to the team** path's Assign agent step reads 1.
 
 ## Read a step's count
 

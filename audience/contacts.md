@@ -6,7 +6,7 @@ description: "Find, add, edit and act on the contacts in a branch from the Conta
 
 Each contact, or profile, holds a customer's phone number, name, email, tags, owner, marketing consent, custom fields and list items. Go to **Audience** → **Contacts** to see every contact in the selected branch.
 
-A new customer, Maria Garcia, phones Rangoli Store's Kochi branch to ask about a saree. Chris Taylor, a support agent, adds Maria with **Add contact**, tags the profile `new`, and opens a WhatsApp chat straight from Maria's contact page to send the photos.
+A new customer, Maria Garcia, phones Bluebell Goods' London branch to ask about a coat. Chris Taylor, a support agent, adds Maria with **Add contact**, tags the profile `new`, and opens a WhatsApp chat straight from Maria's contact page to send the photos.
 
 ## Overview cards
 
@@ -51,10 +51,10 @@ The filter drawer uses the same builder as segments. See [Build conditions](segm
 ## Add a contact
 
 1. Click **Add contact**. The **Add new contact** drawer opens.
-2. Fill in the fields below. For Maria Garcia, Chris enters the name, picks **India** and types `9000000004`, and adds the tag `new`.
+2. Fill in the fields below. For Maria Garcia, Chris enters the name, picks **United Kingdom** and types `2079460104`, and adds the tag `new`.
 3. Check the consent checkbox, then click **Create profile**. The contact appears in the list.
 
-<figure><img src="../.gitbook/assets/add-contact-drawer.png" alt="Add new contact drawer filled in for John Smith with email, phone, state Karnataka and a Bengaluru address, beside the contact list"><figcaption><p>Adding a new contact</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/add-contact-drawer.png" alt="Add new contact drawer filled in for John Smith with email, phone, state Greater Manchester and a Manchester address, beside the contact list"><figcaption><p>Adding a new contact</p></figcaption></figure>
 
 To change a contact, click the pencil icon in its row. The **Edit contact** drawer opens. Click **Update profile** to save. If you change **Assigned to**, see [Change a contact's owner](contacts.md#change-a-contacts-owner).
 
@@ -78,7 +78,7 @@ To change a contact, click the pencil icon in its row. The **Edit contact** draw
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | **Please enter name**                                                                | Name is empty on a new contact                                | Enter a name, such as `Maria Garcia`                                                             |
 | **Please enter phone number**                                                        | Phone is empty                                                | Enter the number with its country                                                                |
-| **Invalid phone number for India (+91). Check country code or phone number length.** | The number doesn't fit the chosen country                     | Check the country and the number of digits. The country in the message changes with your choice. |
+| **Invalid phone number for United Kingdom (+44). Check country code or phone number length.** | The number doesn't fit the chosen country                     | Check the country and the number of digits. The country in the message changes with your choice. |
 | **Customer creation failed! Customer already exists**                                | A contact with this phone number already exists in the branch | Search for the number and edit that contact instead                                              |
 
 ## Act on many contacts
@@ -100,7 +100,7 @@ To delete one contact, click the bin icon in its row and confirm with **Yes**.
 
 ### Add tags to many contacts
 
-Use **Add tag** to tag many contacts at once without touching the tags they already have. Rangoli Store, for example, selects everyone who bought during Diwali and adds `diwali-2026`.
+Use **Add tag** to tag many contacts at once without touching the tags they already have. Bluebell Goods, for example, selects everyone who bought during Winter and adds `winter-2026`.
 
 1. Select the contacts, or click **Select All** to use every contact that matches the current search and filter.
 2. Click **More actions** → **Add tag**. The **Add tags** dialog says how many contacts get the tags, such as **These tags will be added to 120 selected audience. Existing tags are kept.**
@@ -131,7 +131,7 @@ If only one conversation can move, it moves without asking. If none can, you see
 
 Click a contact's name to open its page. Click **Back to contacts** to return.
 
-<figure><img src="../.gitbook/assets/contact-detail.png" alt="John Smith&#x27;s contact page with the contact details, the repeat-buyer and vip tags, a Bengaluru address and the two groups John belongs to"><figcaption><p>A contact's detail page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/contact-detail.png" alt="John Smith&#x27;s contact page with the contact details, the repeat-buyer and vip tags, a Manchester address and the two groups John belongs to"><figcaption><p>A contact's detail page</p></figcaption></figure>
 
 The buttons at the top:
 

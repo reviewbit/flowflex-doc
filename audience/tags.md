@@ -6,7 +6,7 @@ description: "Label contacts with short tags, then use those tags to filter cont
 
 A tag is a short label on a contact, such as `repeat-buyer` or `new`. A contact can carry many tags. FlowFlex creates some tags for you (auto tags), and you create the rest (manual tags).
 
-Rangoli Store tags every customer who has ordered twice or more `repeat-buyer`. Jordan Brown, the marketing manager, then builds a segment on that tag and sends the Diwali offer only to those customers. When John Smith places a second order, an agent adds the tag and John joins the segment.
+Bluebell Goods tags every customer who has ordered twice or more `repeat-buyer`. Jordan Brown, the marketing manager, then builds a segment on that tag and sends the Winter offer only to those customers. When John Smith places a second order, an agent adds the tag and John joins the segment.
 
 Go to **Audience** → **Tags** to see every tag in the selected branch.
 
@@ -49,7 +49,7 @@ Every other tag is a manual tag: you or your team create it, or an import does.
 
 ## Add tags automatically from a channel
 
-Each channel can add tags to the contacts who message it. Rangoli Store's Kochi number, for example, could add `kochi` to everyone who writes in.
+Each channel can add tags to the contacts who message it. Bluebell Goods' London number, for example, could add `london` to everyone who writes in.
 
 1. Open **Channels**, open the channel, and find the **Default Audience Tags** card.
 2. Click **Edit**.

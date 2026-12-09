@@ -6,7 +6,7 @@ description: "Decide what each team member can do in FlowFlex by giving them a r
 
 A role is a named set of permissions. Every team member gets one role, and the branches and channels you give them in [Teams](teams.md) limit where the role applies. Members see only the pages and actions their role allows.
 
-At Rangoli Store, Chris Taylor answers chats and doesn't need to see broadcasts or billing. Alex Lee creates a **Support agent** role with just the chat and contact permissions, and gives it to Chris.
+At Bluebell Goods, Chris Taylor answers chats and doesn't need to see broadcasts or billing. Alex Lee creates a **Support agent** role with just the chat and contact permissions, and gives it to Chris.
 
 Go to **Settings** → **Teams** and open the **Roles** tab to create and manage roles.
 
@@ -117,14 +117,14 @@ More on each area: [Audience](../audience/overview.md), [Conversations](../messa
 
 ### Support agent
 
-Chris Taylor answers customer chats at the Kochi store. The **Support agent** role turns on:
+Chris Taylor answers customer chats at the London store. The **Support agent** role turns on:
 
 * **Conversation:** **Conversation view**, **Conversation reply**, **Conversation assign**
 * **Audience:** **Audience view**, **Audience edit**
 * **Template:** **Template view**
 * **Messaging:** **Messaging settings view**
 
-In [Teams](teams.md), Chris gets **Selected branches only** → **Kochi** and **Selected channels only** → the Kochi number. Chris sees **Messaging**, **Audience** and **Templates**, and only Kochi chats.
+In [Teams](teams.md), Chris gets **Selected branches only** → **London** and **Selected channels only** → the London number. Chris sees **Messaging**, **Audience** and **Templates**, and only London chats.
 
 ### Marketing manager
 

@@ -6,7 +6,7 @@ description: "Read, reply to, assign and organise your customers' WhatsApp chats
 
 **Messaging** → **Conversations** shows every chat your team can see. The screen has three parts: the conversation list on the left, titled **Inbox**, the open chat in the middle with its header and composer, and the **Customer Details** panel, which opens when you click the contact's name. On a computer, the chat screen has no app top bar, so the inbox uses the full height of the window.
 
-On a Monday morning, Chris Taylor, a support agent at Rangoli Store, opens **Unassigned** and finds a question from John Smith about a delayed order. Chris assigns the chat to themselves, replies with the `/hours` quick reply and a tracking update, and marks the chat **Resolved** once John confirms the parcel arrived.
+On a Monday morning, Chris Taylor, a support agent at Bluebell Goods, opens **Unassigned** and finds a question from John Smith about a delayed order. Chris assigns the chat to themselves, replies with the `/hours` quick reply and a tracking update, and marks the chat **Resolved** once John confirms the parcel arrived.
 
 <figure><img src="../.gitbook/assets/conversations-inbox.png" alt="Conversations inbox listing six customer chats with their status, channel and assigned agent, with no chat open"><figcaption><p>The Conversations inbox</p></figcaption></figure>
 
@@ -72,7 +72,7 @@ You need the **Audience create** permission to start a chat.
 
 1. Click **+** (**New conversation**) next to the **Inbox** title. When no chat is open, you can also click **New chat** in the middle of the screen.
 2. In **Start new chat**, enter a **Name**, such as `Jane Doe`.
-3. Enter the **Mobile** number with the country code, such as `+919000000002`.
+3. Enter the **Mobile** number with the country code, such as `+442079460102`.
 4. Pick **Send from channel**.
 5. Click **Start chat**. The new chat opens.
 
@@ -93,7 +93,7 @@ On a phone, **⋮** also holds **Mark as pending** (or **Mark as reopened**) and
 
 ## Write a message
 
-<figure><img src="../.gitbook/assets/conversations-composer.png" alt="John Smith&#x27;s open chat about the Diwali sale, with John's tags at the top and a reply about free exchanges typed in the message box"><figcaption><p>Replying to a customer in Conversations</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/conversations-composer.png" alt="John Smith&#x27;s open chat about the Winter sale, with John's tags at the top and a reply about free exchanges typed in the message box"><figcaption><p>Replying to a customer in Conversations</p></figcaption></figure>
 
 Type in the box at the top of the composer. Under it, one row holds everything else:
 
@@ -205,7 +205,7 @@ Click the contact's name or avatar in the header to open **Customer Details**. I
 * **Assigned to:** pick the agent who owns the chat.
 * **Events history:** status changes, assignments and other events on this chat.
 
-If **Mask prospect phone numbers** is on, you may see numbers like `+91 XXXXXX0001`. See [Conversation privacy](settings.md#conversation-privacy).
+If **Mask prospect phone numbers** is on, you may see numbers like `+44 XXXXXX0101`. See [Conversation privacy](settings.md#conversation-privacy).
 
 ## Read-only conversations
 

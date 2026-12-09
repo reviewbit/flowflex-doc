@@ -6,7 +6,7 @@ description: "Add many contacts, or many list items, at once from a CSV or XLSX 
 
 An import reads a file of contacts, lets you match its columns to FlowFlex fields, and adds the contacts to your audience, and to a group if you choose. It can also add items to a [list field](fields.md#list-fields). An export creates a CSV of the contacts you pick, ready to download.
 
-Rangoli Store keeps its customers in a spreadsheet with a `city` column. Alex Lee uploads it to the Kochi branch, sends the contacts to the group `Repeat buyers – Oct 2026`, and keeps `city` as a custom field so the team can later build a segment of Kochi customers.
+Bluebell Goods keeps its customers in a spreadsheet with a `city` column. Alex Lee uploads it to the London branch, sends the contacts to the group `Repeat buyers – Oct 2026`, and keeps `city` as a custom field so the team can later build a segment of London customers.
 
 ## Prepare your file
 
@@ -18,13 +18,13 @@ Rangoli Store keeps its customers in a spreadsheet with a `city` column. Alex Le
 | Header row   | Required. The first row must hold the column names.  |
 | Phone column | Required. Every contact needs a phone number.        |
 
-Click **Download sample CSV** on the **Upload** step for a ready-made template. Rangoli Store's file looks like this:
+Click **Download sample CSV** on the **Upload** step for a ready-made template. Bluebell Goods' file looks like this:
 
 ```csv
 name,phone,email,tags,city
-John Smith,+919000000001,john@rangoli.example,"repeat-buyer",Kochi
-Jane Doe,9000000002,,"repeat-buyer,new",Chennai
-Sam Wilson,+919000000003,,new,Kozhikode
+John Smith,+442079460101,john@bluebell.example,"repeat-buyer",London
+Jane Doe,9000000002,,"repeat-buyer,new",Singapore
+Sam Wilson,+442079460103,,new,Leeds
 ```
 
 Separate several tags in one cell with commas. Jane Doe's number has no `+`, so it needs a default country code.
@@ -51,7 +51,7 @@ The summary tells you what will happen:
 * **Phone column detected: phone** means FlowFlex found the phone column by its name. Many common names work, such as `Phone`, `Mobile No.`, `Contact No`, `WhatsApp number` or `MSISDN`. See [Step 2: Map columns](import-export.md#step-2-map-columns).
 * **No phone column auto-detected. Map the phone column in the next step.** means you choose the phone column yourself in step 2. Phone numbers are then checked when the import runs.
 * **N unique rows ready to import** counts rows with a valid, unique phone number: the number of contacts the import will create or update.
-* **N local-format numbers will use India (+91)** means numbers without `+` get the default country code.
+* **N local-format numbers will use United Kingdom (+44)** means numbers without `+` get the default country code.
 * **N local-format numbers have no default country code selected.** means you should pick a **Default country code**, or these rows may be skipped.
 * **N rows have an invalid phone number — they will be skipped.** Fix these numbers in the file, or accept that they're skipped.
 * **N rows repeat a phone number from earlier in the file — each number is saved as one contact.** The first row for each number is used, and the repeats are listed as warnings in the errors and warnings file.
@@ -137,7 +137,7 @@ When Alex imports the file again with a corrected name for Sam Wilson and a new 
 
 ## Import items into a list field
 
-An import can also fill a [list field](fields.md#list-fields): each row becomes one item on the contact whose phone number is in the row. Rangoli Store, for example, imports a file of orders with each customer's phone number into its `Orders` list.
+An import can also fill a [list field](fields.md#list-fields): each row becomes one item on the contact whose phone number is in the row. Bluebell Goods, for example, imports a file of orders with each customer's phone number into its `Orders` list.
 
 1. On the **Upload** step, choose **Into a list field** and pick the list in **Select list field**.
 2. Upload the file. A phone number that appears on several rows isn't a duplicate here: each row is another item of the same contact, so the summary reads **N rows ready to import**.

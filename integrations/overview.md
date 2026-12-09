@@ -8,7 +8,7 @@ Connect your other systems to FlowFlex, so events such as a new order start your
 
 An integration links FlowFlex to another system. Some work inwards: the system sends FlowFlex an event when something happens, such as an order being placed, and the flows that listen for that event run. Others work outwards: a flow step calls the system, for example to look up an order or add a row to a spreadsheet. Go to **SETTINGS** → **Integrations** to see what you can connect and to manage what you've set up.
 
-Rangoli Store takes orders on its own website. The team creates a custom integration called `Rangoli Order Events` with one event, `order.placed`. When John Smith places order `RS-1042`, the website sends that event to FlowFlex, and a flow sends John a WhatsApp confirmation with the order number and total.
+Bluebell Goods takes orders on its own website. The team creates a custom integration called `Bluebell Order Events` with one event, `order.placed`. When John Smith places order `RS-1042`, the website sends that event to FlowFlex, and a flow sends John a WhatsApp confirmation with the order number and total.
 
 ## How it works
 
@@ -24,7 +24,7 @@ Rangoli Store takes orders on its own website. The team creates a custom integra
 * **Your custom integrations** lists the integrations you've created, with the number of connections.
 * **App directory** lists ready-made apps. Click **View integration** to open one. Once an app has connections in this branch, its card shows **Connected**, a count such as **1 of 2 connected**, or **Reconnect needed** when none of them works. Apps marked **Not available yet** can't be connected yet.
 
-<figure><img src="../.gitbook/assets/integrations-page.png" alt="Integrations page with the Rangoli Order Events custom integration and an App directory with API connections, NocoDB and Zoho"><figcaption><p>The Integrations page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/integrations-page.png" alt="Integrations page with the Bluebell Order Events custom integration and an App directory with API connections, NocoDB and Zoho"><figcaption><p>The Integrations page</p></figcaption></figure>
 
 ## What you can connect
 
@@ -54,7 +54,7 @@ Each custom integration has a card with its logo, name and description.
 
 ## Integrations belong to a branch
 
-Integrations and app connections are saved per branch. An integration set up in the Kochi branch doesn't appear in the Bengaluru branch. To work in another branch, switch branch first. See [Branches](../account/branches.md).
+Integrations and app connections are saved per branch. An integration set up in the London branch doesn't appear in the Manchester branch. To work in another branch, switch branch first. See [Branches](../account/branches.md).
 
 ## Permissions
 

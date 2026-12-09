@@ -6,7 +6,7 @@ description: "Find any page in FlowFlex from the sidebar, the top bar or quick s
 
 FlowFlex has a sidebar on the left, a top bar along the top, and the page you are working on in the middle. What you see in the sidebar depends on your role.
 
-When Alex Lee signs in to Rangoli Store, the Home page shows the **Get started** checklist. Alex clicks **Invite members** to invite Chris Taylor, then uses **Switch** in the profile drawer to move from the **Kochi** branch to **Bengaluru** and check that branch's broadcasts.
+When Alex Lee signs in to Bluebell Goods, the Home page shows the **Get started** checklist. Alex clicks **Invite members** to invite Chris Taylor, then uses **Switch** in the profile drawer to move from the **London** branch to **Manchester** and check that branch's broadcasts.
 
 <figure><img src="../.gitbook/assets/app-shell.png" alt="FlowFlex home page with the main sidebar on the left and the wallet balance, user and notifications in the top bar"><figcaption><p>The FlowFlex home page with the sidebar and top bar</p></figcaption></figure>
 
@@ -84,9 +84,9 @@ Recent usage can take up to 2 hours to appear in your balance.
 
 ### Your name and branch
 
-Your name shows above the current branch, for example **Alex** above **Kochi**. Click it to open the profile drawer.
+Your name shows above the current branch, for example **Alex** above **London**. Click it to open the profile drawer.
 
-The drawer starts with your name and email. Below them, a card shows your organisation and branch, such as **Rangoli Store** and **Kochi branch**. Click **Switch** on the card to change branch. See [Switch branch](find-your-way-around.md#switch-branch).
+The drawer starts with your name and email. Below them, a card shows your organisation and branch, such as **Bluebell Goods** and **London branch**. Click **Switch** on the card to change branch. See [Switch branch](find-your-way-around.md#switch-branch).
 
 Under **Account**:
 
@@ -106,7 +106,7 @@ Under **Help**:
 The **Switch branch** drawer lists the branches you can work in. Each card shows the branch's initials, name and ID. Your current branch comes first, with a **Current** tag.
 
 1. Click your name in the top bar, then click **Switch** on the organisation card.
-2. Click the branch you want, such as **Bengaluru**. You now work in that branch.
+2. Click the branch you want, such as **Manchester**. You now work in that branch.
 
 With more than six branches, use **Search branches** to find one. To add or edit branches, click **Manage**. See [Branches](../account/branches.md).
 
@@ -133,7 +133,7 @@ You can jump to Home, Workflow (your flows), Broadcast, Audience, Conversations,
 
 ## Organisation switcher
 
-The bottom of the sidebar shows your organisation's name and plan, for example **Rangoli Store** and its plan. Without a plan it shows **No Active Plan**. Click it to open the switcher.
+The bottom of the sidebar shows your organisation's name and plan, for example **Bluebell Goods** and its plan. Without a plan it shows **No Active Plan**. Click it to open the switcher.
 
 * Under **ORGANISATIONS**, click another organisation to switch to it.
 * Click **+** to create a new organisation. See [Sign up and sign in](sign-up-and-sign-in.md#create-your-organisation).

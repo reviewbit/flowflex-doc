@@ -6,7 +6,7 @@ description: "Set your opening hours, decide who gets new chats, and choose the 
 
 Go to **Messaging** → **Settings** to open the **Conversation settings** page. Its cards cover business hours, conversation assignment, privacy, greeting and away messages, subscription keywords and quick replies. Most changes save automatically. These settings apply to your whole organisation; only the agent rotation order is set per branch.
 
-Rangoli Store's Kochi team works 10:00 to 20:00, Monday to Saturday. Alex Lee sets those business hours, switches assignment to **Round-robin** so new chats are shared between Chris Taylor and the rest of the team, and turns on an Away Message. When Maria Garcia messages at 22:00, the Away Message tells Maria when the team will reply, and the chat is waiting for an agent in the morning.
+Bluebell Goods' London team works 10:00 to 20:00, Monday to Saturday. Alex Lee sets those business hours, switches assignment to **Round-robin** so new chats are shared between Chris Taylor and the rest of the team, and turns on an Away Message. When Maria Garcia messages at 22:00, the Away Message tells Maria when the team will reply, and the chat is waiting for an agent in the morning.
 
 <figure><img src="../.gitbook/assets/settings-page.png" alt="Business hours of 10:00 to 20:00 Monday to Saturday with Sunday closed, and round-robin assignment across Alex Lee, Chris Taylor and Jordan Brown"><figcaption><p>Messaging settings: business hours and assignment</p></figcaption></figure>
 
@@ -53,7 +53,7 @@ New team members join the end of the list automatically, and people who leave ar
 
 ## Conversation privacy
 
-Turn on **Mask prospect phone numbers** to hide most of each customer's number in Conversations, for example `+91 XXXXXX0001`.
+Turn on **Mask prospect phone numbers** to hide most of each customer's number in Conversations, for example `+44 XXXXXX0101`.
 
 * Only users with **Full control** see this card.
 * Users with **Conversation view all** still see full numbers.
@@ -64,14 +64,14 @@ Turn on **Mask prospect phone numbers** to hide most of each customer's number i
 The greeting is sent automatically when a customer starts a new conversation.
 
 1. Tick **Enable**.
-2. Type the message, such as "Hi! Thanks for messaging Rangoli Store. An agent will reply shortly." The text saves as you type.
+2. Type the message, such as "Hi! Thanks for messaging Bluebell Goods. An agent will reply shortly." The text saves as you type.
 
 ## Away Message
 
 The away message is sent instead of the greeting when a new conversation starts outside business hours.
 
 1. Tick **Enable**.
-2. Type the message, such as "Rangoli Store is closed right now. We reply from 10:00, Monday to Saturday."
+2. Type the message, such as "Bluebell Goods is closed right now. We reply from 10:00, Monday to Saturday."
 
 ### When each message is sent
 

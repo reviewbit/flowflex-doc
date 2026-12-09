@@ -6,7 +6,7 @@ description: "Keep your customers' contact details in one place, and group them 
 
 Audience holds every contact in a branch, with their tags, groups, custom fields and marketing consent. You group contacts in two ways: a **group** is a fixed set of contacts you pick by hand, and a **segment** is a rule that FlowFlex keeps up to date as contact data changes. Open it from **Audience** in the sidebar.
 
-Rangoli Store imports its customer spreadsheet into the Kochi branch, tags its best customers `repeat-buyer`, and builds a segment of repeat buyers. When the Diwali sale starts, it sends one broadcast to that segment, and customers who opted out of WhatsApp marketing are skipped.
+Bluebell Goods imports its customer spreadsheet into the London branch, tags its best customers `repeat-buyer`, and builds a segment of repeat buyers. When the Winter sale starts, it sends one broadcast to that segment, and customers who opted out of WhatsApp marketing are skipped.
 
 <figure><img src="../.gitbook/assets/overview-tabs.png" alt="Audience page on the Contacts tab, with cards counting all, email, phone and suppressed profiles above the contact list"><figcaption><p>The Audience page with its tabs and overview cards</p></figcaption></figure>
 
@@ -34,7 +34,7 @@ Groups and segments are the two ways to pick an audience for a broadcast. A grou
 Every contact, group, segment, field, tag, import and export belongs to one branch. Audience shows only the data of the branch you have selected.
 
 * The **All Profiles** count is the total for the selected branch.
-* A phone number can exist once per branch. The same number in Kochi and Bengaluru is two separate contacts.
+* A phone number can exist once per branch. The same number in London and Manchester is two separate contacts.
 * If you switch branch while a segment is open, FlowFlex returns you to the segment list.
 
 > \[!NOTE] Switch to the right branch before you import, build a segment or send a broadcast. Contacts in another branch are not included.

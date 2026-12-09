@@ -6,7 +6,7 @@ description: "Create a WhatsApp message template and send it to Meta for approva
 
 A template is a message Meta has approved in advance. You need one to message customers outside the 24-hour window after they last wrote to you, and for every broadcast. Each template belongs to one channel's WhatsApp Business Account (WABA), so another WABA can't use it. Meta usually reviews a template within minutes, but it can take up to 24 hours.
 
-For the Diwali sale, Jordan Brown, Rangoli Store's marketing manager, creates `diwali_sale_2026_en`: a Marketing template with a festive banner, a **Shop now** link and an opt-out button. It is approved within minutes, and the team builds the broadcast the same afternoon.
+For the Winter sale, Jordan Brown, Bluebell Goods' marketing manager, creates `winter_sale_2026_en`: a Marketing template with a winter banner, a **Shop now** link and an opt-out button. It is approved within minutes, and the team builds the broadcast the same afternoon.
 
 Read the [Template guidelines](template-guidelines.md) before you submit. They cover the most common reasons Meta rejects a template.
 
@@ -16,7 +16,7 @@ Go to **Templates** → **Create template**. The wizard has four steps: **Select
 
 ### 1. Select channel
 
-<figure><img src="../.gitbook/assets/template-select-channel.png" alt="Create template step 1, Select channel, with the Rangoli Store WhatsApp channel and its business account chosen"><figcaption><p>Create template, step 1: selecting the Rangoli Store channel</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/template-select-channel.png" alt="Create template step 1, Select channel, with the Bluebell Goods WhatsApp channel and its business account chosen"><figcaption><p>Create template, step 1: selecting the Bluebell Goods channel</p></figcaption></figure>
 
 Pick a **Connected** channel. The template is created in that channel's WABA.
 
@@ -32,11 +32,11 @@ For worked examples, see [Choose the right category](../broadcasts/broadcast-gui
 
 ### 3. Edit template
 
-<figure><img src="../.gitbook/assets/template-edit.png" alt="Edit template step with the name diwali_sale_2026_en, English language, Standard format and the sale message body, beside a live WhatsApp preview"><figcaption><p>Create template: editing the Diwali sale template</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/template-edit.png" alt="Edit template step with the name winter_sale_2026_en, English language, Standard format and the sale message body, beside a live WhatsApp preview"><figcaption><p>Create template: editing the Winter sale template</p></figcaption></figure>
 
 First fill in **Template details**:
 
-1. Enter a **Template name**: 5 to 512 lowercase letters, numbers or underscores. Spaces become underscores. Names must be unique in the WABA for each language, so use a pattern such as `diwali_sale_2026_en` or `order_shipped_v1`.
+1. Enter a **Template name**: 5 to 512 lowercase letters, numbers or underscores. Spaces become underscores. Names must be unique in the WABA for each language, so use a pattern such as `winter_sale_2026_en` or `order_shipped_v1`.
 2. Pick the **Language** of the content. For several languages, create one template per language with the same name.
 3. For a Marketing template, pick a **Template format**: **Standard** (one message) or **Carousel** (2 to 10 swipeable cards).
 
@@ -59,7 +59,7 @@ The **Buttons** section is optional. Click **Add button** and pick a type from *
 | ------------------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Quick reply → **Marketing opt-out** (Recommended) | 1, Marketing only         | The button text is your STOP keyword. Tapping it unsubscribes the contact automatically. Add it to every Marketing template.                                                                                                                   |
 | Quick reply → **Custom**                          | –                         | Free text such as "Yes, interested". Replies arrive in **Conversations**.                                                                                                                                                                      |
-| **Visit website**                                 | 2 link buttons in total   | The link starts with `https://` or `http://`. **Static** URL, or **Dynamic** URL that adds `{{1}}` at the end, for example `https://rangoli.example/order/{{1}}`. FlowFlex converts links to a tracked short link to count clicks.             |
+| **Visit website**                                 | 2 link buttons in total   | The link starts with `https://` or `http://`. **Static** URL, or **Dynamic** URL that adds `{{1}}` at the end, for example `https://bluebell.example/order/{{1}}`. FlowFlex converts links to a tracked short link to count clicks.             |
 | **Send WhatsApp message**                         | 2 link buttons in total   | Opens a WhatsApp chat with a number you choose, with an opening message already typed. See [Send WhatsApp message button](create-template.md#send-whatsapp-message-button).                                                                    |
 | **Call a number (per send)**                      | 2 link buttons in total   | Opens the phone's dialer with a number you can change on every send. See [Call a number (per send) button](create-template.md#call-a-number-per-send-button).                                                                                  |
 | **Call Phone Number**                             | 1                         | One fixed number, set in the template. Pick the country in the **Phone number** field, then type the number.                                                                                                                                  |
@@ -73,11 +73,11 @@ Every button needs a label of up to 25 characters, and no two buttons can have t
 
 This button opens a WhatsApp chat with a number of your choice, with an opening message already typed for the customer. Use it to send customers to another WhatsApp number, such as a branch or a salesperson, without hard-coding that number in the template.
 
-Rangoli Store's Diwali template has a **Chat with your store** button. Each customer's broadcast fills in the number of their nearest branch, so customers in Kochi reach the Kochi counter.
+Bluebell Goods' Winter template has a **Chat with your store** button. Each customer's broadcast fills in the number of their nearest branch, so customers in London reach the London counter.
 
 Fill in the **Sample values**:
 
-* **WhatsApp number:** required. Pick the country in the field, then type the number, for example `+91 90000 00001`. It must have 6 to 20 digits with the country code.
+* **WhatsApp number:** required. Pick the country in the field, then type the number, for example `+44 20 7946 0101`. It must have 6 to 20 digits with the country code.
 * **Opening message (optional):** up to 500 characters, such as `Hi, I'd like to know more`.
 
 You can set a different number or message each time you send the template: in a broadcast, map them to an audience field or type a value. The sample values are used whenever a send leaves them empty. FlowFlex checks the number when you send. If it's not 6 to 20 digits, you see **Enter a WhatsApp number with its country code, 6 to 20 digits.**
@@ -124,15 +124,15 @@ Fix the problem and submit again. After a refusal like this, you can use the sam
 
 ## Duplicate a template
 
-To start a new template from an existing one, click **Duplicate** (the copy icon) on its row in **Templates**. The create wizard opens with everything filled in: category, language, header media, body, samples, buttons and carousel cards. The name gets `_copy` at the end, such as `diwali_sale_2026_en_copy`.
+To start a new template from an existing one, click **Duplicate** (the copy icon) on its row in **Templates**. The create wizard opens with everything filled in: category, language, header media, body, samples, buttons and carousel cards. The name gets `_copy` at the end, such as `winter_sale_2026_en_copy`.
 
 The copy starts on the same channel when your branch has it, and you can pick another channel. Change what you need, then submit it for review like any new template. Removing the media in the copy doesn't affect the original template.
 
-Rangoli Store duplicates `diwali_sale_2026_en`, changes the language to Hindi and the name to `diwali_sale_2026_hi`, translates the text and submits it.
+Bluebell Goods duplicates `winter_sale_2026_en`, changes the language to Hindi and the name to `winter_sale_2026_hi`, translates the text and submits it.
 
 ## Track the review
 
-<figure><img src="../.gitbook/assets/templates-list.png" alt="Templates list with two approved English templates on the Rangoli Store channel: diwali_sale_2026_en (Marketing) and order_shipped_v1 (Utility)"><figcaption><p>Templates list with the approved demo templates</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/templates-list.png" alt="Templates list with two approved English templates on the Bluebell Goods channel: winter_sale_2026_en (Marketing) and order_shipped_v1 (Utility)"><figcaption><p>Templates list with the approved demo templates</p></figcaption></figure>
 
 FlowFlex receives status changes from Meta automatically. Click **Sync from Meta** on a row, or **Refresh**, to pull them sooner. Each row also has an eye icon to preview the template, **Duplicate** and delete.
 

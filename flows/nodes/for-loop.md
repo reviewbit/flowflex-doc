@@ -6,7 +6,7 @@ description: "Repeat the same steps for every item in a list, such as each produ
 
 ## When to use it
 
-Use a loop when the trigger or an API response contains a list and you want to act on each item. When Rangoli Store's order system sends an order with two items, a loop sends one message per item, "Brass diya set: shipped" and then "Cotton kurta: shipped", and then one closing message after the loop.
+Use a loop when the trigger or an API response contains a list and you want to act on each item. When Bluebell Goods' order system sends an order with two items, a loop sends one message per item, "Brass diya set: shipped" and then "Cotton jacket: shipped", and then one closing message after the loop.
 
 The examples below use this order:
 
@@ -14,7 +14,7 @@ The examples below use this order:
 {
   "items": [
     { "name": "Brass diya set", "quantity": 2 },
-    { "name": "Cotton kurta", "quantity": 1 }
+    { "name": "Cotton jacket", "quantity": 1 }
   ]
 }
 ```
@@ -28,7 +28,7 @@ The examples below use this order:
 5. Add the steps to repeat, such as a Text message. In it, insert the current item's fields from **Start loop** in Insert Variable, such as `{{loop.item.name}}`, rather than the trigger's first item.
 6. Add **End loop** after the repeated steps.
 
-Inside the loop, `loop.item` is the current item and `loop.index` is its position, starting at 0. On the first pass `{{loop.item.name}}` is "Brass diya set", and on the second it's "Cotton kurta".
+Inside the loop, `loop.item` is the current item and `loop.index` is its position, starting at 0. On the first pass `{{loop.item.name}}` is "Brass diya set", and on the second it's "Cotton jacket".
 
 You can also open the list itself in Insert Variable: inside a loop that walks it, **Use one item of <list>** offers **The loop's item**, and the chip reads, for example, `name · current loop item`. A Start loop without a description shows "For each item in <list>" on its card.
 

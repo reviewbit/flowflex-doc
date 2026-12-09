@@ -6,7 +6,7 @@ description: "Build a short flow that replies to a customer's WhatsApp message, 
 
 Start small: one trigger, one message and an End node. Once that works, add choices, conditions or a call to another service. To practise first on sample data, open [Learn flow builder](learning-the-builder.md).
 
-Before building its order-tracking flow, Rangoli Store starts with a greeting. When John Smith messages the store, the flow replies "Hi John Smith, how can we help?" Later the team swaps the text for a message with **Track order** and **Talk to the team** buttons.
+Before building its order-tracking flow, Bluebell Goods starts with a greeting. When John Smith messages the store, the flow replies "Hi John Smith, how can we help?" Later the team swaps the text for a message with **Track order** and **Talk to the team** buttons.
 
 ## Create the flow
 
@@ -95,7 +95,7 @@ The conversation preview in Learn flow builder is separate and uses sample data.
 
 ## Extend the flow
 
-- **Offer a small menu:** [Button message](nodes/button-message.md), like Rangoli Store's **Track order** and **Talk to the team** buttons.
+- **Offer a small menu:** [Button message](nodes/button-message.md), like Bluebell Goods' **Track order** and **Talk to the team** buttons.
 - **Ask for and save an email address:** [Waiting for a reply](response-wait.md) and [Save audience](nodes/audience-actions.md#save-audience).
 - **Look up an order status:** [API](nodes/api.md).
 - **Send an approved order update:** [Template message](nodes/template-message.md).

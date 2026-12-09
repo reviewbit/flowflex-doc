@@ -6,7 +6,7 @@ description: "Check a rule and send the flow down a Yes or a No path."
 
 ## When to use it
 
-Use a condition split for a decision with two outcomes. Rangoli Store offers priority support on large orders: if the order total is greater than 5000, the chat goes to an agent straight away; otherwise the customer gets the standard reply. The threshold is a rule you choose, not a built-in value.
+Use a condition split for a decision with two outcomes. Bluebell Goods offers priority support on large orders: if the order total is greater than 5000, the chat goes to an agent straight away; otherwise the customer gets the standard reply. The threshold is a rule you choose, not a built-in value.
 
 ## Set it up
 
@@ -20,7 +20,7 @@ Use a text operator for a customer's reply, and check that an optional field exi
 
 ## Connect it
 
-Connect **Yes** to the step for a match and **No** to the step for everything else. Rangoli Store connects **Yes** to **Assign agent** and **No** to the standard message.
+Connect **Yes** to the step for a match and **No** to the step for everything else. Bluebell Goods connects **Yes** to **Assign agent** and **No** to the standard message.
 
 ## See also
 

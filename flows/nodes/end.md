@@ -6,7 +6,7 @@ description: "Finish a path in a FlowFlex flow with the End node."
 
 ## When to use it
 
-Every flow has one **Trigger** and one **End**, and every path finishes at that End node. In Rangoli Store's order-tracking flow, the path that sends the order status ends there, and so does the path that assigns an agent.
+Every flow has one **Trigger** and one **End**, and every path finishes at that End node. In Bluebell Goods' order-tracking flow, the path that sends the order status ends there, and so does the path that assigns an agent.
 
 ## Connect it
 

@@ -6,7 +6,7 @@ description: "Send an event from your own app or website and have FlowFlex reply
 
 Your app sends FlowFlex an event, such as `order.placed`, with some JSON data. The event starts every flow that uses it as its trigger, and the flow can put any field from the data into a WhatsApp message. You can send events with the FlowFlex SDK for JavaScript or Python, or with plain HTTP from any language.
 
-In this guide, Rangoli Store's website sends `order.placed` when John Smith places order `RS-1042`. A flow replies to John: "Hi John Smith, your order RS-1042 is confirmed!"
+In this guide, Bluebell Goods' website sends `order.placed` when John Smith places order `RS-1042`. A flow replies to John: "Hi John Smith, your order RS-1042 is confirmed!"
 
 > [!NOTE]
 > You need a connected WhatsApp channel first. See [Set up your account](../getting-started.md).

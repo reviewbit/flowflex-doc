@@ -4,7 +4,7 @@ description: "Every method, return value and error class in the FlowFlex SDK for
 
 # SDK reference
 
-The SDK has one client, a method that sends events, a helper that wraps files, and two lower-level upload helpers. The examples use Rangoli Store's `order.placed` and `invoice.created` events. To get set up, see [Install and use the SDK](overview.md).
+The SDK has one client, a method that sends events, a helper that wraps files, and two lower-level upload helpers. The examples use Bluebell Goods' `order.placed` and `invoice.created` events. To get set up, see [Install and use the SDK](overview.md).
 
 ## Constructor
 

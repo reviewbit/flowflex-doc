@@ -8,7 +8,7 @@ A field holds one extra detail about a contact, such as a `city` or a `last_orde
 
 Most fields hold one value per contact. A **list field** holds many **items** per contact, each with its own fields, such as a customer's orders, a patient's appointments or a parent's children. See [List fields](fields.md#list-fields).
 
-Rangoli Store keeps each customer's city in a custom field named `city`, which first came from an import. When the team decides `city` should read `City` everywhere, Jordan Brown renames it in the Fields tab, and FlowFlex updates the contacts, the segments and the flows that use it.
+Bluebell Goods keeps each customer's city in a custom field named `city`, which first came from an import. When the team decides `city` should read `City` everywhere, Jordan Brown renames it in the Fields tab, and FlowFlex updates the contacts, the segments and the flows that use it.
 
 Go to **Audience** → **Fields** to see every field in the selected branch.
 
@@ -88,17 +88,17 @@ Use a list field whenever one contact has more than one of something. An ordinar
 
 ### Create a list field
 
-Rangoli Store wants each customer's contact to list their orders.
-
 1. In **Fields**, click **Add field**.
-2. Enter the **Name** `Orders` and pick the **Type** **List**.
+2. Enter a **Name** for the list, such as `Orders`, `Appointments` or `Children`, and pick the **Type** **List**.
 3. Under **Item fields**, give each item field a **Name** and a **Type**:
-   * **Text**, such as a product name or a status.
-   * **Number**, such as an amount.
-   * **Date**, such as an order date.
-4. Click **+ Add item field** for each extra field. For the store: `Order ID` (Text), `Product` (Text), `Amount` (Number), `Order date` (Date) and `Payment status` (Text).
-5. In **Identify each item by**, pick `Order ID`. See [The ID field](fields.md#the-id-field).
+   * **Text**, such as a name, a product or a status.
+   * **Number**, such as an amount or a quantity.
+   * **Date**, such as an order date or a due date.
+4. Click **+ Add item field** for each extra field.
+5. In **Identify each item by**, pick the item field that's different for every item, such as an order ID, or **None**. See [The ID field](fields.md#the-id-field).
 6. Click **Create field**.
+
+For example, Bluebell Goods wants each customer's contact to list their orders. It creates a list named `Orders` with the item fields `Order ID` (Text), `Product` (Text), `Amount` (Number), `Order date` (Date) and `Payment status` (Text), and identifies each item by `Order ID`.
 
 Item fields hold plain values only: there are no lists or groups of fields inside an item. Each item field name must be unique in the list.
 
