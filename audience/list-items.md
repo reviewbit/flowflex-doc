@@ -89,7 +89,7 @@ A template variable can use an item field, such as `Orders` → `Amount`. The se
 ### Flows
 
 * **Get audience** reads one item of a list into the flow. Its item fields become variables for the next steps, and they're empty when the contact has no matching item.
-* **Save audience** can **Add item**, **Update item** or **Remove item**. To update or remove, the sentence and filters pick the items, and at least one filter is needed.
+* **Save audience** can **Add item** (**Add or update item** on a list with an ID field), **Update item** or **Remove item**. To update or remove, the sentence and filters pick the items, and at least one filter is needed.
 
 See [Audience actions](../flows/nodes/audience-actions.md).
 

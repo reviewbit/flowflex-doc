@@ -41,18 +41,19 @@ Choose an existing column when one already holds that information, so the profil
 A list field holds several items per contact, such as a customer's orders or bookings. See [List fields](../../audience/fields.md#list-fields). To save to one:
 
 1. In a **Columns** row, pick the list from **Lists**. The row becomes the list's card. One Save audience step works on one list.
-2. Choose what to do with the item: **Add item**, **Update item** or **Remove item**.
+2. Choose what to do with the item: **Add item** (**Add or update item** on a list with an ID field), **Update item** or **Remove item**.
 3. Under **FIELDS**, set a value for each item field you want to save. Click **+ Field** to add another field, or the **×** beside a field to leave it out. A field you leave out, or leave blank, isn't written, so an update keeps its old value.
 4. For **Update item** and **Remove item**, choose which items under **ITEM CONDITIONS** (see below).
 5. For **Update item**, choose **IF NO ITEM MATCHES**: **Add a new item** or **Do nothing**.
 
 | Action | What it does |
 | --- | --- |
-| **Add item** | On a list with an ID field, updates this contact's item with the same ID, or adds it if there's none. The ID field's value is required. On a list without an ID field, adds a new item each run. |
+| **Add or update item** | Shown on a list with an ID field. Updates this contact's item with the same ID, or adds it if there's none. The ID field's value is required. |
+| **Add item** | Shown on a list without an ID field. Adds a new item each run. |
 | **Update item** | Changes the items the item conditions pick. Fields you don't set keep their value. |
 | **Remove item** | Removes the items the item conditions pick. |
 
-Bluebell Goods' `Orders` list has **Order ID** as its ID field. A Save audience step after checkout uses **Add item** with **Order ID**, **Status** and **Order date**. When the order ships, another step uses **Update item** where **Order ID** is the trigger's order number, and sets **Status** to `shipped`.
+Bluebell Goods' `Orders` list has **Order ID** as its ID field. A Save audience step after checkout uses **Add or update item** with **Order ID**, **Status** and **Order date**. When the order ships, another step uses **Update item** where **Order ID** is the trigger's order number, and sets **Status** to `shipped`.
 
 ### Choose items with item conditions
 
